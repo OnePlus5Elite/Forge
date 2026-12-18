@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oneplus5elite.github.io/Forge/sitemap.xml
