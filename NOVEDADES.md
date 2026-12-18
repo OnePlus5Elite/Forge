@@ -1,6 +1,6 @@
 ## 1.0.9 — PDF comprimido, idioma estable y Ágora traducida
 
-**Descargar:** [Forge-v1.0.9.apk](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.9/Hefesto-v1.0.9.apk) · 126,0 MB · Android 8.0+ · 64 bits
+**Descargar:** [Forge-v1.0.9.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.9/Forge-v1.0.9.apk) · 126,0 MB · Android 8.0+ · 64 bits
 
 ### Nuevo
 
@@ -19,7 +19,7 @@
 
 ## 1.0.8 — Ágora honesta, Leer PDF, ruff y «Donar» con su palabra
 
-**Descargar:** [Forge-v1.0.8.apk](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.8/Forge-v1.0.8.apk) · 125,0 MB · Android 8.0+ · 64 bits
+**Descargar:** [Forge-v1.0.8.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.8/Forge-v1.0.8.apk) · 125,0 MB · Android 8.0+ · 64 bits
 
 ### Nuevo
 
@@ -43,7 +43,7 @@
 
 ## 1.0.7 — tu idioma, tu modelo propio y Ágora que avisa
 
-**Descargar:** [Forge-v1.0.7.apk](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.7/Forge-v1.0.7.apk) · 125,0 MB · Android 8.0+ · 64 bits
+**Descargar:** [Forge-v1.0.7.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.7/Forge-v1.0.7.apk) · 125,0 MB · Android 8.0+ · 64 bits
 
 ### Nuevo
 
@@ -77,7 +77,7 @@
 
 ## 1.0.6 — contexto local y correcciones de agentes
 
-**Descargar:** [Forge-v1.0.6.apk](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.6/Forge-v1.0.6.apk) · 124,8 MB · Android 8.0+ · 64 bits
+**Descargar:** [Forge-v1.0.6.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.6/Forge-v1.0.6.apk) · 124,8 MB · Android 8.0+ · 64 bits
 
 ### Corregido
 
@@ -90,7 +90,7 @@
 
 ## 1.0.5 — gdtoolkit y más control sobre archivos y vistas
 
-**Descargar:** [Forge-v1.0.5.apk](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.5/Forge-v1.0.5.apk) · 124,8 MB · Android 8.0+ · 64 bits
+**Descargar:** [Forge-v1.0.5.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.5/Forge-v1.0.5.apk) · 124,8 MB · Android 8.0+ · 64 bits
 
 ### Nuevo
 

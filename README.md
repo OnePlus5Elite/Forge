@@ -6,13 +6,13 @@
 inside Android: AI agents that write and fix code, its own Linux environment, and on-device APK
 builds — no PC needed. Free, no ads, no account.
 
-**Download: [Forge v1.0.9](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.9/Hefesto-v1.0.9.apk)** ·
+**Download: [Forge v1.0.9](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.9/Forge-v1.0.9.apk)** ·
 Android 8.0+ · 64-bit · ~126.0 MB · [Release notes](NOVEDADES.md) · [Privacy](PRIVACIDAD.md) ·
 [License](LICENCIA.md)
 
 **Forge 1.1 is coming soon.** We’re preparing an important update. More news soon.
 
-**What would you like to see in Forge 1.1?** [Share your idea on GitHub Discussions](https://github.com/ortiz1022009/Hefesto/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
+**What would you like to see in Forge 1.1?** [Share your idea on GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
 
 - **Agents that actually work.** Ask in your own words and the agent builds web pages, Android apps
   and Godot 4 games: it writes, runs, fixes and builds — the APK comes out of your phone. Several
@@ -39,13 +39,13 @@ By **Diego Ortiz**. If Forge is useful to you, [buy me a coffee](https://ko-fi.c
 completo dentro de Android: agentes de IA que escriben y corrigen código, un Linux propio y la
 compilación de APK — sin PC, gratis y sin anuncios.
 
-**Descargar: [Forge v1.0.9](https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.9/Hefesto-v1.0.9.apk)** ·
+**Descargar: [Forge v1.0.9](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.9/Forge-v1.0.9.apk)** ·
 Android 8.0 o superior · 64 bits · ~126,0 MB · [Novedades](NOVEDADES.md) ·
 [Privacidad](PRIVACIDAD.md) · [Licencia](LICENCIA.md)
 
 **Forge 1.1 próximamente.** Estamos preparando una actualización importante. Pronto te contamos más.
 
-**¿Qué te gustaría ver en Forge 1.1?** [Comparte tu idea en GitHub Discussions](https://github.com/ortiz1022009/Hefesto/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
+**¿Qué te gustaría ver en Forge 1.1?** [Comparte tu idea en GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
 
 **Web oficial:** <https://oneplus5elite.github.io/Forge/> — con la guía de instalación paso a paso
 y la huella del certificado para verificar el APK.
@@ -75,7 +75,7 @@ y la huella del certificado para verificar el APK.
 
 ## Instalar
 
-1. Descarga el APK de [la última versión](https://github.com/ortiz1022009/Hefesto/releases/latest).
+1. Descarga el APK de [la última versión](https://github.com/OnePlus5Elite/Forge/releases/latest).
 2. Ábrelo en tu Android (hay que permitir instalar apps de origen desconocido).
 3. Opcional: comprueba el SHA-256 con la
    [guía de instalación](https://oneplus5elite.github.io/Forge/es/instalar).
