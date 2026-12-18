@@ -24,6 +24,11 @@ if not os.path.isfile(icon_path):
     raise SystemExit(f'missing icon: {icon_path}')
 shutil.copyfile(os.path.join(repo, 'ic_launcher_art.png'), icon_path)
 
+internal_logo_path = os.path.join(decoded, 'res/drawable-nodpi/logo_hefesto.png')
+if not os.path.isfile(internal_logo_path):
+    raise SystemExit(f'missing internal logo: {internal_logo_path}')
+shutil.copyfile(os.path.join(repo, 'logo_forge.png'), internal_logo_path)
+
 log_level_path = os.path.join(decoded, 'smali/U1/l1.smali')
 with open(log_level_path, 'r', encoding='utf-8') as handle:
     smali = handle.read()
