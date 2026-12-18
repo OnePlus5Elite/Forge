@@ -83,6 +83,243 @@ for root, _, files in os.walk(os.path.join(decoded, 'smali')):
             with open(path, 'w', encoding='utf-8') as handle:
                 handle.write(text)
 
+theme_patches = {
+    'smali/T1/b.smali': (
+        ('''    sget-object v0, LO/T;->i:LO/T;
+
+    const-string v1, "system"
+
+    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v2
+
+    sput-object v2, LT1/b;->c:LO/g0;
+''', '''    sget-object v0, LO/T;->i:LO/T;
+
+    const-string v1, "dark"
+
+    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v2
+
+    sput-object v2, LT1/b;->c:LO/g0;
+''', 1),
+        ('''    move-result-object v3
+
+    sput-object v3, LT1/b;->d:LO/g0;
+
+    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v1
+
+    sput-object v1, LT1/b;->e:LO/g0;
+''', '''    move-result-object v3
+
+    sput-object v3, LT1/b;->d:LO/g0;
+
+    const-string v1, "system"
+
+    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v1
+
+    sput-object v1, LT1/b;->e:LO/g0;
+''', 1),
+        ('''    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->n:LO/g0;
+''', '''    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    const-string v4, "redondo"
+
+    sput-object v4, LT1/b;->n:LO/g0;
+''', 1),
+        ('''    invoke-static {v3, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->o:LO/g0;
+''', '''    sget-object v3, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-static {v3, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->o:LO/g0;
+
+    sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+''', 1),
+        ('''    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->r:LO/g0;
+''', '''    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    const-string v4, "suave"
+
+    sput-object v4, LT1/b;->r:LO/g0;
+''', 1),
+        ('''    invoke-static {v2, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->s:LO/g0;
+''', '''    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-static {v2, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;
+
+    move-result-object v4
+
+    sput-object v4, LT1/b;->s:LO/g0;
+
+    sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+''', 1),
+        ('    const v4, -0x45a5cd\n', '    const v4, -0xff0100\n', 1),
+        ('    const-string v4, "paleta"\n', '    const-string v4, "personalizado"\n', 1),
+    ),
+    'smali/com/ortiz/droidagent/MainActivity.smali': (
+        ('''    const-string v8, "theme"
+
+    const-string v9, "system"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', '''    const-string v8, "theme"
+
+    const-string v9, "dark"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', 1),
+        ('''    const-string v8, "language"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', '''    const-string v8, "language"
+
+    const-string v9, "system"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', 1),
+        ('''    const-string v8, "radius"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', '''    const-string v8, "radius"
+
+    const-string v9, "redondo"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', 1),
+        ('''    const-string v8, "gradientBackground"
+
+    invoke-interface {v0, v8, v7}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+''', '''    const-string v8, "gradientBackground"
+
+    const/4 v7, 0x0
+
+    invoke-interface {v0, v8, v7}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+''', 1),
+        ('''    const-string v8, "gradientIntensity"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', '''    const-string v8, "gradientIntensity"
+
+    const-string v9, "suave"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', 1),
+        ('''    const-string v8, "amoled"
+
+    invoke-interface {v0, v8, v4}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+''', '''    const-string v8, "amoled"
+
+    const/4 v7, 0x1
+
+    invoke-interface {v0, v8, v7}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+''', 1),
+        ('    const v10, -0x45a5cd\n', '    const v10, -0xff0100\n', 1),
+        ('    const-string v10, "paleta"\n', '    const-string v10, "personalizado"\n', 1),
+        ('''    const-string v8, "chatTamano"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', '''    const-string v8, "chatTamano"
+
+    const-string v9, "normal"
+
+    invoke-interface {v0, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+''', 1),
+    ),
+    'smali/T1/G.smali': (
+        ('    const-string v2, "app"\n', '    const-string v2, "serif"\n', 2),
+        ('    const-string v5, "app"\n', '    const-string v5, "serif"\n', 1),
+        ('    const-string v5, "sobria"\n', '    const-string v5, "fragua"\n', 1),
+        ('    const-string v1, "sobria"\n', '    const-string v1, "fragua"\n', 1),
+        ('    const-string v7, "sobria"\n', '    const-string v7, "fragua"\n', 1),
+    ),
+    'smali/T1/P0.smali': (
+        ('    const-string v0, "system"\n', '    const-string v0, "dark"\n', 1),
+        ('    const-string v10, "paleta"\n', '    const-string v10, "personalizado"\n', 1),
+        ('    const-string v7, "normal"\n', '    const-string v7, "redondo"\n', 1),
+        ('''    const-string v15, "gradientIntensity"
+
+    invoke-direct {v9, v15, v7}, Lc2/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+''', '''    const-string v15, "gradientIntensity"
+
+    const-string v7, "suave"
+
+    invoke-direct {v9, v15, v7}, Lc2/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+''', 1),
+        ('''    move-object/from16 v16, v15
+
+    sget-object v15, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    move-object/from16 v17, v8
+''', '''    move-object/from16 v16, v15
+
+    sget-object v15, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    move-object/from16 v17, v8
+''', 1),
+        ('''    const-string v15, "amoled"
+
+    invoke-direct {v7, v15, v0}, Lc2/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    move-object/from16 v22, v10
+''', '''    const-string v15, "amoled"
+
+    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-direct {v7, v15, v0}, Lc2/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    move-object/from16 v22, v10
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+''', 1),
+        ('    const-string v9, "app"\n', '    const-string v9, "serif"\n', 1),
+    ),
+    'smali/Z1/un.smali': (
+        ('    const-string v6, ".hefesto-tema"\n', '    const-string v6, ".forge-tema.json"\n', 1),
+    ),
+    'smali/Z1/qm.smali': (
+        ('    const-string v8, ".hefesto-tema"\n', '    const-string v8, ".forge-tema.json"\n', 1),
+    ),
+}
+for rel, replacements in theme_patches.items():
+    path = os.path.join(decoded, rel)
+    with open(path, 'r', encoding='utf-8') as handle:
+        text = handle.read()
+    for old, new, expected in replacements:
+        count = text.count(old)
+        if count != expected:
+            raise SystemExit(f'{rel} theme patch count {count}, expected {expected}: {old[:60]}')
+        text = text.replace(old, new)
+    with open(path, 'w', encoding='utf-8') as handle:
+        handle.write(text)
+
 log_level_path = os.path.join(decoded, 'smali/U1/l1.smali')
 with open(log_level_path, 'r', encoding='utf-8') as handle:
     smali = handle.read()
