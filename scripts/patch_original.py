@@ -30,6 +30,22 @@ for name in (
         raise SystemExit(f'missing logo target: {target}')
     shutil.copyfile(logo_source, target)
 
+package = 'com.forge.better.hefesto'
+manifest_path = os.path.join(decoded, 'AndroidManifest.xml')
+with open(manifest_path, 'r', encoding='utf-8') as handle:
+    manifest = handle.read()
+for old, new, expected in (
+    ('package="com.ortiz.droidagent"', f'package="{package}"', 1),
+    ('com.ortiz.droidagent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION', f'{package}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION', 2),
+    ('com.ortiz.droidagent.files', f'{package}.files', 1),
+    ('com.ortiz.droidagent.androidx-startup', f'{package}.androidx-startup', 1),
+):
+    if manifest.count(old) != expected:
+        raise SystemExit(f'manifest replacements for {old}: {manifest.count(old)}')
+    manifest = manifest.replace(old, new)
+with open(manifest_path, 'w', encoding='utf-8') as handle:
+    handle.write(manifest)
+
 url_replacements = (
     ('https://api.github.com/repos/ortiz1022009/Hefesto', 'https://api.github.com/repos/OnePlus5Elite/Forge'),
     ('https://github.com/ortiz1022009/Hefesto', 'https://github.com/OnePlus5Elite/Forge'),
@@ -40,6 +56,7 @@ url_replacements = (
 
 label_replacements = 0
 url_replacements_done = 0
+package_replacements = 0
 for root, _, files in os.walk(os.path.join(decoded, 'smali')):
     for name in files:
         if not name.endswith('.smali'):
@@ -53,10 +70,13 @@ for root, _, files in os.walk(os.path.join(decoded, 'smali')):
             if count:
                 text = text.replace(old, new)
                 url_replacements_done += count
-        lines = [
-            line.replace('Hefesto', 'Forge') if 'const-string' in line else line
-            for line in text.splitlines(keepends=True)
-        ]
+        lines = []
+        for line in text.splitlines(keepends=True):
+            if 'const-string' in line:
+                package_replacements += line.count('com.ortiz.droidagent')
+                line = line.replace('com.ortiz.droidagent', package)
+                line = line.replace('Hefesto', 'Forge')
+            lines.append(line)
         text = ''.join(lines)
         label_replacements += original.count('Hefesto') - text.count('Hefesto')
         if text != original:
@@ -73,4 +93,4 @@ if smali.count(old_level) != 1:
 with open(log_level_path, 'w', encoding='utf-8') as handle:
     handle.write(smali.replace(old_level, new_level))
 
-print('patched', decoded, 'labels', label_replacements, 'urls', url_replacements_done)
+print('patched', decoded, 'labels', label_replacements, 'urls', url_replacements_done, 'package', package_replacements)
