@@ -17,12 +17,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build APK from source
+      - name: Build Forge APK from original
         env:
           FORGE_KEYSTORE_BASE64: ${{ secrets.FORGE_KEYSTORE_BASE64 }}
         run: |
-          set -e
-          python3 android/build_apk.py
+          set -euo pipefail
+          curl -fsSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
+          curl -fsSL -o original.apk https://github.com/ortiz1022009/Hefesto/releases/download/v1.0.9/Hefesto-v1.0.9.apk
+          sha256sum -c - <<'EOF'
+          dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  apktool.jar
+          adbf97589ebbbe9505ca5ea85ea8c501d8bdea7bfdf05b1c14ef927c70ea4407  original.apk
+          EOF
+          java -jar apktool.jar d -f -o original-src original.apk
+          python3 scripts/patch_original.py original-src
+          java -jar apktool.jar b original-src -o Forge-unsigned.apk
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           APKSIGNER="$(find "$SDK/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1 || true)"
           ZIPALIGN="$(find "$SDK/build-tools" -type f -name zipalign 2>/dev/null | sort -V | tail -1 || true)"
