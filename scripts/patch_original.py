@@ -19,6 +19,15 @@ if count != 1:
 with open(strings_path, 'w', encoding='utf-8') as handle:
     handle.write(strings)
 
+apktool_yml = os.path.join(decoded, 'apktool.yml')
+with open(apktool_yml, 'r', encoding='utf-8') as handle:
+    yml = handle.read()
+yml, version_name_count = re.subn(r"(?m)^(  versionName: ).*$", r"\g<1>2.0", yml)
+if version_name_count != 1:
+    raise SystemExit(f'versionName replacements: {version_name_count}')
+with open(apktool_yml, 'w', encoding='utf-8') as handle:
+    handle.write(yml)
+
 logo_source = os.path.join(repo, 'logo_forge.png')
 for name in (
     'res/drawable-nodpi/ic_launcher_art.png',
