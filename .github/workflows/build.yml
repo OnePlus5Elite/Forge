@@ -18,6 +18,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Build APK from source
+        env:
+          FORGE_KEYSTORE_BASE64: ${{ secrets.FORGE_KEYSTORE_BASE64 }}
         run: |
           set -e
           python3 android/build_apk.py
@@ -28,7 +30,7 @@ jobs:
             echo "Android build-tools not found in $SDK"
             exit 1
           fi
-          keytool -genkeypair -v -keystore forge.jks -storepass forge1234 -keypass forge1234 -alias forge -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Forge, OU=Forge, O=Forge, L=Forge, S=Forge, C=US" >/dev/null
+          printf '%s' "$FORGE_KEYSTORE_BASE64" | base64 -d > forge.jks
           "$ZIPALIGN" -p -f 4 Forge-unsigned.apk Forge-aligned.apk
           "$APKSIGNER" sign --ks forge.jks --ks-pass pass:forge1234 --key-pass pass:forge1234 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out Forge.apk Forge-aligned.apk
           "$APKSIGNER" verify --verbose Forge.apk
