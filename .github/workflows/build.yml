@@ -1,0 +1,39 @@
+name: Build Forge APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build APK from sources if present
+        run: |
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+            find app -name "*.apk" -exec cp {} Forge-v1.0.9.apk \;
+          else
+            echo "No Android sources in main; publishing web/artifact bundle only"
+            zip -r Forge-main.zip . -x '.git/*' '*.apk'
+          fi
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-main
+          path: |
+            Forge-main.zip
+            Forge-v1.0.9.apk
+          if-no-files-found: ignore
