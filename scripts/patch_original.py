@@ -24,4 +24,14 @@ if not os.path.isfile(icon_path):
     raise SystemExit(f'missing icon: {icon_path}')
 shutil.copyfile(os.path.join(repo, 'ic_launcher_art.png'), icon_path)
 
+log_level_path = os.path.join(decoded, 'smali/U1/l1.smali')
+with open(log_level_path, 'r', encoding='utf-8') as handle:
+    smali = handle.read()
+old_level = '    const-string v11, "ERROR"'
+new_level = '    const-string v11, "error"'
+if smali.count(old_level) != 1:
+    raise SystemExit(f'log level replacements: {smali.count(old_level)}')
+with open(log_level_path, 'w', encoding='utf-8') as handle:
+    handle.write(smali.replace(old_level, new_level))
+
 print('patched', decoded)
