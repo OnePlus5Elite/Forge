@@ -1,0 +1,5 @@
+[
+ {"id": 1, "titulo": "La campana ya funciona", "cuerpo": "Los avisos generales de Hefesto llegan a este teléfono. No hace falta cuenta: solo se lee esta lista.", "fecha": "2026-11-10", "version": "1.0.7", "importante": true},
+ {"id": 2, "titulo": "glTF-Transform en Ágora", "cuerpo": "Ya está en la tienda: mira qué trae un modelo GLB, límpialo y aligéralo sin abrir Blender.", "fecha": "2026-11-09", "version": "1.0.7", "importante": false},
+ {"id": 3, "titulo": "Idioma en su propia ficha", "cuerpo": "El idioma salió de Apariencia y ahora se busca y se abre como cualquier otro ajuste.", "fecha": "2026-11-07", "version": "1.0.7", "importante": false}
+]

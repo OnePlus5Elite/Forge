@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Terminal de Hefesto (0.6.2.j «Terminal de verdad»). Es xterm.js (MIT, LICENSE-xterm.txt) dentro de
+  un WebView; la app le manda los bytes del pseudo-terminal por hefesto.escribir() y recibe lo que
+  se teclea por el puente Hefesto.entrada(). Todo lo que aquí hay de propio está en terminal.js.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="xterm.css">
+<style>
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("file:///android_res/font/jetbrainsmono_variable.ttf") format("truetype");
+    font-weight: 100 800;
+  }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #100f0d; }
+  body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  #terminal { position: absolute; left: 0; right: 0; top: 0; bottom: 0; padding: 4px 2px 2px 6px; touch-action: none; }
+  .xterm { height: 100%; }
+  .xterm .xterm-viewport { overflow-y: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .xterm .xterm-viewport::-webkit-scrollbar { width: 0; height: 0; }
+  .xterm-link-layer a, .xterm-underline-1 { text-decoration-color: rgba(255, 209, 102, 0.9); }
+  /* 0.6.5.c: la barrita de la selección ya no vive aquí (tapaba el texto); la pinta la app en la fila de teclas. */
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<script>
+/* 1.0.2: vigilancia en ES5 puro. Si el WebView es tan viejo que no carga xterm.js (sintaxis que
+   no entiende), terminal.js no llega a arrancar y antes quedaba una pantalla en blanco muda.
+   Este trozo lo entiende cualquier motor de la última década y avisa a la app (Hefesto.viejo)
+   si la terminal no arrancó en el plazo. La marca hefestoArranco la pone terminal.js al montar. */
+(function () {
+  function viejo(motivo) {
+    if (window.hefestoArranco) return;
+    try {
+      if (window.Hefesto && typeof Hefesto.viejo === 'function') Hefesto.viejo(String(motivo || ''));
+    } catch (e) { /* puente ausente */ }
+  }
+  window.setTimeout(function () { viejo('la terminal no arrancó en 4 segundos'); }, 4000);
+})();
+</script>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script src="addon-webgl.js"></script>
+<script src="addon-web-links.js"></script>
+<script src="terminal.js"></script>
+</body>
+</html>

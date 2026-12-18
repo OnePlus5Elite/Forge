@@ -1,4 +1,4 @@
-name: Build Forge
+name: Build Forge APK
 
 on:
   workflow_dispatch:
@@ -12,21 +12,29 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Build from sources if present
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build APK from source
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug
-            find . -name "*.apk" -exec cp {} Forge.apk \; -quit
-          else
-            echo "No Android sources in main; publishing web/artifact bundle only"
-            zip -r Forge-main.zip . -x '.git/*' '.github/workflows/*' '*.apk'
+          set -e
+          python3 android/build_apk.py
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER="$(find "$SDK/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1 || true)"
+          ZIPALIGN="$(find "$SDK/build-tools" -type f -name zipalign 2>/dev/null | sort -V | tail -1 || true)"
+          if [ -z "$APKSIGNER" ] || [ -z "$ZIPALIGN" ]; then
+            echo "Android build-tools not found in $SDK"
+            exit 1
           fi
-      - name: Upload artifact
+          keytool -genkeypair -v -keystore forge.jks -storepass forge1234 -keypass forge1234 -alias forge -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Forge, OU=Forge, O=Forge, L=Forge, S=Forge, C=US" >/dev/null
+          "$ZIPALIGN" -p -f 4 Forge-unsigned.apk Forge-aligned.apk
+          "$APKSIGNER" sign --ks forge.jks --ks-pass pass:forge1234 --key-pass pass:forge1234 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out Forge.apk Forge-aligned.apk
+          "$APKSIGNER" verify --verbose Forge.apk
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: forge-main
-          path: |
-            Forge-main.zip
-            Forge.apk
-          if-no-files-found: ignore
+          name: Forge-apk
+          path: Forge.apk
+          if-no-files-found: error

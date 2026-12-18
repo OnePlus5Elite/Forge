@@ -1,0 +1,3 @@
+Public domain
+
+This library is released by its authors into the public domain, with no copyright restrictions.
