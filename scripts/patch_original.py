@@ -19,15 +19,16 @@ if count != 1:
 with open(strings_path, 'w', encoding='utf-8') as handle:
     handle.write(strings)
 
-icon_path = os.path.join(decoded, 'res/drawable-nodpi/ic_launcher_art.png')
-if not os.path.isfile(icon_path):
-    raise SystemExit(f'missing icon: {icon_path}')
-shutil.copyfile(os.path.join(repo, 'ic_launcher_art.png'), icon_path)
-
-internal_logo_path = os.path.join(decoded, 'res/drawable-nodpi/logo_hefesto.png')
-if not os.path.isfile(internal_logo_path):
-    raise SystemExit(f'missing internal logo: {internal_logo_path}')
-shutil.copyfile(os.path.join(repo, 'logo_forge.png'), internal_logo_path)
+logo_source = os.path.join(repo, 'logo_forge.png')
+for name in (
+    'res/drawable-nodpi/ic_launcher_art.png',
+    'res/drawable-nodpi/logo_hefesto.png',
+    'res/drawable-nodpi/logo_hefesto_yunque.png',
+):
+    target = os.path.join(decoded, name)
+    if not os.path.isfile(target):
+        raise SystemExit(f'missing logo target: {target}')
+    shutil.copyfile(logo_source, target)
 
 log_level_path = os.path.join(decoded, 'smali/U1/l1.smali')
 with open(log_level_path, 'r', encoding='utf-8') as handle:
