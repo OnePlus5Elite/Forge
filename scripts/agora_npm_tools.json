@@ -1,0 +1,468 @@
+[
+  {
+    "id": "toolchain:npm-pnpm",
+    "clase": "herramienta",
+    "lema": "Gestor de paquetes rápido para Node.",
+    "origen": "https://pnpm.io",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere la pieza Web (Node.js). Instala el binario global con npm.",
+    "parche": null,
+    "proporciona": [
+      "pnpm"
+    ],
+    "ejemplos": [
+      "Instala dependencias del proyecto con pnpm install.",
+      "Ejecuta un script con pnpm run dev."
+    ],
+    "escena": {
+      "comando": "pnpm install",
+      "pasos": [
+        {
+          "detalle": "pnpm install",
+          "herramienta": "bash"
+        },
+        {
+          "detalle": "pnpm run dev",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Instala las dependencias con pnpm y arranca el proyecto.",
+      "respuesta": "Dependencias instaladas con pnpm y servidor de desarrollo en marcha.",
+      "resultado": "terminal",
+      "salida": "Lockfile is up to date\nDone in 2.1s"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "pnpm",
+      "subtitulo": "Gestor de paquetes rápido para Node",
+      "sonda": "command -v pnpm >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g pnpm@latest 2>&1 | tail -5\npnpm --version",
+      "quitar": "npm uninstall -g pnpm >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala pnpm de forma global con npm. Necesita Node.js (pieza Web).",
+      "mb": 20,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-vite",
+    "clase": "herramienta",
+    "lema": "Servidor de desarrollo y bundler para frontend.",
+    "origen": "https://vite.dev",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala la CLI global de Vite; los proyectos también pueden usar vite local en package.json.",
+    "parche": null,
+    "proporciona": [
+      "vite"
+    ],
+    "ejemplos": [
+      "Crea un proyecto web y arráncalo con Vite.",
+      "Empaqueta el frontend con vite build."
+    ],
+    "escena": {
+      "comando": "vite --version",
+      "pasos": [
+        {
+          "detalle": "vite --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Vite está instalado.",
+      "respuesta": "Vite está listo para usar.",
+      "resultado": "terminal",
+      "salida": "vite/6.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Vite",
+      "subtitulo": "CLI global de Vite",
+      "sonda": "command -v vite >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g vite@latest 2>&1 | tail -5\nvite --version",
+      "quitar": "npm uninstall -g vite >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala la CLI global de Vite con npm. Necesita Node.js.",
+      "mb": 15,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-tailwindcss",
+    "clase": "herramienta",
+    "lema": "Utilidades CSS para maquetar rápido.",
+    "origen": "https://tailwindcss.com",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala la CLI de Tailwind CSS v4 (@tailwindcss/cli). Requiere Node.js.",
+    "parche": null,
+    "proporciona": [
+      "tailwindcss"
+    ],
+    "ejemplos": [
+      "Genera CSS con Tailwind desde un archivo de entrada.",
+      "Compila estilos Tailwind en modo watch."
+    ],
+    "escena": {
+      "comando": "tailwindcss --help",
+      "pasos": [
+        {
+          "detalle": "tailwindcss --help",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Tailwind CSS está instalado.",
+      "respuesta": "Tailwind CSS CLI lista.",
+      "resultado": "terminal",
+      "salida": "tailwindcss v4.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Tailwind CSS",
+      "subtitulo": "CLI de Tailwind CSS",
+      "sonda": "command -v tailwindcss >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g @tailwindcss/cli@latest 2>&1 | tail -5\ntailwindcss --help 2>&1 | head -2",
+      "quitar": "npm uninstall -g @tailwindcss/cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala la CLI global de Tailwind CSS (@tailwindcss/cli). Necesita Node.js.",
+      "mb": 30,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-sass",
+    "clase": "herramienta",
+    "lema": "CSS con variables, anidado y mixins.",
+    "origen": "https://sass-lang.com",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala el compilador Sass (dart-sass) global.",
+    "parche": null,
+    "proporciona": [
+      "sass"
+    ],
+    "ejemplos": [
+      "Compila styles.scss a styles.css.",
+      "Vigila cambios SCSS con sass --watch."
+    ],
+    "escena": {
+      "comando": "sass --version",
+      "pasos": [
+        {
+          "detalle": "sass --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Sass está instalado.",
+      "respuesta": "Sass listo.",
+      "resultado": "terminal",
+      "salida": "1.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Sass",
+      "subtitulo": "Compilador de Sass/SCSS",
+      "sonda": "command -v sass >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g sass@latest 2>&1 | tail -5\nsass --version",
+      "quitar": "npm uninstall -g sass >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Sass (dart-sass) global con npm. Necesita Node.js.",
+      "mb": 10,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-esbuild",
+    "clase": "herramienta",
+    "lema": "Empaquetador JS/TS muy rápido.",
+    "origen": "https://esbuild.github.io",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala esbuild global.",
+    "parche": null,
+    "proporciona": [
+      "esbuild"
+    ],
+    "ejemplos": [
+      "Empaqueta app.ts en bundle.js con esbuild.",
+      "Minifica JavaScript con esbuild --minify."
+    ],
+    "escena": {
+      "comando": "esbuild --version",
+      "pasos": [
+        {
+          "detalle": "esbuild --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que esbuild está instalado.",
+      "respuesta": "esbuild listo.",
+      "resultado": "terminal",
+      "salida": "0.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "esbuild",
+      "subtitulo": "Bundler JS/TS rápido",
+      "sonda": "command -v esbuild >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g esbuild@latest 2>&1 | tail -5\nesbuild --version",
+      "quitar": "npm uninstall -g esbuild >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala esbuild global con npm. Necesita Node.js.",
+      "mb": 10,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-astro",
+    "clase": "herramienta",
+    "lema": "Framework para sitios web rápidos.",
+    "origen": "https://astro.build",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala la CLI global de Astro; para crear proyectos también puedes usar npm create astro@latest.",
+    "parche": null,
+    "proporciona": [
+      "astro"
+    ],
+    "ejemplos": [
+      "Crea un sitio con Astro y arráncalo.",
+      "Genera un build estático con astro build."
+    ],
+    "escena": {
+      "comando": "astro --version",
+      "pasos": [
+        {
+          "detalle": "astro --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Astro está instalado.",
+      "respuesta": "Astro listo.",
+      "resultado": "terminal",
+      "salida": "astro v5.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Astro",
+      "subtitulo": "CLI de Astro",
+      "sonda": "command -v astro >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g astro@latest 2>&1 | tail -5\nastro --version",
+      "quitar": "npm uninstall -g astro >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala la CLI global de Astro con npm. Para proyectos nuevos también sirve npm create astro@latest. Necesita Node.js.",
+      "mb": 40,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-sveltekit",
+    "clase": "herramienta",
+    "lema": "Framework web con Svelte.",
+    "origen": "https://svelte.dev",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala la CLI oficial de Svelte (sv) para crear y gestionar proyectos Svelte/SvelteKit (no instala un motor de juego).",
+    "parche": null,
+    "proporciona": [
+      "sv"
+    ],
+    "ejemplos": [
+      "Crea un proyecto SvelteKit con sv create.",
+      "Añade integraciones a un proyecto Svelte con sv add."
+    ],
+    "escena": {
+      "comando": "sv --version",
+      "pasos": [
+        {
+          "detalle": "sv --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que la CLI de Svelte está instalada.",
+      "respuesta": "CLI de Svelte lista.",
+      "resultado": "terminal",
+      "salida": "0.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "SvelteKit (sv)",
+      "subtitulo": "CLI para crear proyectos Svelte/SvelteKit",
+      "sonda": "command -v sv >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g sv@latest 2>&1 | tail -5\nsv --version",
+      "quitar": "npm uninstall -g sv >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala la CLI oficial de Svelte (sv) con npm. CLI para crear proyectos Svelte/SvelteKit (sv create, sv add). Necesita Node.js.",
+      "mb": 15,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  }
+]
