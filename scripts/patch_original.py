@@ -141,11 +141,58 @@ if [ -n \"$LIBRE_KB\" ] && [ \"$LIBRE_KB\" -lt 700000 ]; then
   echo \"ERROR: queda poco espacio libre (~$((LIBRE_KB/1024)) MB). Chromium necesita ~700 MB libres (descarga + desempaquetado). Libera espacio y vuelve a intentarlo.\"
   exit 1
 fi
+manual_install_chromium() {
+  PWCORE=/usr/local/lib/node_modules/playwright-core
+  REV=$(node -e \"try{const b=require('$PWCORE/browsers.json');const c=b.browsers.find(x=>x.name==='chromium');process.stdout.write(String(c.revision||''));}catch(e){}\" 2>/dev/null || true)
+  VER=$(node -e \"try{const b=require('$PWCORE/browsers.json');const c=b.browsers.find(x=>x.name==='chromium');process.stdout.write(String(c.browserVersion||''));}catch(e){}\" 2>/dev/null || true)
+  [ -n \"$REV\" ] || { echo \"No pude leer la revision de Chromium desde playwright-core.\"; return 1; }
+  if [ -n \"$VER\" ]; then
+    URL=\"https://cdn.playwright.dev/builds/cft/${VER}/linux-arm64/chrome-linux-arm64.zip\"
+  else
+    URL=\"https://cdn.playwright.dev/builds/chromium/${REV}/chromium-linux-arm64.zip\"
+  fi
+  DEST=\"/opt/hefesto/navegador/chromium-${REV}\"
+  TMP=\"/tmp/hefesto-chromium.zip\"
+  rm -rf \"$DEST\" \"$TMP\" 2>/dev/null || true
+  mkdir -p /opt/hefesto/navegador
+  echo \"Descargando Chromium manualmente: $URL\"
+  curl -L --retry 4 --retry-delay 2 -C - -o \"$TMP\" \"$URL\" >> /tmp/hefesto-chromium.log 2>&1 || { echo \"curl fallo al bajar Chromium\"; return 1; }
+  echo \"Desempaquetando Chromium...\"
+  RC=1
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q -o \"$TMP\" -d \"$DEST\" >> /tmp/hefesto-chromium.log 2>&1 && RC=0 || RC=$?
+  fi
+  if [ \"$RC\" != \"0\" ] && command -v python3 >/dev/null 2>&1; then
+    DEST=\"$DEST\" python3 - <<'PY' >> /tmp/hefesto-chromium.log 2>&1
+import zipfile, os
+z=zipfile.ZipFile('/tmp/hefesto-chromium.zip')
+dest=os.environ['DEST']
+os.makedirs(dest, exist_ok=True)
+z.extractall(dest)
+z.close()
+print('ok')
+PY
+    RC=$?
+  fi
+  rm -f \"$TMP\" 2>/dev/null || true
+  [ $RC -eq 0 ] || { echo \"No se pudo desempaquetar Chromium (falta unzip/python3 o el zip está dañado).\"; return 1; }
+  find \"$DEST\" -type f \\( -name chrome -o -name headless_shell -o -name chrome-headless-shell -o -name chrome_crashpad_handler \\) -exec chmod 755 {} + 2>/dev/null || true
+  touch \"$DEST/INSTALLATION_COMPLETE\" 2>/dev/null || true
+  find \"$DEST\" -type f -name chrome -print -quit 2>/dev/null | grep -q . && return 0
+  find \"$DEST\" -type f -name headless_shell -print -quit 2>/dev/null | grep -q . && return 0
+  echo \"No encontré el binario de Chrome tras desempaquetar.\"
+  return 1
+}
 instalar_chromium() {
   NAVEGADOR_CODIGO=0
   MALLOC_ARENA_MAX=2 NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=384\" PLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?
   tail -3 /tmp/hefesto-chromium.log || true
-  return $NAVEGADOR_CODIGO
+  if [ \"$NAVEGADOR_CODIGO\" != \"0\" ]; then
+    echo \"Instalador de Playwright falló (código $NAVEGADOR_CODIGO), intento descarga manual...\"
+    manual_install_chromium && return 0
+    return $NAVEGADOR_CODIGO
+  fi
+  return 0
 }
 instalar_chromium || true
 HAY_NAVEGADOR=no
