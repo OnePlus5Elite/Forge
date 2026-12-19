@@ -58,12 +58,27 @@ if indice_path.exists() and tools_path.exists():
     fichas = data.get('fichas', [])
     ids = {f.get('id') for f in fichas if isinstance(f, dict)}
     added = 0
+    by_id = {f.get('id'): f for f in fichas if isinstance(f, dict)}
     for tool in tools:
         tid = tool.get('id')
-        if tid and tid not in ids:
+        if not tid:
+            continue
+        cur = by_id.get(tid)
+        if cur is None:
             fichas.append(tool)
-            ids.add(tid)
+            by_id[tid] = tool
             added += 1
+            continue
+        ins = tool.get('instalacion')
+        if isinstance(ins, dict):
+            cur_ins = cur.get('instalacion')
+            if not isinstance(cur_ins, dict):
+                cur['instalacion'] = ins
+            else:
+                for k in ('icono', 'color'):
+                    v = ins.get(k)
+                    if isinstance(v, str) and v and cur_ins.get(k) != v:
+                        cur_ins[k] = v
     data['fichas'] = fichas
     indice_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     print(f'agora_npm_tools: added={added} total={len(fichas)}')
