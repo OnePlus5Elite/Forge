@@ -464,5 +464,995 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:npm-typescript",
+    "clase": "herramienta",
+    "lema": "Tipado estático para JavaScript.",
+    "origen": "https://www.typescriptlang.org",
+    "licencia": "Apache-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala el compilador TypeScript (tsc) global.",
+    "parche": null,
+    "proporciona": [
+      "tsc"
+    ],
+    "ejemplos": [
+      "Compila un archivo con tsc index.ts.",
+      "Inicia un proyecto con tsc --init."
+    ],
+    "escena": {
+      "comando": "tsc --version",
+      "pasos": [
+        {
+          "detalle": "tsc --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que TypeScript está instalado.",
+      "respuesta": "TypeScript listo.",
+      "resultado": "terminal",
+      "salida": "Version 5.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "TypeScript",
+      "subtitulo": "Compilador de TypeScript",
+      "sonda": "command -v tsc >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g typescript@latest 2>&1 | tail -5\ntsc --version",
+      "quitar": "npm uninstall -g typescript >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala TypeScript global con npm. Necesita Node.js (pieza Web).",
+      "mb": 60,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-eslint",
+    "clase": "herramienta",
+    "lema": "Encuentra y corrige problemas en tu código JS/TS.",
+    "origen": "https://eslint.org",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala ESLint global; la configuración vive en el proyecto.",
+    "parche": null,
+    "proporciona": [
+      "eslint"
+    ],
+    "ejemplos": [
+      "Revisa un archivo con eslint src/index.js.",
+      "Inicializa configuración con eslint --init (en proyectos con config local)."
+    ],
+    "escena": {
+      "comando": "eslint --version",
+      "pasos": [
+        {
+          "detalle": "eslint --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que ESLint está instalado.",
+      "respuesta": "ESLint listo.",
+      "resultado": "terminal",
+      "salida": "v9.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "ESLint",
+      "subtitulo": "Linter para JavaScript y TypeScript",
+      "sonda": "command -v eslint >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g eslint@latest 2>&1 | tail -5\neslint --version",
+      "quitar": "npm uninstall -g eslint >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala ESLint global con npm. Necesita Node.js.",
+      "mb": 35,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-prettier",
+    "clase": "herramienta",
+    "lema": "Formatea código de forma consistente.",
+    "origen": "https://prettier.io",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala Prettier global.",
+    "parche": null,
+    "proporciona": [
+      "prettier"
+    ],
+    "ejemplos": [
+      "Formatea un archivo con prettier --write index.js.",
+      "Comprueba formato con prettier --check ."
+    ],
+    "escena": {
+      "comando": "prettier --version",
+      "pasos": [
+        {
+          "detalle": "prettier --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Prettier está instalado.",
+      "respuesta": "Prettier listo.",
+      "resultado": "terminal",
+      "salida": "3.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Prettier",
+      "subtitulo": "Formateador de código",
+      "sonda": "command -v prettier >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g prettier@latest 2>&1 | tail -5\nprettier --version",
+      "quitar": "npm uninstall -g prettier >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Prettier global con npm. Necesita Node.js.",
+      "mb": 8,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-yarn",
+    "clase": "herramienta",
+    "lema": "Alternativa popular a npm para gestionar dependencias.",
+    "origen": "https://yarnpkg.com",
+    "licencia": "BSD-2-Clause",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Instala Yarn Classic/global con npm.",
+    "parche": null,
+    "proporciona": [
+      "yarn"
+    ],
+    "ejemplos": [
+      "Instala dependencias con yarn.",
+      "Ejecuta un script con yarn dev."
+    ],
+    "escena": {
+      "comando": "yarn --version",
+      "pasos": [
+        {
+          "detalle": "yarn --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Yarn está instalado.",
+      "respuesta": "Yarn listo.",
+      "resultado": "terminal",
+      "salida": "1.22.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Yarn",
+      "subtitulo": "Gestor de paquetes para Node",
+      "sonda": "command -v yarn >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g yarn@latest 2>&1 | tail -5\nyarn --version",
+      "quitar": "npm uninstall -g yarn >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Yarn global con npm. Necesita Node.js (pieza Web).",
+      "mb": 5,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-pm2",
+    "clase": "herramienta",
+    "lema": "Mantén apps Node en marcha y reinícialas si fallan.",
+    "origen": "https://pm2.keymetrics.io",
+    "licencia": "AGPL-3.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Útil para servidores/procesos Node persistentes.",
+    "parche": null,
+    "proporciona": [
+      "pm2"
+    ],
+    "ejemplos": [
+      "Arranca una app con pm2 start app.js.",
+      "Lista procesos con pm2 ls."
+    ],
+    "escena": {
+      "comando": "pm2 --version",
+      "pasos": [
+        {
+          "detalle": "pm2 --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que PM2 está instalado.",
+      "respuesta": "PM2 listo.",
+      "resultado": "terminal",
+      "salida": "5.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "PM2",
+      "subtitulo": "Gestor de procesos para Node",
+      "sonda": "command -v pm2 >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g pm2@latest 2>&1 | tail -5\npm2 --version",
+      "quitar": "npm uninstall -g pm2 >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala PM2 global con npm. Necesita Node.js.",
+      "mb": 35,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-vercel",
+    "clase": "herramienta",
+    "lema": "Despliega y gestiona proyectos en Vercel desde la terminal.",
+    "origen": "https://vercel.com/docs/cli",
+    "licencia": "Apache-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js y una cuenta Vercel para desplegar.",
+    "parche": null,
+    "proporciona": [
+      "vercel"
+    ],
+    "ejemplos": [
+      "Despliega el proyecto actual con vercel.",
+      "Enlaza un proyecto con vercel link."
+    ],
+    "escena": {
+      "comando": "vercel --version",
+      "pasos": [
+        {
+          "detalle": "vercel --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Vercel CLI está instalado.",
+      "respuesta": "Vercel CLI listo.",
+      "resultado": "terminal",
+      "salida": "Vercel CLI 3x.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Vercel CLI",
+      "subtitulo": "CLI para desplegar en Vercel",
+      "sonda": "command -v vercel >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g vercel@latest 2>&1 | tail -5\nvercel --version",
+      "quitar": "npm uninstall -g vercel >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Vercel CLI global con npm. Necesita Node.js; para desplegar también necesitas iniciar sesión en Vercel.",
+      "mb": 30,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-netlify",
+    "clase": "herramienta",
+    "lema": "Despliega y prueba sitios en Netlify desde la terminal.",
+    "origen": "https://docs.netlify.com/cli/get-started/",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js y una cuenta Netlify para desplegar.",
+    "parche": null,
+    "proporciona": [
+      "netlify"
+    ],
+    "ejemplos": [
+      "Despliega con netlify deploy.",
+      "Prueba localmente con netlify dev."
+    ],
+    "escena": {
+      "comando": "netlify --version",
+      "pasos": [
+        {
+          "detalle": "netlify --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Netlify CLI está instalado.",
+      "respuesta": "Netlify CLI listo.",
+      "resultado": "terminal",
+      "salida": "netlify-cli/"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Netlify CLI",
+      "subtitulo": "CLI para desplegar en Netlify",
+      "sonda": "command -v netlify >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g netlify-cli@latest 2>&1 | tail -5\nnetlify --version",
+      "quitar": "npm uninstall -g netlify-cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Netlify CLI global con npm. Necesita Node.js; para desplegar también necesitas iniciar sesión en Netlify.",
+      "mb": 120,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-wrangler",
+    "clase": "herramienta",
+    "lema": "Desarrolla y despliega en Cloudflare Workers y Pages.",
+    "origen": "https://developers.cloudflare.com/workers/wrangler/",
+    "licencia": "MIT OR Apache-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js y una cuenta Cloudflare para desplegar.",
+    "parche": null,
+    "proporciona": [
+      "wrangler"
+    ],
+    "ejemplos": [
+      "Inicia sesión con wrangler login.",
+      "Despliega un Worker con wrangler deploy."
+    ],
+    "escena": {
+      "comando": "wrangler --version",
+      "pasos": [
+        {
+          "detalle": "wrangler --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Wrangler está instalado.",
+      "respuesta": "Wrangler listo.",
+      "resultado": "terminal",
+      "salida": "wrangler"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Wrangler",
+      "subtitulo": "CLI de Cloudflare Workers/Pages",
+      "sonda": "command -v wrangler >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g wrangler@latest 2>&1 | tail -5\nwrangler --version",
+      "quitar": "npm uninstall -g wrangler >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Wrangler global con npm. Necesita Node.js; para desplegar también necesitas cuenta de Cloudflare.",
+      "mb": 80,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-http-server",
+    "clase": "herramienta",
+    "lema": "Sirve una carpeta por HTTP en segundos.",
+    "origen": "https://github.com/http-party/http-server",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Ideal para probar sitios estáticos localmente.",
+    "parche": null,
+    "proporciona": [
+      "http-server"
+    ],
+    "ejemplos": [
+      "Sirve la carpeta actual con http-server.",
+      "Sirve en un puerto concreto con http-server -p 8080."
+    ],
+    "escena": {
+      "comando": "http-server --version",
+      "pasos": [
+        {
+          "detalle": "http-server --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que http-server está instalado.",
+      "respuesta": "http-server listo.",
+      "resultado": "terminal",
+      "salida": "v14.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "http-server",
+      "subtitulo": "Servidor HTTP estático simple",
+      "sonda": "command -v http-server >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g http-server@latest 2>&1 | tail -5\nhttp-server --version",
+      "quitar": "npm uninstall -g http-server >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala http-server global con npm. Necesita Node.js.",
+      "mb": 2,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-serve",
+    "clase": "herramienta",
+    "lema": "Sirve archivos estáticos o un build de frontend.",
+    "origen": "https://github.com/vercel/serve",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Útil para previsualizar builds estáticos.",
+    "parche": null,
+    "proporciona": [
+      "serve"
+    ],
+    "ejemplos": [
+      "Sirve una carpeta con serve .",
+      "Sirve un build con serve dist."
+    ],
+    "escena": {
+      "comando": "serve --version",
+      "pasos": [
+        {
+          "detalle": "serve --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que serve está instalado.",
+      "respuesta": "serve listo.",
+      "resultado": "terminal",
+      "salida": "14.x.x"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "serve",
+      "subtitulo": "Servidor estático para sitios web",
+      "sonda": "command -v serve >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g serve@latest 2>&1 | tail -5\nserve --version",
+      "quitar": "npm uninstall -g serve >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala serve global con npm. Necesita Node.js.",
+      "mb": 2,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-angular-cli",
+    "clase": "herramienta",
+    "lema": "Crea y gestiona proyectos Angular.",
+    "origen": "https://angular.dev/tools/cli",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. CLI pesado: la instalación puede tardar y ocupar bastante espacio en el teléfono.",
+    "parche": null,
+    "proporciona": [
+      "ng"
+    ],
+    "ejemplos": [
+      "Crea un proyecto con ng new mi-app.",
+      "Arranca el servidor con ng serve."
+    ],
+    "escena": {
+      "comando": "ng version",
+      "pasos": [
+        {
+          "detalle": "ng version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Angular CLI está instalado.",
+      "respuesta": "Angular CLI listo.",
+      "resultado": "terminal",
+      "salida": "Angular CLI:"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Angular CLI",
+      "subtitulo": "CLI oficial de Angular",
+      "sonda": "command -v ng >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g @angular/cli@latest 2>&1 | tail -5\nng --version",
+      "quitar": "npm uninstall -g @angular/cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Angular CLI global con npm. Necesita Node.js. Aviso: paquete pesado, puede tardar varios minutos en instalarse.",
+      "mb": 250,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-vue-cli",
+    "clase": "herramienta",
+    "lema": "Crea y gestiona proyectos Vue con Vue CLI.",
+    "origen": "https://cli.vuejs.org",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. CLI pesado/legacy: puede tardar en instalar; para proyectos nuevos Vue recomienda Vite/create-vue.",
+    "parche": null,
+    "proporciona": [
+      "vue"
+    ],
+    "ejemplos": [
+      "Crea un proyecto con vue create mi-app.",
+      "Abre la UI con vue ui."
+    ],
+    "escena": {
+      "comando": "vue --version",
+      "pasos": [
+        {
+          "detalle": "vue --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Vue CLI está instalado.",
+      "respuesta": "Vue CLI listo.",
+      "resultado": "terminal",
+      "salida": "@vue/cli"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Vue CLI",
+      "subtitulo": "CLI para proyectos Vue (legacy)",
+      "sonda": "command -v vue >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g @vue/cli@latest 2>&1 | tail -5\nvue --version",
+      "quitar": "npm uninstall -g @vue/cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Vue CLI global con npm. Necesita Node.js. Aviso: paquete pesado y considerado legado (para proyectos nuevos suele preferirse Vite).",
+      "mb": 120,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-nuxi",
+    "clase": "herramienta",
+    "lema": "Crea y gestiona proyectos Nuxt (Vue).",
+    "origen": "https://nuxt.com",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Paquete de tamaño medio; puede tardar en instalar en el teléfono.",
+    "parche": null,
+    "proporciona": [
+      "nuxi"
+    ],
+    "ejemplos": [
+      "Crea un proyecto con nuxi init mi-app.",
+      "Arranca desarrollo con nuxi dev."
+    ],
+    "escena": {
+      "comando": "nuxi --version",
+      "pasos": [
+        {
+          "detalle": "nuxi --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Nuxt CLI está instalado.",
+      "respuesta": "Nuxt CLI listo.",
+      "resultado": "terminal",
+      "salida": ""
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Nuxt CLI",
+      "subtitulo": "CLI de Nuxt",
+      "sonda": "command -v nuxi >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g nuxi@latest 2>&1 | tail -5\nnuxi --version",
+      "quitar": "npm uninstall -g nuxi >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Nuxt CLI (nuxi) global con npm. Necesita Node.js.",
+      "mb": 60,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-capacitor",
+    "clase": "herramienta",
+    "lema": "Lleva apps web a iOS/Android con Capacitor.",
+    "origen": "https://capacitorjs.com",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. CLI de tamaño medio; compilar apps nativas requiere además el SDK/plataforma correspondiente.",
+    "parche": null,
+    "proporciona": [
+      "cap"
+    ],
+    "ejemplos": [
+      "Inicializa Capacitor con cap init.",
+      "Sincroniza web con cap sync."
+    ],
+    "escena": {
+      "comando": "cap --version",
+      "pasos": [
+        {
+          "detalle": "cap --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Capacitor CLI está instalado.",
+      "respuesta": "Capacitor CLI listo.",
+      "resultado": "terminal",
+      "salida": ""
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Capacitor CLI",
+      "subtitulo": "CLI de Capacitor",
+      "sonda": "command -v cap >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g @capacitor/cli@latest 2>&1 | tail -5\ncap --version",
+      "quitar": "npm uninstall -g @capacitor/cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Capacitor CLI global con npm. Necesita Node.js. Aviso: crear/compilar proyectos nativos requiere las plataformas/SDK correspondientes.",
+      "mb": 40,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:npm-quasar",
+    "clase": "herramienta",
+    "lema": "Crea apps Vue con Quasar (web, PWA, móvil, desktop).",
+    "origen": "https://quasar.dev/start/quasar-cli",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Requiere Node.js. Paquete de tamaño medio; la primera creación de proyecto descarga dependencias.",
+    "parche": null,
+    "proporciona": [
+      "quasar"
+    ],
+    "ejemplos": [
+      "Crea un proyecto con quasar create mi-app.",
+      "Arranca desarrollo con quasar dev."
+    ],
+    "escena": {
+      "comando": "quasar --version",
+      "pasos": [
+        {
+          "detalle": "quasar --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Quasar CLI está instalado.",
+      "respuesta": "Quasar CLI listo.",
+      "resultado": "terminal",
+      "salida": ""
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Quasar CLI",
+      "subtitulo": "CLI de Quasar Framework",
+      "sonda": "command -v quasar >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Primero hace falta la pieza Web (Node.js).\"; exit 1; }\nnpm install -g @quasar/cli@latest 2>&1 | tail -5\nquasar --version",
+      "quitar": "npm uninstall -g @quasar/cli >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala Quasar CLI global con npm. Necesita Node.js. Aviso: puede tardar en instalar y los proyectos descargan dependencias adicionales.",
+      "mb": 40,
+      "icono": "web",
+      "color": "",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]
