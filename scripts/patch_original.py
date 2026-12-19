@@ -85,6 +85,7 @@ for root, _, files in os.walk(os.path.join(decoded, 'smali')):
                 package_replacements += line.count('com.ortiz.droidagent')
                 line = line.replace('com.ortiz.droidagent', package)
                 line = line.replace('Hefesto', 'Forge')
+                line = line.replace('"1.0.9"', '"2.0"')
             lines.append(line)
         text = ''.join(lines)
         label_replacements += original.count('Hefesto') - text.count('Hefesto')
