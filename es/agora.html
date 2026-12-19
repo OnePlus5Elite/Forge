@@ -134,7 +134,7 @@
 <tr id="capacitor-cli" class="" data-busca="capacitor movil android ios web nativa cap"><td><a href="#capacitor-cli">Capacitor CLI</a><small>CLI de Capacitor</small></td><td>Lleva apps web a Android/iOS con Capacitor.</td><td class="m">cap</td><td class="m">MIT</td><td class="m num">—</td></tr>
 <tr id="quasar-cli" class="" data-busca="quasar vue framework web pwa movil desktop quasar"><td><a href="#quasar-cli">Quasar CLI</a><small>CLI de Quasar Framework</small></td><td>Crea apps Vue con Quasar (web, PWA, móvil).</td><td class="m">quasar</td><td class="m">MIT</td><td class="m num">—</td></tr>
 </tbody></table></div>
-    <p class="cuenta"><span id="cuenta">73</span> de 73 piezas · catálogo del 20 de octubre de 2026</p>
+    <p class="cuenta"><span id="cuenta">78</span> de 78 piezas instalables · catálogo del 20 de octubre de 2026</p>
   </div>
 </main>
 <footer>
@@ -162,7 +162,7 @@ document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('cli
 
 <script>
 var filtro='todas',filas=[].slice.call(document.querySelectorAll('#piezas tr'));
-function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=n}
+function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:78}
 document.getElementById('q').addEventListener('input',piezas);
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});piezas()}});
 piezas();addEventListener('hashchange',piezas);

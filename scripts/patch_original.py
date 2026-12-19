@@ -70,6 +70,14 @@ if indice_path.exists() and tools_path.exists():
 else:
     print(f'agora_npm_tools: skipped (indice={indice_path.exists()} tools={tools_path.exists()})')
 
+p_smali = ROOT / 'smali/W1/P.smali'
+if p_smali.exists():
+    t = p_smali.read_text()
+    guard = '    iget-object v1, v0, LW1/I;->c:LW1/T;\n\n    if-nez v1, :cond_0\n\n    sget-object v0, Ld2/w;->d:Ld2/w;\n\n    return-object v0\n\n    :cond_0'
+    if guard in t:
+        p_smali.write_text(t.replace(guard, '    :cond_0', 1))
+        print('agora catalog entries: enabled bundled install scripts')
+
 replacements = {
     'https://hefesto-96k.pages.dev': 'https://oneplus5elite.github.io/Forge',
     'https://github.com/ortiz1022009/Hefesto': 'https://github.com/OnePlus5Elite/Forge',
