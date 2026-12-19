@@ -143,7 +143,7 @@ if [ -n \"$LIBRE_KB\" ] && [ \"$LIBRE_KB\" -lt 700000 ]; then
 fi
 instalar_chromium() {
   NAVEGADOR_CODIGO=0
-  MALLOC_ARENA_MAX=2 NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=384" PLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?
+  MALLOC_ARENA_MAX=2 NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=384\" PLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?
   tail -3 /tmp/hefesto-chromium.log || true
   return $NAVEGADOR_CODIGO
 }
