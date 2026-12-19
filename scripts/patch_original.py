@@ -131,6 +131,50 @@ for path in smali_root.rglob('*.smali'):
     # Fix OpenCode log level: upstream passes --log-level ERROR but opencode expects lowercase (e.g. error).
     if path.as_posix().endswith('smali/U1/l1.smali') and 'const-string v11, "ERROR"' in new:
         new = new.replace('const-string v11, "ERROR"', 'const-string v11, "error"', 1)
+    # Chromium (hefesto_pagina): make install more robust on proot/low-memory devices.
+    if path.as_posix().endswith('smali/W1/k1.smali') and 'playwright-core install chromium' in new:
+        old_block = r'''NAVEGADOR_CODIGO=0\nPLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?\ntail -3 /tmp/hefesto-chromium.log || true\nHAY_NAVEGADOR=no\nif find /opt/hefesto/navegador -type f -name chrome -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi\nif find /opt/hefesto/navegador -type f -name headless_shell -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi\nif [ \"$HAY_NAVEGADOR\" != \"si\" ]; then\n  if [ \"$NAVEGADOR_CODIGO\" != \"0\" ]; then\n    echo \"ERROR: no se pudo bajar Chromium: el instalador fall\u00f3 (c\u00f3digo $NAVEGADOR_CODIGO).\"\n    echo \"Lo \u00faltimo que dijo:\"\n    tail -6 /tmp/hefesto-chromium.log 2>/dev/null || true\n    echo \"No es la red: suele ser falta de espacio (Chromium ocupa \u2248 420 MB) o que proot no puede arrancar el binario en este Android.\"\n  else\n    echo \"ERROR: el navegador no lleg\u00f3 a bajarse (la descarga se cort\u00f3 a mitad).\"\n    echo \"Vuelve a intentarlo: lo bajado se reanuda. Si se repite, avisa desde Ajustes \u2192 Contar un problema.\"\n  fi\n  exit 1\nfi'''
+        new_block = r'''# comprobar espacio libre (zip ~200 MB + desempaquetado ~420 MB)
+LIBRE_KB=$(df -Pk /opt/hefesto 2>/dev/null | tail -n 1 | { read _fs _b _u avail _r; echo $avail; })
+[ -n \\"$LIBRE_KB\\" ] || LIBRE_KB=$(df -Pk / 2>/dev/null | tail -n 1 | { read _fs _b _u avail _r; echo $avail; })
+if [ -n \"$LIBRE_KB\" ] && [ \"$LIBRE_KB\" -lt 700000 ]; then
+  echo \"ERROR: queda poco espacio libre (~$((LIBRE_KB/1024)) MB). Chromium necesita ~700 MB libres (descarga + desempaquetado). Libera espacio y vuelve a intentarlo.\"
+  exit 1
+fi
+instalar_chromium() {
+  NAVEGADOR_CODIGO=0
+  PLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?
+  tail -3 /tmp/hefesto-chromium.log || true
+  return $NAVEGADOR_CODIGO
+}
+instalar_chromium || true
+HAY_NAVEGADOR=no
+if find /opt/hefesto/navegador -type f -name chrome -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi
+if find /opt/hefesto/navegador -type f -name headless_shell -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi
+if [ \"$HAY_NAVEGADOR\" != \"si\" ]; then
+  echo \"Primer intento fall\u00f3; limpio descarga parcial y reintento una vez...\"
+  rm -rf /opt/hefesto/navegador/chromium-* /opt/hefesto/navegador/.links/* 2>/dev/null || true
+  instalar_chromium || true
+  HAY_NAVEGADOR=no
+  if find /opt/hefesto/navegador -type f -name chrome -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi
+  if find /opt/hefesto/navegador -type f -name headless_shell -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi
+fi
+if [ \"$HAY_NAVEGADOR\" != \"si\" ]; then
+  echo \"ERROR: no se pudo instalar Chromium (el instalador fall\u00f3, c\u00f3digo $NAVEGADOR_CODIGO).\"
+  echo \"Lo \u00faltimo que dijo:\"
+  tail -8 /tmp/hefesto-chromium.log 2>/dev/null || true
+  LIBRE_MB=$(df -Pm /opt/hefesto 2>/dev/null | tail -n 1 | { read _fs _b _u avail _r; echo $avail; })
+  [ -n \\"$LIBRE_MB\\" ] || LIBRE_MB=$(df -Pm / 2>/dev/null | tail -n 1 | { read _fs _b _u avail _r; echo $avail; })
+  [ -n \"$LIBRE_MB\" ] && echo \"Espacio libre ahora: ${LIBRE_MB} MB.\"
+  echo \"Suele ser falta de espacio (necesita ~700 MB libres) o un fallo del instalador de Node/proot en este Android (crash tipo 'double free' / c\u00f3digo 134). Libera espacio y vuelve a intentarlo; si se repite, avisa desde Ajustes \u2192 Contar un problema.\"
+  exit 1
+fi'''
+        if old_block not in new:
+            print('NOT FOUND')
+        else:
+            new = new.replace(old_block, new_block)
+            print('replaced')
+
     if new != text:
         path.write_text(new)
         count += 1
