@@ -26,8 +26,9 @@ manifest = ROOT / 'AndroidManifest.xml'
 if manifest.exists():
     m = manifest.read_text()
     m = m.replace('package="com.ortiz.droidagent"', 'package="com.forge.better.hefesto"', 1)
-    m = m.replace('android:name="com.ortiz.droidagent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 'android:name="com.forge.better.hefesto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 1)
-    m = m.replace('android:permission="com.ortiz.droidagent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 'android:permission="com.forge.better.hefesto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 1)
+    m = m.replace('android:name="com.ortiz.droidagent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 'android:name="com.forge.better.hefesto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"')
+    m = m.replace('android:permission="com.ortiz.droidagent.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"', 'android:permission="com.forge.better.hefesto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"')
+    m = m.replace('android:authorities="com.ortiz.droidagent.files"', 'android:authorities="com.forge.better.hefesto.files"')
     m = m.replace('android:authorities="com.ortiz.droidagent.provider"', 'android:authorities="com.forge.better.hefesto.provider"', 1)
     m = m.replace('android:authorities="com.ortiz.droidagent.androidx-startup"', 'android:authorities="com.forge.better.hefesto.androidx-startup"', 1)
     m = m.replace('android:authorities="com.ortiz.droidagent.firebaseinitprovider"', 'android:authorities="com.forge.better.hefesto.firebaseinitprovider"', 1)
@@ -85,6 +86,12 @@ replacements = {
     'com.ortiz.droidagent.GODOT_EXPORT_CANCELLED': 'com.forge.better.hefesto.GODOT_EXPORT_CANCELLED',
     'com.ortiz.droidagent.BLENDER_EXPORT_PROGRESS': 'com.forge.better.hefesto.BLENDER_EXPORT_PROGRESS',
     'com.ortiz.droidagent.BLENDER_EXPORT_LOG': 'com.forge.better.hefesto.BLENDER_EXPORT_LOG',
+    'com.ortiz.droidagent.DETENER': 'com.forge.better.hefesto.DETENER',
+    'com.ortiz.droidagent.DETENER_SI': 'com.forge.better.hefesto.DETENER_SI',
+    'com.ortiz.droidagent.DETENER_NO': 'com.forge.better.hefesto.DETENER_NO',
+    'com.ortiz.droidagent.VOZ_PARA': 'com.forge.better.hefesto.VOZ_PARA',
+    'com.ortiz.droidagent.VOZ_SIGUE': 'com.forge.better.hefesto.VOZ_SIGUE',
+    'com.ortiz.droidagent.VOZ_PAUSA': 'com.forge.better.hefesto.VOZ_PAUSA',
 }
 
 smali_root = ROOT / 'smali'
