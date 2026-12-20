@@ -13,7 +13,7 @@ for d in (RES, DRAWABLE):
     d.mkdir(parents=True, exist_ok=True)
 
 logo = REPO / 'logo_forge.png'
-for name in ('ic_launcher_art.png', 'logo_hefesto.png', 'logo_hefesto_yunque.png'):
+for name in ('ic_launcher_art.png', 'ic_launcher_art_viejo.png', 'ic_launcher_art_yunque.png', 'logo_hefesto.png', 'logo_hefesto_yunque.png'):
     shutil.copy2(logo, DRAWABLE / name)
 
 strings = ROOT / 'res/values/strings.xml'
