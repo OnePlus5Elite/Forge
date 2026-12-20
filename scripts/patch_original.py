@@ -75,13 +75,24 @@ if indice_path.exists() and tools_path.exists():
             if not isinstance(cur_ins, dict):
                 cur['instalacion'] = ins
             else:
-                for k in ('icono', 'color'):
+                for k in ('icono', 'color', 'icono_fuente'):
                     v = ins.get(k)
                     if isinstance(v, str) and v and cur_ins.get(k) != v:
                         cur_ins[k] = v
     data['fichas'] = fichas
     indice_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     print(f'agora_npm_tools: added={added} total={len(fichas)}')
+    icons_src = REPO / 'scripts/agora_icons'
+    icons_dst = ROOT / 'unknown/agora/icons'
+    if icons_src.exists():
+        icons_dst.mkdir(parents=True, exist_ok=True)
+        copied = 0
+        for svg in icons_src.glob('*.svg'):
+            dst = icons_dst / svg.name
+            if not dst.exists() or dst.read_bytes() != svg.read_bytes():
+                shutil.copy2(svg, dst)
+                copied += 1
+        print(f'agora_icons: copied={copied} total={len(list(icons_src.glob("*.svg")))}')
 else:
     print(f'agora_npm_tools: skipped (indice={indice_path.exists()} tools={tools_path.exists()})')
 
