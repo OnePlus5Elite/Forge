@@ -3445,5 +3445,907 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:postgresql",
+    "clase": "herramienta",
+    "lema": "La base de datos de producción, en tu teléfono.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "PostgreSQL",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Pieza pesada: ~250 MB. No usa systemd; inicia el servidor manualmente cuando lo necesites.",
+    "parche": null,
+    "proporciona": [
+      "psql"
+    ],
+    "ejemplos": [
+      "Instala PostgreSQL en el Linux de Forge.",
+      "Usa psql desde la terminal."
+    ],
+    "escena": {
+      "comando": "psql",
+      "pasos": [
+        {
+          "detalle": "psql",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que PostgreSQL está instalado.",
+      "respuesta": "PostgreSQL disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "psql listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "PostgreSQL",
+      "subtitulo": "Servidor PostgreSQL (pesado, arranque manual)",
+      "sonda": "command -v psql >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes postgresql postgresql-client\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v psql >/dev/null 2>&1\npsql --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove postgresql postgresql-client >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "datos"
+      ],
+      "grupo": "datos",
+      "info": "Instala PostgreSQL y sus clientes con hefesto_paquetes. No hay systemd: arranca el servidor a mano desde la terminal. El cliente psql queda en /usr/bin.",
+      "mb": 250,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#3F51B5",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mariadb",
+    "clase": "herramienta",
+    "lema": "Base de datos SQL compatible con MySQL.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Pieza pesada: ~220 MB. No usa systemd; arranca manualmente y no expongas puertos sin querer.",
+    "parche": null,
+    "proporciona": [
+      "mariadb"
+    ],
+    "ejemplos": [
+      "Instala MariaDB en el Linux de Forge.",
+      "Usa mariadb desde la terminal."
+    ],
+    "escena": {
+      "comando": "mariadb",
+      "pasos": [
+        {
+          "detalle": "mariadb",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que MariaDB está instalado.",
+      "respuesta": "MariaDB disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "mariadb listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "MariaDB",
+      "subtitulo": "Servidor MariaDB (pesado, arranque manual)",
+      "sonda": "command -v mariadb >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes mariadb-server mariadb-client\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v mariadb >/dev/null 2>&1\nmariadb --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove mariadb-server mariadb-client >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "datos"
+      ],
+      "grupo": "datos",
+      "info": "Instala MariaDB server y cliente con hefesto_paquetes. No hay systemd: arranca mariadbd a mano desde la terminal. El cliente mariadb queda en /usr/bin.",
+      "mb": 220,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#3F51B5",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:plantuml",
+    "clase": "herramienta",
+    "lema": "Diagramas UML desde texto.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita Java; el guion instala default-jre-headless. Ejemplo: plantuml -tsvg diagrama.puml.",
+    "parche": null,
+    "proporciona": [
+      "plantuml"
+    ],
+    "ejemplos": [
+      "Instala PlantUML en el Linux de Forge.",
+      "Usa plantuml desde la terminal."
+    ],
+    "escena": {
+      "comando": "plantuml",
+      "pasos": [
+        {
+          "detalle": "plantuml",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que PlantUML está instalado.",
+      "respuesta": "PlantUML disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "plantuml listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "PlantUML",
+      "subtitulo": "Diagramas UML (necesita Java)",
+      "sonda": "command -v plantuml >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes plantuml default-jre-headless\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v plantuml >/dev/null 2>&1\nplantuml --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove plantuml default-jre-headless >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "imagen"
+      ],
+      "grupo": "imagen",
+      "info": "Instala PlantUML y un JRE con hefesto_paquetes. Genera PNG/SVG desde archivos .puml sin GUI.",
+      "mb": 90,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#7B1FA2",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:lazygit",
+    "clase": "herramienta",
+    "lema": "Interfaz de terminal para Git.",
+    "origen": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Se abre en Terminal; no es GUI. Necesita un repositorio Git.",
+    "parche": null,
+    "proporciona": [
+      "lazygit"
+    ],
+    "ejemplos": [
+      "Instala lazygit en el Linux de Forge.",
+      "Usa lazygit desde la terminal."
+    ],
+    "escena": {
+      "comando": "lazygit",
+      "pasos": [
+        {
+          "detalle": "lazygit",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que lazygit está instalado.",
+      "respuesta": "lazygit disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "lazygit listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "lazygit",
+      "subtitulo": "Git en pantalla completa",
+      "sonda": "command -v lazygit >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/lazygit\nX=/var/cache/hefesto/descargas/lazygit-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz\" \"$D/lazygit_0.68.0_linux_arm64.tar.gz\"\ntar -xzf \"$D/lazygit_0.68.0_linux_arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'lazygit' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró lazygit en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/lazygit\nrm -rf \"$D\" \"$X\"\ncommand -v lazygit >/dev/null 2>&1\nlazygit --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/lazygit\nrm -rf /var/cache/hefesto/descargas/lazygit*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga lazygit ARM64 oficial con hefesto_descarga e instala lazygit en /usr/local/bin.",
+      "mb": 8,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:starship",
+    "clase": "herramienta",
+    "lema": "Prompt de terminal rápido y personalizable.",
+    "origen": "https://github.com/starship/starship/releases/download/v1.28.1",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para usarlo, añade eval \"$(starship init bash)\" a tu shell; el binario queda instalado.",
+    "parche": null,
+    "proporciona": [
+      "starship"
+    ],
+    "ejemplos": [
+      "Instala starship en el Linux de Forge.",
+      "Usa starship desde la terminal."
+    ],
+    "escena": {
+      "comando": "starship",
+      "pasos": [
+        {
+          "detalle": "starship",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que starship está instalado.",
+      "respuesta": "starship disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "starship listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "starship",
+      "subtitulo": "Prompt moderno",
+      "sonda": "command -v starship >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/starship\nX=/var/cache/hefesto/descargas/starship-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-unknown-linux-musl.tar.gz\" \"$D/starship-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/starship-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'starship' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró starship en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/starship\nrm -rf \"$D\" \"$X\"\ncommand -v starship >/dev/null 2>&1\nstarship --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/starship\nrm -rf /var/cache/hefesto/descargas/starship*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga starship ARM64 oficial con hefesto_descarga e instala starship en /usr/local/bin.",
+      "mb": 6,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:delta",
+    "clase": "herramienta",
+    "lema": "Diff y logs de Git con colores.",
+    "origen": "https://github.com/dandavison/delta/releases/download/0.25.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Útil con git diff y git log; se configura en ~/.gitconfig.",
+    "parche": null,
+    "proporciona": [
+      "delta"
+    ],
+    "ejemplos": [
+      "Instala delta en el Linux de Forge.",
+      "Usa delta desde la terminal."
+    ],
+    "escena": {
+      "comando": "delta",
+      "pasos": [
+        {
+          "detalle": "delta",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que delta está instalado.",
+      "respuesta": "delta disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "delta listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "delta",
+      "subtitulo": "Visor de diffs",
+      "sonda": "command -v delta >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/delta\nX=/var/cache/hefesto/descargas/delta-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-aarch64-unknown-linux-gnu.tar.gz\" \"$D/delta-0.25.0-aarch64-unknown-linux-gnu.tar.gz\"\ntar -xzf \"$D/delta-0.25.0-aarch64-unknown-linux-gnu.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'delta' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró delta en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/delta\nrm -rf \"$D\" \"$X\"\ncommand -v delta >/dev/null 2>&1\ndelta --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/delta\nrm -rf /var/cache/hefesto/descargas/delta*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga delta ARM64 oficial con hefesto_descarga e instala delta en /usr/local/bin.",
+      "mb": 8,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:trivy",
+    "clase": "herramienta",
+    "lema": "Escanea dependencias, imágenes y configuración.",
+    "origen": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "No instala Docker; escanea directorios y archivos del proyecto.",
+    "parche": null,
+    "proporciona": [
+      "trivy"
+    ],
+    "ejemplos": [
+      "Instala trivy en el Linux de Forge.",
+      "Usa trivy desde la terminal."
+    ],
+    "escena": {
+      "comando": "trivy",
+      "pasos": [
+        {
+          "detalle": "trivy",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que trivy está instalado.",
+      "respuesta": "trivy disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "trivy listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "trivy",
+      "subtitulo": "Escáner de seguridad",
+      "sonda": "command -v trivy >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/trivy\nX=/var/cache/hefesto/descargas/trivy-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz\" \"$D/trivy_0.77.0_Linux-ARM64.tar.gz\"\ntar -xzf \"$D/trivy_0.77.0_Linux-ARM64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'trivy' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró trivy en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/trivy\nrm -rf \"$D\" \"$X\"\ncommand -v trivy >/dev/null 2>&1\ntrivy --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/trivy\nrm -rf /var/cache/hefesto/descargas/trivy*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga trivy ARM64 oficial con hefesto_descarga e instala trivy en /usr/local/bin.",
+      "mb": 30,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:gitleaks",
+    "clase": "herramienta",
+    "lema": "Busca secretos filtrados en repositorios.",
+    "origen": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: gitleaks detect --source . --no-git.",
+    "parche": null,
+    "proporciona": [
+      "gitleaks"
+    ],
+    "ejemplos": [
+      "Instala gitleaks en el Linux de Forge.",
+      "Usa gitleaks desde la terminal."
+    ],
+    "escena": {
+      "comando": "gitleaks",
+      "pasos": [
+        {
+          "detalle": "gitleaks",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que gitleaks está instalado.",
+      "respuesta": "gitleaks disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "gitleaks listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "gitleaks",
+      "subtitulo": "Detector de secretos",
+      "sonda": "command -v gitleaks >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/gitleaks\nX=/var/cache/hefesto/descargas/gitleaks-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_arm64.tar.gz\" \"$D/gitleaks_8.30.1_linux_arm64.tar.gz\"\ntar -xzf \"$D/gitleaks_8.30.1_linux_arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'gitleaks' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró gitleaks en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/gitleaks\nrm -rf \"$D\" \"$X\"\ncommand -v gitleaks >/dev/null 2>&1\ngitleaks --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/gitleaks\nrm -rf /var/cache/hefesto/descargas/gitleaks*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga gitleaks ARM64 oficial con hefesto_descarga e instala gitleaks en /usr/local/bin.",
+      "mb": 12,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:cosign",
+    "clase": "herramienta",
+    "lema": "Firma y verifica artefactos OCI.",
+    "origen": "https://github.com/sigstore/cosign/releases/download/v3.1.7",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "No instala Docker; trabaja con imágenes y blobs desde la terminal.",
+    "parche": null,
+    "proporciona": [
+      "cosign"
+    ],
+    "ejemplos": [
+      "Instala cosign en el Linux de Forge.",
+      "Usa cosign desde la terminal."
+    ],
+    "escena": {
+      "comando": "cosign",
+      "pasos": [
+        {
+          "detalle": "cosign",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que cosign está instalado.",
+      "respuesta": "cosign disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "cosign listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "cosign",
+      "subtitulo": "Firma de artefactos",
+      "sonda": "command -v cosign >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/cosign\nX=/var/cache/hefesto/descargas/cosign-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-arm64\" \"$D/cosign-linux-arm64\"\ninstall -m 755 \"$D/cosign-linux-arm64\" /usr/local/bin/cosign\nrm -rf \"$D\" \"$X\"\ncommand -v cosign >/dev/null 2>&1\ncosign --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/cosign\nrm -rf /var/cache/hefesto/descargas/cosign*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de cosign con hefesto_descarga y lo instala en /usr/local/bin.",
+      "mb": 25,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:shfmt",
+    "clase": "herramienta",
+    "lema": "Formatea guiones shell.",
+    "origen": "https://github.com/mvdan/sh/releases/download/v3.15.0",
+    "licencia": "BSD-3-Clause",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: shfmt -w scripts/*.sh.",
+    "parche": null,
+    "proporciona": [
+      "shfmt"
+    ],
+    "ejemplos": [
+      "Instala shfmt en el Linux de Forge.",
+      "Usa shfmt desde la terminal."
+    ],
+    "escena": {
+      "comando": "shfmt",
+      "pasos": [
+        {
+          "detalle": "shfmt",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que shfmt está instalado.",
+      "respuesta": "shfmt disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "shfmt listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "shfmt",
+      "subtitulo": "Formateador de shell",
+      "sonda": "command -v shfmt >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/shfmt\nX=/var/cache/hefesto/descargas/shfmt-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64\" \"$D/shfmt_v3.15.0_linux_arm64\"\ninstall -m 755 \"$D/shfmt_v3.15.0_linux_arm64\" /usr/local/bin/shfmt\nrm -rf \"$D\" \"$X\"\ncommand -v shfmt >/dev/null 2>&1\nshfmt --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/shfmt\nrm -rf /var/cache/hefesto/descargas/shfmt*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de shfmt con hefesto_descarga y lo instala en /usr/local/bin.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:hadolint",
+    "clase": "herramienta",
+    "lema": "Revisa Dockerfiles sin ejecutar Docker.",
+    "origen": "https://github.com/hadolint/hadolint/releases/download/v2.17.0",
+    "licencia": "GPL-3.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "No instala Docker; solo analiza Dockerfiles.",
+    "parche": null,
+    "proporciona": [
+      "hadolint"
+    ],
+    "ejemplos": [
+      "Instala hadolint en el Linux de Forge.",
+      "Usa hadolint desde la terminal."
+    ],
+    "escena": {
+      "comando": "hadolint",
+      "pasos": [
+        {
+          "detalle": "hadolint",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que hadolint está instalado.",
+      "respuesta": "hadolint disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "hadolint listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "hadolint",
+      "subtitulo": "Linter de Dockerfile",
+      "sonda": "command -v hadolint >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/hadolint\nX=/var/cache/hefesto/descargas/hadolint-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64\" \"$D/hadolint-linux-arm64\"\ninstall -m 755 \"$D/hadolint-linux-arm64\" /usr/local/bin/hadolint\nrm -rf \"$D\" \"$X\"\ncommand -v hadolint >/dev/null 2>&1\nhadolint --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/hadolint\nrm -rf /var/cache/hefesto/descargas/hadolint*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de hadolint con hefesto_descarga y lo instala en /usr/local/bin.",
+      "mb": 10,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:pgcli",
+    "clase": "herramienta",
+    "lema": "Cliente PostgreSQL con autocompletado.",
+    "origen": "https://pypi.org/project/pgcli",
+    "licencia": "MIT/Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita toolchain:python y un PostgreSQL accesible; no instala servidor.",
+    "parche": null,
+    "proporciona": [
+      "pgcli"
+    ],
+    "ejemplos": [
+      "Instala pgcli en el Linux de Forge.",
+      "Usa pgcli desde la terminal."
+    ],
+    "escena": {
+      "comando": "pgcli",
+      "pasos": [
+        {
+          "detalle": "pgcli",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que pgcli está instalado.",
+      "respuesta": "pgcli disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "pgcli listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "pgcli",
+      "subtitulo": "Shell interactivo para PostgreSQL",
+      "sonda": "command -v pgcli >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages pgcli >/tmp/pgcli-install.log 2>&1 || python3 -m pip install --user pgcli >/tmp/pgcli-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v pgcli >/dev/null 2>&1\npgcli --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y pgcli >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "datos"
+      ],
+      "grupo": "datos",
+      "info": "Instala pgcli con python3 -m pip --user. Deja pgcli en ~/.local/bin.",
+      "mb": 12,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#3F51B5",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mycli",
+    "clase": "herramienta",
+    "lema": "Cliente MySQL/MariaDB con autocompletado.",
+    "origen": "https://pypi.org/project/mycli",
+    "licencia": "MIT/Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita toolchain:python y un MySQL/MariaDB accesible; no instala servidor.",
+    "parche": null,
+    "proporciona": [
+      "mycli"
+    ],
+    "ejemplos": [
+      "Instala mycli en el Linux de Forge.",
+      "Usa mycli desde la terminal."
+    ],
+    "escena": {
+      "comando": "mycli",
+      "pasos": [
+        {
+          "detalle": "mycli",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que mycli está instalado.",
+      "respuesta": "mycli disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "mycli listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "mycli",
+      "subtitulo": "Shell interactivo para MySQL",
+      "sonda": "command -v mycli >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages mycli >/tmp/mycli-install.log 2>&1 || python3 -m pip install --user mycli >/tmp/mycli-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v mycli >/dev/null 2>&1\nmycli --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y mycli >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "datos"
+      ],
+      "grupo": "datos",
+      "info": "Instala mycli con python3 -m pip --user. Deja mycli en ~/.local/bin.",
+      "mb": 12,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#3F51B5",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:litecli",
+    "clase": "herramienta",
+    "lema": "Cliente SQLite con autocompletado.",
+    "origen": "https://pypi.org/project/litecli",
+    "licencia": "MIT/Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita toolchain:python; abre archivos .db existentes.",
+    "parche": null,
+    "proporciona": [
+      "litecli"
+    ],
+    "ejemplos": [
+      "Instala litecli en el Linux de Forge.",
+      "Usa litecli desde la terminal."
+    ],
+    "escena": {
+      "comando": "litecli",
+      "pasos": [
+        {
+          "detalle": "litecli",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que litecli está instalado.",
+      "respuesta": "litecli disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "litecli listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "litecli",
+      "subtitulo": "Shell interactivo para SQLite",
+      "sonda": "command -v litecli >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages litecli >/tmp/litecli-install.log 2>&1 || python3 -m pip install --user litecli >/tmp/litecli-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v litecli >/dev/null 2>&1\nlitecli --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y litecli >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "datos"
+      ],
+      "grupo": "datos",
+      "info": "Instala litecli con python3 -m pip --user. Deja litecli en ~/.local/bin.",
+      "mb": 10,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#3F51B5",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]
