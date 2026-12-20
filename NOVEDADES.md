@@ -1,3 +1,21 @@
+## 2.0 — Forge con identidad propia y Ágora ampliada
+
+**Descargar:** [Forge-v2.0.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) · 126,2 MB · Android 8.0+ · 64 bits
+
+### Nuevo
+
+- Forge ya tiene nombre, logo e iconos propios, y se instala con su paquete (`com.forge.better.hefesto`).
+- Ágora incorpora más de cien herramientas instalables: compiladores, editores, redes, bases de datos, nube, tipografías y utilidades, con iconos propios y descripciones traducidas.
+- El catálogo viaja dentro del APK y funciona sin depender de una firma remota; la web muestra 156 piezas, 154 de ellas instalables.
+- Chromium tiene una instalación alternativa para teléfonos con poca memoria.
+
+### Corregido
+
+- La web oficial y los enlaces para compartir apuntan a `oneplus5elite.github.io/Forge`.
+- Forge se puede instalar junto a Hefesto: el proveedor de archivos y los permisos ya no chocan.
+- OpenCode se abre con el nivel de registro correcto y los textos incrustados ya no rompen la compilación.
+- Las fichas de Ágora muestran iconos en lugar de etiquetas grises.
+
 ## 1.0.9 — PDF comprimido, idioma estable y Ágora traducida
 
 **Descargar:** [Forge-v1.0.9.apk](https://github.com/OnePlus5Elite/Forge/releases/download/v1.0.9/Forge-v1.0.9.apk) · 126,0 MB · Android 8.0+ · 64 bits
