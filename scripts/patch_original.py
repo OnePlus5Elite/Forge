@@ -120,6 +120,7 @@ if p_smali.exists():
 
 replacements = {
     'https://hefesto-96k.pages.dev': 'https://oneplus5elite.github.io/Forge',
+    'https://ortiz1022009.github.io/Hefesto': 'https://oneplus5elite.github.io/Forge',
     'https://ortiz1022009.github.io/Forge': 'https://oneplus5elite.github.io/Forge',
     'https://github.com/ortiz1022009/Hefesto': 'https://github.com/OnePlus5Elite/Forge',
     'https://api.github.com/repos/ortiz1022009/Hefesto/actions/workflows/build.yml/runs?per_page=1': 'https://api.github.com/repos/OnePlus5Elite/Forge/actions/workflows/build.yml/runs?per_page=1',
