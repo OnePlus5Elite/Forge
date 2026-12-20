@@ -274,4 +274,28 @@ fi'''.replace('\n', '\\n')
         path.write_text(new)
         count += 1
 
+theme_file = REPO / 'adjuntos/black-and-green.hefesto-tema.json'
+p0_smali = ROOT / 'smali/T1/P0.smali'
+if theme_file.exists() and p0_smali.exists():
+    theme_json = json.dumps(json.loads(theme_file.read_text()), ensure_ascii=True, separators=(',', ':'))
+    theme_literal = theme_json.replace('\\', '\\\\').replace('"', '\\"')
+    t = p0_smali.read_text()
+    old = '''    const-string v3, "aparienciaGuardada"
+
+    const-string v4, ""
+
+    invoke-interface {v0, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0'''
+    new = old.replace('const-string v4, ""', f'const-string v4, "{theme_literal}"', 1)
+    if old in t:
+        p0_smali.write_text(t.replace(old, new, 1))
+        print('forge default theme: applied black-and-green.hefesto-tema.json')
+    elif new in t:
+        print('forge default theme: already applied')
+    else:
+        print('forge default theme: startup block not found')
+
 print(f'patched smali files: {count}')
