@@ -4347,5 +4347,645 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:socat",
+    "clase": "herramienta",
+    "lema": "Conecta sockets, puertos y tuberías.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: socat TCP-LISTEN:8080,fork TCP:127.0.0.1:3000.",
+    "parche": null,
+    "proporciona": [
+      "socat"
+    ],
+    "ejemplos": [
+      "Instala socat en el Linux de Forge.",
+      "Usa socat desde la terminal."
+    ],
+    "escena": {
+      "comando": "socat",
+      "pasos": [
+        {
+          "detalle": "socat",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que socat está instalado.",
+      "respuesta": "socat disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "socat listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "socat",
+      "subtitulo": "Socket relay de terminal",
+      "sonda": "command -v socat >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes socat\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v socat >/dev/null 2>&1\nsocat --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove socat >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "red"
+      ],
+      "grupo": "red",
+      "info": "Instala socat con hefesto_paquetes. Permite reenviar TCP/UDP y unir descriptores sin root.",
+      "mb": 4,
+      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "color": "#0277BD",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:netcat",
+    "clase": "herramienta",
+    "lema": "Lee y escribe datos por red desde la terminal.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "BSD-3-Clause",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: nc -l 127.0.0.1 9000. No necesita root para puertos altos.",
+    "parche": null,
+    "proporciona": [
+      "nc"
+    ],
+    "ejemplos": [
+      "Instala netcat en el Linux de Forge.",
+      "Usa nc desde la terminal."
+    ],
+    "escena": {
+      "comando": "nc",
+      "pasos": [
+        {
+          "detalle": "nc",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que netcat está instalado.",
+      "respuesta": "netcat disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "nc listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "netcat",
+      "subtitulo": "Cliente/servidor nc",
+      "sonda": "command -v nc >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes netcat-openbsd\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v nc >/dev/null 2>&1\nnc --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove netcat-openbsd >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "red"
+      ],
+      "grupo": "red",
+      "info": "Instala netcat-openbsd con hefesto_paquetes y deja el comando nc en /usr/bin.",
+      "mb": 2,
+      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "color": "#0277BD",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mtr",
+    "clase": "herramienta",
+    "lema": "Rutas de red con pérdida y latencia.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Sin GUI: mtr funciona dentro de Terminal; usa mtr -rw para un informe rápido.",
+    "parche": null,
+    "proporciona": [
+      "mtr"
+    ],
+    "ejemplos": [
+      "Instala mtr en el Linux de Forge.",
+      "Usa mtr desde la terminal."
+    ],
+    "escena": {
+      "comando": "mtr",
+      "pasos": [
+        {
+          "detalle": "mtr",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que mtr está instalado.",
+      "respuesta": "mtr disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "mtr listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "mtr",
+      "subtitulo": "Diagnóstico de red",
+      "sonda": "command -v mtr >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes mtr-tiny\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v mtr >/dev/null 2>&1\nmtr --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove mtr-tiny >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "red"
+      ],
+      "grupo": "red",
+      "info": "Instala mtr-tiny con hefesto_paquetes. Deja mtr en /usr/bin para diagnosticar saltos de red.",
+      "mb": 4,
+      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "color": "#0277BD",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:dnsutils",
+    "clase": "herramienta",
+    "lema": "Consulta DNS con dig y nslookup.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "ISC",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: dig example.com A +short.",
+    "parche": null,
+    "proporciona": [
+      "dig"
+    ],
+    "ejemplos": [
+      "Instala dnsutils en el Linux de Forge.",
+      "Usa dig desde la terminal."
+    ],
+    "escena": {
+      "comando": "dig",
+      "pasos": [
+        {
+          "detalle": "dig",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que dnsutils está instalado.",
+      "respuesta": "dnsutils disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "dig listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "dnsutils",
+      "subtitulo": "Herramientas DNS",
+      "sonda": "command -v dig >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes dnsutils\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v dig >/dev/null 2>&1\ndig --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove dnsutils >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "red"
+      ],
+      "grupo": "red",
+      "info": "Instala dnsutils con hefesto_paquetes. Deja dig, nslookup y host en /usr/bin.",
+      "mb": 3,
+      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "color": "#0277BD",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:traceroute",
+    "clase": "herramienta",
+    "lema": "Muestra la ruta que siguen los paquetes.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: traceroute example.com. No necesita root.",
+    "parche": null,
+    "proporciona": [
+      "traceroute"
+    ],
+    "ejemplos": [
+      "Instala traceroute en el Linux de Forge.",
+      "Usa traceroute desde la terminal."
+    ],
+    "escena": {
+      "comando": "traceroute",
+      "pasos": [
+        {
+          "detalle": "traceroute",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que traceroute está instalado.",
+      "respuesta": "traceroute disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "traceroute listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "traceroute",
+      "subtitulo": "Rastreo de ruta",
+      "sonda": "command -v traceroute >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes traceroute\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v traceroute >/dev/null 2>&1\ntraceroute --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove traceroute >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "red"
+      ],
+      "grupo": "red",
+      "info": "Instala traceroute con hefesto_paquetes y lo deja listo desde la terminal.",
+      "mb": 2,
+      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "color": "#0277BD",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mediainfo",
+    "clase": "herramienta",
+    "lema": "Detalles técnicos de vídeo y audio.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "BSD-2-Clause",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: mediainfo video.mp4.",
+    "parche": null,
+    "proporciona": [
+      "mediainfo"
+    ],
+    "ejemplos": [
+      "Instala MediaInfo en el Linux de Forge.",
+      "Usa mediainfo desde la terminal."
+    ],
+    "escena": {
+      "comando": "mediainfo",
+      "pasos": [
+        {
+          "detalle": "mediainfo",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que MediaInfo está instalado.",
+      "respuesta": "MediaInfo disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "mediainfo listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "MediaInfo",
+      "subtitulo": "Metadatos de multimedia",
+      "sonda": "command -v mediainfo >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes mediainfo\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v mediainfo >/dev/null 2>&1\nmediainfo --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove mediainfo >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "multimedia"
+      ],
+      "grupo": "multimedia",
+      "info": "Instala mediainfo con hefesto_paquetes. Muestra códecs, bitrate y duración sin GUI.",
+      "mb": 6,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#7B1FA2",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:exiftool",
+    "clase": "herramienta",
+    "lema": "Lee y edita metadatos de archivos.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-1.0-or-later",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: exiftool foto.jpg. Puede quitar EXIF con exiftool -all= foto.jpg.",
+    "parche": null,
+    "proporciona": [
+      "exiftool"
+    ],
+    "ejemplos": [
+      "Instala exiftool en el Linux de Forge.",
+      "Usa exiftool desde la terminal."
+    ],
+    "escena": {
+      "comando": "exiftool",
+      "pasos": [
+        {
+          "detalle": "exiftool",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que exiftool está instalado.",
+      "respuesta": "exiftool disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "exiftool listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "exiftool",
+      "subtitulo": "Metadatos de imágenes",
+      "sonda": "command -v exiftool >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes libimage-exiftool-perl\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v exiftool >/dev/null 2>&1\nexiftool --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove libimage-exiftool-perl >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "multimedia"
+      ],
+      "grupo": "multimedia",
+      "info": "Instala libimage-exiftool-perl con hefesto_paquetes. Deja exiftool en /usr/bin.",
+      "mb": 8,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#7B1FA2",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:qpdf",
+    "clase": "herramienta",
+    "lema": "Inspecciona y repara PDFs desde la terminal.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: qpdf --check archivo.pdf.",
+    "parche": null,
+    "proporciona": [
+      "qpdf"
+    ],
+    "ejemplos": [
+      "Instala qpdf en el Linux de Forge.",
+      "Usa qpdf desde la terminal."
+    ],
+    "escena": {
+      "comando": "qpdf",
+      "pasos": [
+        {
+          "detalle": "qpdf",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que qpdf está instalado.",
+      "respuesta": "qpdf disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "qpdf listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "qpdf",
+      "subtitulo": "Herramientas PDF",
+      "sonda": "command -v qpdf >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes qpdf\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v qpdf >/dev/null 2>&1\nqpdf --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove qpdf >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "documentos"
+      ],
+      "grupo": "documentos",
+      "info": "Instala qpdf con hefesto_paquetes. Permite unir, dividir y comprobar PDFs sin GUI.",
+      "mb": 6,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#009688",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:poppler",
+    "clase": "herramienta",
+    "lema": "Convierte y extrae texto de PDFs.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "GPL-2.0-or-later",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: pdftoppm -png -r 100 archivo.pdf pagina.",
+    "parche": null,
+    "proporciona": [
+      "pdftoppm"
+    ],
+    "ejemplos": [
+      "Instala Poppler en el Linux de Forge.",
+      "Usa pdftoppm desde la terminal."
+    ],
+    "escena": {
+      "comando": "pdftoppm",
+      "pasos": [
+        {
+          "detalle": "pdftoppm",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Poppler está instalado.",
+      "respuesta": "Poppler disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "pdftoppm listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Poppler",
+      "subtitulo": "PDF a texto e imágenes",
+      "sonda": "command -v pdftoppm >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes poppler-utils\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v pdftoppm >/dev/null 2>&1\npdftoppm --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove poppler-utils >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "documentos"
+      ],
+      "grupo": "documentos",
+      "info": "Instala poppler-utils con hefesto_paquetes. Deja pdftoppm, pdfinfo, pdftotext y pdfimages.",
+      "mb": 15,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#009688",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:pdf",
+    "clase": "herramienta",
+    "lema": "Procesa y comprime PDFs y PostScript.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "AGPL-3.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: gs -sDEVICE=pdfwrite -o salida.pdf entrada.pdf.",
+    "parche": null,
+    "proporciona": [
+      "gs"
+    ],
+    "ejemplos": [
+      "Instala Ghostscript en el Linux de Forge.",
+      "Usa gs desde la terminal."
+    ],
+    "escena": {
+      "comando": "gs",
+      "pasos": [
+        {
+          "detalle": "gs",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Ghostscript está instalado.",
+      "respuesta": "Ghostscript disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "gs listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Ghostscript",
+      "subtitulo": "Intérprete PostScript/PDF",
+      "sonda": "command -v gs >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes ghostscript\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v gs >/dev/null 2>&1\ngs --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove ghostscript >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "documentos"
+      ],
+      "grupo": "documentos",
+      "info": "Instala ghostscript con hefesto_paquetes y deja gs en /usr/bin.",
+      "mb": 20,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#009688",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]
