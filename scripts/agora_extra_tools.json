@@ -2350,5 +2350,1100 @@
       ],
       "mb": 5
     }
+  },
+  {
+    "id": "toolchain:ruby",
+    "clase": "herramienta",
+    "lema": "El lenguaje de Rails, Jekyll y muchos guiones.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ruby y Bundler se instalan desde los paquetes de Ubuntu ARM64.",
+    "parche": null,
+    "proporciona": [
+      "ruby",
+      "bundle"
+    ],
+    "ejemplos": [
+      "Instala Ruby en el Linux de Forge.",
+      "Usa ruby desde la terminal."
+    ],
+    "escena": {
+      "comando": "ruby",
+      "pasos": [
+        {
+          "detalle": "ruby",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Ruby está instalado.",
+      "respuesta": "Ruby disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "ruby listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Ruby",
+      "subtitulo": "Ruby y Bundler desde apt",
+      "sonda": "command -v ruby >/dev/null 2>&1 && command -v bundle >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes ruby ruby-dev bundler\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v ruby >/dev/null 2>&1 && command -v bundle >/dev/null 2>&1\nruby --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove ruby ruby-dev bundler >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala Ruby y Bundler con hefesto_paquetes. Deja ruby y bundle en /usr/bin.",
+      "mb": 35,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:php",
+    "clase": "herramienta",
+    "lema": "Webs con PHP 8.3 y Composer.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para servir el proyecto usa php -S desde la terminal; no hace falta root.",
+    "parche": null,
+    "proporciona": [
+      "php",
+      "composer"
+    ],
+    "ejemplos": [
+      "Instala PHP en el Linux de Forge.",
+      "Usa php desde la terminal."
+    ],
+    "escena": {
+      "comando": "php",
+      "pasos": [
+        {
+          "detalle": "php",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que PHP está instalado.",
+      "respuesta": "PHP disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "php listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "PHP",
+      "subtitulo": "PHP CLI y Composer desde apt",
+      "sonda": "command -v php >/dev/null 2>&1 && command -v composer >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes php-cli composer\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v php >/dev/null 2>&1 && command -v composer >/dev/null 2>&1\nphp --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove php-cli composer >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala php-cli y Composer con hefesto_paquetes. No instala servidor web ni systemd.",
+      "mb": 45,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:bat",
+    "clase": "herramienta",
+    "lema": "Un cat con colores y paginación.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "En Ubuntu el paquete bat puede instalar batcat; la sonda y el guion contemplan ambos nombres.",
+    "parche": null,
+    "proporciona": [
+      "bat"
+    ],
+    "ejemplos": [
+      "Instala bat en el Linux de Forge.",
+      "Usa bat desde la terminal."
+    ],
+    "escena": {
+      "comando": "bat",
+      "pasos": [
+        {
+          "detalle": "bat",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que bat está instalado.",
+      "respuesta": "bat disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "bat listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "bat",
+      "subtitulo": "Cat moderno con resaltado",
+      "sonda": "command -v bat >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes bat\nmkdir -p /usr/local/bin\nln -sf \"$(command -v batcat)\" /usr/local/bin/bat\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v bat >/dev/null 2>&1\nbat --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/bat\nhefesto_paquetes --remove bat >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala bat con hefesto_paquetes. Si Ubuntu instala el binario como batcat, crea /usr/local/bin/bat -> batcat.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:fd",
+    "clase": "herramienta",
+    "lema": "Busca archivos por nombre, rápido y con color.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "El paquete de Ubuntu se llama fd-find; el comando resultante es fd.",
+    "parche": null,
+    "proporciona": [
+      "fd"
+    ],
+    "ejemplos": [
+      "Instala fd en el Linux de Forge.",
+      "Usa fd desde la terminal."
+    ],
+    "escena": {
+      "comando": "fd",
+      "pasos": [
+        {
+          "detalle": "fd",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que fd está instalado.",
+      "respuesta": "fd disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "fd listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "fd",
+      "subtitulo": "Buscador de archivos",
+      "sonda": "command -v fd >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes fd-find\nmkdir -p /usr/local/bin\nln -sf \"$(command -v fdfind)\" /usr/local/bin/fd\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v fd >/dev/null 2>&1\nfd --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/fd\nhefesto_paquetes --remove fd-find >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala fd-find con hefesto_paquetes y crea /usr/local/bin/fd -> fdfind cuando el paquete solo ofrece fdfind.",
+      "mb": 3,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:htop",
+    "clase": "herramienta",
+    "lema": "Procesos y consumo en tiempo real.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para salir pulsa q; no necesita systemd.",
+    "parche": null,
+    "proporciona": [
+      "htop"
+    ],
+    "ejemplos": [
+      "Instala htop en el Linux de Forge.",
+      "Usa htop desde la terminal."
+    ],
+    "escena": {
+      "comando": "htop",
+      "pasos": [
+        {
+          "detalle": "htop",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que htop está instalado.",
+      "respuesta": "htop disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "htop listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "htop",
+      "subtitulo": "Monitor de procesos",
+      "sonda": "command -v htop >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes htop\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v htop >/dev/null 2>&1\nhtop --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove htop >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala htop con hefesto_paquetes. Funciona en la terminal sin root.",
+      "mb": 2,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:ncdu",
+    "clase": "herramienta",
+    "lema": "Descubre qué carpetas ocupan más.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Selecciona una carpeta y pulsa Enter; q sale del programa.",
+    "parche": null,
+    "proporciona": [
+      "ncdu"
+    ],
+    "ejemplos": [
+      "Instala ncdu en el Linux de Forge.",
+      "Usa ncdu desde la terminal."
+    ],
+    "escena": {
+      "comando": "ncdu",
+      "pasos": [
+        {
+          "detalle": "ncdu",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que ncdu está instalado.",
+      "respuesta": "ncdu disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "ncdu listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "ncdu",
+      "subtitulo": "Uso de disco por carpeta",
+      "sonda": "command -v ncdu >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes ncdu\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v ncdu >/dev/null 2>&1\nncdu --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove ncdu >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala ncdu con hefesto_paquetes y lo deja listo para analizar el disco desde la terminal.",
+      "mb": 2,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:shellcheck",
+    "clase": "herramienta",
+    "lema": "Encuentra errores en guiones Bash.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: shellcheck scripts/patch_original.py no; usa shellcheck tu_script.sh.",
+    "parche": null,
+    "proporciona": [
+      "shellcheck"
+    ],
+    "ejemplos": [
+      "Instala shellcheck en el Linux de Forge.",
+      "Usa shellcheck desde la terminal."
+    ],
+    "escena": {
+      "comando": "shellcheck",
+      "pasos": [
+        {
+          "detalle": "shellcheck",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que shellcheck está instalado.",
+      "respuesta": "shellcheck disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "shellcheck listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "shellcheck",
+      "subtitulo": "Linter de scripts shell",
+      "sonda": "command -v shellcheck >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes shellcheck\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v shellcheck >/dev/null 2>&1\nshellcheck --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove shellcheck >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala shellcheck con hefesto_paquetes. Analiza .sh antes de ejecutarlos.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:graphviz",
+    "clase": "herramienta",
+    "lema": "Diagramas a partir de texto.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: dot -Tsvg grafo.dot -o grafo.svg.",
+    "parche": null,
+    "proporciona": [
+      "dot"
+    ],
+    "ejemplos": [
+      "Instala Graphviz en el Linux de Forge.",
+      "Usa dot desde la terminal."
+    ],
+    "escena": {
+      "comando": "dot",
+      "pasos": [
+        {
+          "detalle": "dot",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Graphviz está instalado.",
+      "respuesta": "Graphviz disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "dot listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Graphviz",
+      "subtitulo": "Diagramas desde DOT",
+      "sonda": "command -v dot >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes graphviz\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v dot >/dev/null 2>&1\ndot --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove graphviz >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala Graphviz con hefesto_paquetes. Deja dot, neato y las demás herramientas del paquete.",
+      "mb": 15,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:duckdb",
+    "clase": "herramienta",
+    "lema": "SQL analítico sobre archivos locales.",
+    "origen": "https://github.com/duckdb/duckdb/releases/download/v2.0.1",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Binario ARM64 oficial; no necesita root ni servicios.",
+    "parche": null,
+    "proporciona": [
+      "duckdb"
+    ],
+    "ejemplos": [
+      "Instala DuckDB en el Linux de Forge.",
+      "Usa duckdb desde la terminal."
+    ],
+    "escena": {
+      "comando": "duckdb",
+      "pasos": [
+        {
+          "detalle": "duckdb",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que DuckDB está instalado.",
+      "respuesta": "DuckDB disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "duckdb listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "DuckDB",
+      "subtitulo": "Base de datos analítica",
+      "sonda": "command -v duckdb >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/duckdb\nX=/var/cache/hefesto/descargas/duckdb-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-arm64.tar.gz\" \"$D/duckdb-cli-linux-arm64.tar.gz\"\ntar -xzf \"$D/duckdb-cli-linux-arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'duckdb' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró duckdb en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/duckdb\nrm -rf \"$D\" \"$X\"\ncommand -v duckdb >/dev/null 2>&1\nduckdb --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/duckdb\nrm -rf /var/cache/hefesto/descargas/duckdb*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el CLI ARM64 oficial de DuckDB con hefesto_descarga y extrae duckdb en /usr/local/bin.",
+      "mb": 25,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:helm",
+    "clase": "herramienta",
+    "lema": "Gestor de paquetes para Kubernetes.",
+    "origen": "https://get.helm.sh",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el cliente CLI; no instala clúster ni Docker.",
+    "parche": null,
+    "proporciona": [
+      "helm"
+    ],
+    "ejemplos": [
+      "Instala Helm en el Linux de Forge.",
+      "Usa helm desde la terminal."
+    ],
+    "escena": {
+      "comando": "helm",
+      "pasos": [
+        {
+          "detalle": "helm",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Helm está instalado.",
+      "respuesta": "Helm disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "helm listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Helm",
+      "subtitulo": "Chart manager de Kubernetes",
+      "sonda": "command -v helm >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/helm\nX=/var/cache/hefesto/descargas/helm-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz\" \"$D/helm-v4.3.3-linux-arm64.tar.gz\"\ntar -xzf \"$D/helm-v4.3.3-linux-arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'helm' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró helm en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/helm\nrm -rf \"$D\" \"$X\"\ncommand -v helm >/dev/null 2>&1\nhelm --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/helm\nrm -rf /var/cache/hefesto/descargas/helm*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de Helm con hefesto_descarga y extrae helm en /usr/local/bin.",
+      "mb": 18,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:k9s",
+    "clase": "herramienta",
+    "lema": "Terminal interactiva para Kubernetes.",
+    "origen": "https://github.com/derailed/k9s/releases/download/v0.60.0",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita un kubeconfig; no instala Kubernetes. Se abre en terminal, sin GUI.",
+    "parche": null,
+    "proporciona": [
+      "k9s"
+    ],
+    "ejemplos": [
+      "Instala K9s en el Linux de Forge.",
+      "Usa k9s desde la terminal."
+    ],
+    "escena": {
+      "comando": "k9s",
+      "pasos": [
+        {
+          "detalle": "k9s",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que K9s está instalado.",
+      "respuesta": "K9s disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "k9s listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "K9s",
+      "subtitulo": "Explorador de clústeres",
+      "sonda": "command -v k9s >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/k9s\nX=/var/cache/hefesto/descargas/k9s-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz\" \"$D/k9s_Linux_arm64.tar.gz\"\ntar -xzf \"$D/k9s_Linux_arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'k9s' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró k9s en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/k9s\nrm -rf \"$D\" \"$X\"\ncommand -v k9s >/dev/null 2>&1\nk9s --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/k9s\nrm -rf /var/cache/hefesto/descargas/k9s*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de K9s con hefesto_descarga y extrae k9s en /usr/local/bin.",
+      "mb": 20,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:hugo",
+    "clase": "herramienta",
+    "lema": "Blogs y webs estáticas en segundos.",
+    "origen": "https://github.com/gohugoio/hugo/releases/download/v0.172.4",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Incluye la variante extended para SCSS; no necesita Node.",
+    "parche": null,
+    "proporciona": [
+      "hugo"
+    ],
+    "ejemplos": [
+      "Instala Hugo en el Linux de Forge.",
+      "Usa hugo desde la terminal."
+    ],
+    "escena": {
+      "comando": "hugo",
+      "pasos": [
+        {
+          "detalle": "hugo",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Hugo está instalado.",
+      "respuesta": "Hugo disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "hugo listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Hugo",
+      "subtitulo": "Generador de sitios estáticos",
+      "sonda": "command -v hugo >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/hugo\nX=/var/cache/hefesto/descargas/hugo-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_extended_0.172.4_linux-arm64.tar.gz\" \"$D/hugo_extended_0.172.4_linux-arm64.tar.gz\"\ntar -xzf \"$D/hugo_extended_0.172.4_linux-arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'hugo' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró hugo en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/hugo\nrm -rf \"$D\" \"$X\"\ncommand -v hugo >/dev/null 2>&1\nhugo --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/hugo\nrm -rf /var/cache/hefesto/descargas/hugo*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga Hugo Extended ARM64 oficial con hefesto_descarga e instala hugo en /usr/local/bin.",
+      "mb": 25,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:zola",
+    "clase": "herramienta",
+    "lema": "Generador de sitios estáticos en Rust.",
+    "origen": "https://github.com/getzola/zola/releases/download/v0.23.6",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Alternativa estática a Hugo; sin Node ni servicios.",
+    "parche": null,
+    "proporciona": [
+      "zola"
+    ],
+    "ejemplos": [
+      "Instala Zola en el Linux de Forge.",
+      "Usa zola desde la terminal."
+    ],
+    "escena": {
+      "comando": "zola",
+      "pasos": [
+        {
+          "detalle": "zola",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Zola está instalado.",
+      "respuesta": "Zola disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "zola listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Zola",
+      "subtitulo": "Webs estáticas rápidas",
+      "sonda": "command -v zola >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/zola\nX=/var/cache/hefesto/descargas/zola-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-aarch64-unknown-linux-gnu.tar.gz\" \"$D/zola-v0.23.6-aarch64-unknown-linux-gnu.tar.gz\"\ntar -xzf \"$D/zola-v0.23.6-aarch64-unknown-linux-gnu.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'zola' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró zola en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/zola\nrm -rf \"$D\" \"$X\"\ncommand -v zola >/dev/null 2>&1\nzola --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/zola\nrm -rf /var/cache/hefesto/descargas/zola*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de Zola con hefesto_descarga e instala zola en /usr/local/bin.",
+      "mb": 18,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:age",
+    "clase": "herramienta",
+    "lema": "Cifra archivos con claves simples.",
+    "origen": "https://github.com/FiloSottile/age/releases/download/v1.4.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Guarda bien la clave privada: age no recupera contraseñas olvidadas.",
+    "parche": null,
+    "proporciona": [
+      "age",
+      "age-keygen"
+    ],
+    "ejemplos": [
+      "Instala age en el Linux de Forge.",
+      "Usa age desde la terminal."
+    ],
+    "escena": {
+      "comando": "age",
+      "pasos": [
+        {
+          "detalle": "age",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que age está instalado.",
+      "respuesta": "age disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "age listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "age",
+      "subtitulo": "Cifrado de archivos",
+      "sonda": "command -v age >/dev/null 2>&1 && command -v age-keygen >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/age\nX=/var/cache/hefesto/descargas/age-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz\" \"$D/age-v1.4.0-linux-arm64.tar.gz\"\ntar -xzf \"$D/age-v1.4.0-linux-arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'age' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró age en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/age\ninstall -m 755 \"$(dirname \"$B\")/age-keygen\" /usr/local/bin/age-keygen 2>/dev/null || true\nrm -rf \"$D\" \"$X\"\ncommand -v age >/dev/null 2>&1 && command -v age-keygen >/dev/null 2>&1\nage --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/age /usr/local/bin/age-keygen\nrm -rf /var/cache/hefesto/descargas/age*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga age ARM64 oficial con hefesto_descarga e instala age y age-keygen en /usr/local/bin.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:sops",
+    "clase": "herramienta",
+    "lema": "Cifra secretos para JSON, YAML y ENV.",
+    "origen": "https://github.com/getsops/sops/releases/download/v3.13.3",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para cifrar con age instala también toolchain:age; no necesita root.",
+    "parche": null,
+    "proporciona": [
+      "sops"
+    ],
+    "ejemplos": [
+      "Instala sops en el Linux de Forge.",
+      "Usa sops desde la terminal."
+    ],
+    "escena": {
+      "comando": "sops",
+      "pasos": [
+        {
+          "detalle": "sops",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que sops está instalado.",
+      "respuesta": "sops disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "sops listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "sops",
+      "subtitulo": "Gestión de secretos",
+      "sonda": "command -v sops >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/sops\nX=/var/cache/hefesto/descargas/sops-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64\" \"$D/sops-v3.13.3.linux.arm64\"\ninstall -m 755 \"$D/sops-v3.13.3.linux.arm64\" /usr/local/bin/sops\nrm -rf \"$D\" \"$X\"\ncommand -v sops >/dev/null 2>&1\nsops --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/sops\nrm -rf /var/cache/hefesto/descargas/sops*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de sops con hefesto_descarga y lo instala en /usr/local/bin.",
+      "mb": 20,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:yamllint",
+    "clase": "herramienta",
+    "lema": "Revisa archivos YAML antes de usarlos.",
+    "origen": "https://pypi.org/project/yamllint",
+    "licencia": "MIT/Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita toolchain:python. Ejemplo: yamllint .github/workflows/build.yml.",
+    "parche": null,
+    "proporciona": [
+      "yamllint"
+    ],
+    "ejemplos": [
+      "Instala yamllint en el Linux de Forge.",
+      "Usa yamllint desde la terminal."
+    ],
+    "escena": {
+      "comando": "yamllint",
+      "pasos": [
+        {
+          "detalle": "yamllint",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que yamllint está instalado.",
+      "respuesta": "yamllint disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "yamllint listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "yamllint",
+      "subtitulo": "Linter de YAML",
+      "sonda": "command -v yamllint >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages yamllint >/tmp/yamllint-install.log 2>&1 || python3 -m pip install --user yamllint >/tmp/yamllint-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v yamllint >/dev/null 2>&1\nyamllint --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y yamllint >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala yamllint con python3 -m pip --user. Deja yamllint en ~/.local/bin.",
+      "mb": 3,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:sphinx",
+    "clase": "herramienta",
+    "lema": "Genera documentación desde reStructuredText.",
+    "origen": "https://pypi.org/project/sphinx",
+    "licencia": "MIT/Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Necesita toolchain:python. Ejemplo: sphinx-build -b html docs docs/_build/html.",
+    "parche": null,
+    "proporciona": [
+      "sphinx-build"
+    ],
+    "ejemplos": [
+      "Instala Sphinx en el Linux de Forge.",
+      "Usa sphinx-build desde la terminal."
+    ],
+    "escena": {
+      "comando": "sphinx-build",
+      "pasos": [
+        {
+          "detalle": "sphinx-build",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Sphinx está instalado.",
+      "respuesta": "Sphinx disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "sphinx-build listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Sphinx",
+      "subtitulo": "Documentación HTML",
+      "sonda": "command -v sphinx-build >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages sphinx >/tmp/sphinx-install.log 2>&1 || python3 -m pip install --user sphinx >/tmp/sphinx-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v sphinx-build >/dev/null 2>&1\nsphinx-build --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y sphinx >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala Sphinx con python3 -m pip --user. Deja sphinx-build en ~/.local/bin.",
+      "mb": 40,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]

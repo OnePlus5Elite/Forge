@@ -1878,5 +1878,139 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:markdownlint-cli2",
+    "clase": "herramienta",
+    "lema": "Revisa Markdown con reglas configurables.",
+    "origen": "https://www.npmjs.com/package/markdownlint-cli2",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: markdownlint-cli2 \"**/*.md\".",
+    "parche": null,
+    "proporciona": [
+      "markdownlint-cli2"
+    ],
+    "ejemplos": [
+      "Instala markdownlint-cli2 en el Linux de Forge.",
+      "Usa markdownlint-cli2 desde la terminal."
+    ],
+    "escena": {
+      "comando": "markdownlint-cli2",
+      "pasos": [
+        {
+          "detalle": "markdownlint-cli2",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que markdownlint-cli2 está instalado.",
+      "respuesta": "markdownlint-cli2 disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "markdownlint-cli2 listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "markdownlint-cli2",
+      "subtitulo": "Linter de Markdown",
+      "sonda": "command -v markdownlint-cli2 >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Falta Node.js (instala toolchain:web).\"; exit 1; }\nnpm install -g markdownlint-cli2 2>&1 | tail -5\nexport PATH=\"$(npm root -g)/../bin:$PATH\"\ncommand -v markdownlint-cli2 >/dev/null 2>&1\nmarkdownlint-cli2 --version 2>&1 | head -2 || true\n",
+      "quitar": "npm uninstall -g markdownlint-cli2 >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala markdownlint-cli2 de forma global con npm. Necesita Node.js (pieza Web).",
+      "mb": 12,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#E65100",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false,
+      "icono_fuente": "simpleicons:markdownlint"
+    }
+  },
+  {
+    "id": "toolchain:commitlint",
+    "clase": "herramienta",
+    "lema": "Valida mensajes de commit.",
+    "origen": "https://www.npmjs.com/package/@commitlint/cli",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: echo \"feat: añade cli\" | commitlint.",
+    "parche": null,
+    "proporciona": [
+      "commitlint"
+    ],
+    "ejemplos": [
+      "Instala commitlint en el Linux de Forge.",
+      "Usa commitlint desde la terminal."
+    ],
+    "escena": {
+      "comando": "commitlint",
+      "pasos": [
+        {
+          "detalle": "commitlint",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que commitlint está instalado.",
+      "respuesta": "commitlint disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "commitlint listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "commitlint",
+      "subtitulo": "Linter de commits",
+      "sonda": "command -v commitlint >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Falta Node.js (instala toolchain:web).\"; exit 1; }\nnpm install -g @commitlint/cli @commitlint/config-conventional 2>&1 | tail -5\nexport PATH=\"$(npm root -g)/../bin:$PATH\"\ncommand -v commitlint >/dev/null 2>&1\ncommitlint --version 2>&1 | head -2 || true\n",
+      "quitar": "npm uninstall -g @commitlint/config-conventional @commitlint/cli >/dev/null 2>&1 || true\n",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "tipos": [
+        "web"
+      ],
+      "grupo": "web",
+      "info": "Instala @commitlint/cli y config-conventional de forma global con npm. Necesita Node.js (pieza Web).",
+      "mb": 15,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#E65100",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false,
+      "icono_fuente": "simpleicons:commitlint"
+    }
   }
 ]
