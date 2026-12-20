@@ -137,8 +137,21 @@
 <tr id="openmw" class="" data-busca="openmw morrowind game engine rpg desktop heavy openmw"><td><a href="#openmw">OpenMW</a><small>Open reimplementation of Morrowind</small></td><td>Reference only: heavy desktop engine (large deps); no automatic install in Forge.</td><td class="m">—</td><td class="m">GPL-3.0</td><td class="m num">—</td></tr>
 <tr id="jmonkeyengine" class="" data-busca="jmonkeyengine jme java game engine gradle template starter jmonkey"><td><a href="#jmonkeyengine">jMonkeyEngine</a><small>Java game engine (starter/template)</small></td><td>Installs a jME starter/template; compile projects with JDK and Gradle from Ágora.</td><td class="m">jme-starter</td><td class="m">BSD-3-Clause</td><td class="m num">—</td></tr>
 <tr id="flax" class="" data-busca="flax engine game desktop proprietary windows linux flax"><td><a href="#flax">Flax Engine</a><small>Desktop engine (reference only)</small></td><td>Desktop-only/proprietary; not compatible with Forge's Android/proot environment (no automatic install).</td><td class="m">—</td><td class="m">Proprietary</td><td class="m num">—</td></tr>
+
+<tr id="svgo" class="" data-busca="svgo svg optimize clean vector svgo"><td><a href="#svgo">SVGO</a><small>SVG optimizer</small></td><td>Optimizes and cleans SVG files.</td><td class="m">svgo</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="stylelint" class="" data-busca="stylelint css scss linter styles stylelint"><td><a href="#stylelint">Stylelint</a><small>CSS/SCSS linter</small></td><td>Finds errors and bad practices in CSS.</td><td class="m">stylelint</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="postcss-cli" class="" data-busca="postcss css plugins transform postcss"><td><a href="#postcss-cli">PostCSS CLI</a><small>CSS processor CLI</small></td><td>Transforms CSS with PostCSS plugins.</td><td class="m">postcss</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="lightningcss" class="" data-busca="lightningcss css minify compile fast lightningcss"><td><a href="#lightningcss">Lightning CSS</a><small>Fast CSS compiler/minifier</small></td><td>Compiles, prefixes and minifies CSS fast.</td><td class="m">lightningcss</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="htmlhint" class="" data-busca="htmlhint html linter markup errors htmlhint"><td><a href="#htmlhint">HTMLHint</a><small>HTML linter</small></td><td>Finds problems in HTML files.</td><td class="m">htmlhint</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="glyphhanger" class="" data-busca="glyphhanger fonts subset typography web glyphhanger"><td><a href="#glyphhanger">Glyphhanger</a><small>Font subsetting by used chars</small></td><td>Shrinks fonts to the glyphs you actually use.</td><td class="m">glyphhanger</td><td class="m">MIT</td><td class="m num">—</td></tr>
+<tr id="libvips" class="" data-busca="libvips vips images fast resize convert vips"><td><a href="#libvips">libvips (vips)</a><small>Fast image processing</small></td><td>Processes images fast with low memory use.</td><td class="m">vips</td><td class="m">LGPL-2.1-or-later</td><td class="m num">25 MB</td></tr>
+<tr id="pngquant" class="" data-busca="pngquant png compress images palette pngquant"><td><a href="#pngquant">pngquant</a><small>Lossy PNG compressor</small></td><td>Compresses PNG by reducing palette with good quality.</td><td class="m">pngquant</td><td class="m">GPL-3.0-or-later</td><td class="m num">5 MB</td></tr>
+<tr id="oxipng" class="" data-busca="oxipng png optimize lossless oxipng"><td><a href="#oxipng">oxipng</a><small>Lossless PNG optimizer</small></td><td>Optimizes PNG losslessly (fast and safe).</td><td class="m">oxipng</td><td class="m">MIT</td><td class="m num">8 MB</td></tr>
+<tr id="webp" class="" data-busca="webp cwebp dwebp images convert webp"><td><a href="#webp">WebP tools</a><small>WebP conversion</small></td><td>Converts images to/from WebP (cwebp/dwebp).</td><td class="m">cwebp · dwebp</td><td class="m">BSD-3-Clause</td><td class="m num">5 MB</td></tr>
+<tr id="librsvg" class="" data-busca="librsvg rsvg-convert svg png render convert rsvg"><td><a href="#librsvg">librsvg (rsvg-convert)</a><small>Render SVG to PNG/PDF</small></td><td>Converts SVG to PNG/PDF from terminal.</td><td class="m">rsvg-convert</td><td class="m">LGPL-2.1-or-later</td><td class="m num">10 MB</td></tr>
+<tr id="fonttools" class="" data-busca="fonttools pyftsubset ttx fonts subset typography fonttools"><td><a href="#fonttools">fonttools</a><small>Font tools (subset/TTX)</small></td><td>Subsets and manipulates fonts with fontTools.</td><td class="m">pyftsubset · ttx</td><td class="m">MIT</td><td class="m num">20 MB</td></tr>
 </tbody></table></div>
-    <p class="cuenta"><span id="cuenta">82</span> of 84 pieces (82 installable) · catalogue from October 20, 2026</p>
+    <p class="cuenta"><span id="cuenta">95</span> of 89 pieces (95 installable) · catalogue from October 20, 2026</p>
   </div>
 </main>
 <footer>
@@ -166,7 +179,7 @@ document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('cli
 
 <script>
 var filtro='todas',filas=[].slice.call(document.querySelectorAll('#piezas tr'));
-function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:82}
+function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:95}
 document.getElementById('q').addEventListener('input',piezas);
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});piezas()}});
 piezas();addEventListener('hashchange',piezas);

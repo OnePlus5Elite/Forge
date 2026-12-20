@@ -200,5 +200,470 @@
       "salida": "desktop only"
     },
     "versiones": []
+  },
+  {
+    "id": "toolchain:imagemagick",
+    "clase": "herramienta",
+    "lema": "Convierte y edita imágenes desde la terminal.",
+    "origen": "https://imagemagick.org",
+    "licencia": "ImageMagick",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "magick",
+      "convert"
+    ],
+    "ejemplos": [
+      "Redimensiona una imagen PNG.",
+      "Convierte JPG a WebP o PNG."
+    ],
+    "escena": {
+      "comando": "magick --help | head -5",
+      "pasos": [
+        {
+          "detalle": "magick --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Redimensiona una imagen PNG.",
+      "respuesta": "ImageMagick listo.",
+      "resultado": "terminal",
+      "salida": "magick disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "ImageMagick",
+      "subtitulo": "Edición de imágenes por CLI",
+      "sonda": "command -v magick >/dev/null 2>&1 || command -v convert >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes imagemagick\ncommand -v magick >/dev/null 2>&1 || command -v convert >/dev/null 2>&1\n(magick --version 2>/dev/null || convert --version 2>/dev/null) | head -2",
+      "quitar": "hefesto_paquetes --remove imagemagick >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala ImageMagick con hefesto_paquetes. Da binarios como magick/convert para redimensionar, convertir y componer imágenes.",
+      "mb": 40,
+      "icono": "M12 0c-1.497 0-2.749.965-3.248 2.17a3.45 3.45 0 00-.238 1.416 3.459 3.459 0 00-1.168-.834 3.508 3.508 0 00-1.463-.256 3.513 3.513 0 00-2.367 1.02c-1.06 1.058-1.263 2.625-.764 3.83.179.432.47.82.82 1.154a3.49 3.49 0 00-1.402.252C.965 9.251 0 10.502 0 12c0 1.497.965 2.749 2.17 3.248.437.181.924.25 1.414.236-.357.338-.65.732-.832 1.17-.499 1.205-.295 2.772.764 3.83 1.058 1.06 2.625 1.263 3.83.764.437-.181.83-.476 1.168-.832-.014.49.057.977.238 1.414C9.251 23.035 10.502 24 12 24c1.497 0 2.749-.965 3.248-2.17a3.45 3.45 0 00.238-1.416c.338.356.73.653 1.168.834 1.205.499 2.772.295 3.83-.764 1.06-1.058 1.263-2.625.764-3.83a3.459 3.459 0 00-.834-1.168 3.45 3.45 0 001.416-.238C23.035 14.749 24 13.498 24 12c0-1.497-.965-2.749-2.17-3.248a3.455 3.455 0 00-1.414-.236c.357-.338.65-.732.832-1.17.499-1.205.295-2.772-.764-3.83a3.513 3.513 0 00-2.367-1.02 3.508 3.508 0 00-1.463.256c-.437.181-.83.475-1.168.832a3.45 3.45 0 00-.238-1.414C14.749.965 13.498 0 12 0zm-.041 1.613a1.902 1.902 0 011.387 3.246v3.893L16.098 6A1.902 1.902 0 1118 7.902l-2.752 2.752h3.893a1.902 1.902 0 110 2.692h-3.893L18 16.098A1.902 1.902 0 1116.098 18l-2.752-2.752v3.893a1.902 1.902 0 11-2.692 0v-3.893L7.902 18A1.902 1.902 0 116 16.098l2.752-2.752H4.859a1.902 1.902 0 110-2.692h3.893L6 7.902A1.902 1.902 0 117.902 6l2.752 2.752V4.859a1.902 1.902 0 011.305-3.246z",
+      "color": "#6D6E71",
+      "icono_fuente": "simpleicons:svg",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:libvips",
+    "clase": "herramienta",
+    "lema": "Procesa imágenes rápido con bajo consumo de memoria.",
+    "origen": "https://www.libvips.org",
+    "licencia": "LGPL-2.1-or-later",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "vips"
+    ],
+    "ejemplos": [
+      "Redimensiona una imagen con vips.",
+      "Convierte una imagen a otro formato con vips."
+    ],
+    "escena": {
+      "comando": "vips --help | head -5",
+      "pasos": [
+        {
+          "detalle": "vips --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Redimensiona una imagen con vips.",
+      "respuesta": "libvips (vips) listo.",
+      "resultado": "terminal",
+      "salida": "vips disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "libvips (vips)",
+      "subtitulo": "Procesamiento de imágenes rápido",
+      "sonda": "command -v vips >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes libvips-tools\ncommand -v vips >/dev/null 2>&1\nvips --version | head -2",
+      "quitar": "hefesto_paquetes --remove libvips-tools >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala libvips-tools con hefesto_paquetes. Útil para redimensionar/convertir imágenes grandes de forma rápida.",
+      "mb": 25,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#2F855A",
+      "icono_fuente": "generic:image",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:pngquant",
+    "clase": "herramienta",
+    "lema": "Comprime PNG reduciendo paleta con buena calidad.",
+    "origen": "https://pngquant.org",
+    "licencia": "GPL-3.0-or-later",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "pngquant"
+    ],
+    "ejemplos": [
+      "Comprime iconos PNG.",
+      "Reduce peso de imágenes PNG para web."
+    ],
+    "escena": {
+      "comando": "pngquant --help | head -5",
+      "pasos": [
+        {
+          "detalle": "pngquant --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprime iconos PNG.",
+      "respuesta": "pngquant listo.",
+      "resultado": "terminal",
+      "salida": "pngquant disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "pngquant",
+      "subtitulo": "Compresor de PNG con pérdida controlada",
+      "sonda": "command -v pngquant >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes pngquant\ncommand -v pngquant >/dev/null 2>&1\npngquant --version | head -2",
+      "quitar": "hefesto_paquetes --remove pngquant >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala pngquant con hefesto_paquetes. Reduce tamaño de PNG para web/apps.",
+      "mb": 5,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#3C8039",
+      "icono_fuente": "generic:image",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:oxipng",
+    "clase": "herramienta",
+    "lema": "Optimiza PNG sin pérdida (rápido y seguro).",
+    "origen": "https://github.com/shssoichiro/oxipng",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "oxipng"
+    ],
+    "ejemplos": [
+      "Optimiza PNGs sin pérdida.",
+      "Reduce tamaño PNG antes de publicar."
+    ],
+    "escena": {
+      "comando": "oxipng --help | head -5",
+      "pasos": [
+        {
+          "detalle": "oxipng --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Optimiza PNGs sin pérdida.",
+      "respuesta": "oxipng listo.",
+      "resultado": "terminal",
+      "salida": "oxipng disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "oxipng",
+      "subtitulo": "Optimizador PNG sin pérdida",
+      "sonda": "command -v oxipng >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes oxipng\ncommand -v oxipng >/dev/null 2>&1\noxipng --version | head -2",
+      "quitar": "hefesto_paquetes --remove oxipng >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala oxipng con hefesto_paquetes. Optimiza PNG sin cambiar apariencia.",
+      "mb": 8,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#8B5A2B",
+      "icono_fuente": "generic:image",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:webp",
+    "clase": "herramienta",
+    "lema": "Convierte imágenes a/desde WebP (cwebp/dwebp).",
+    "origen": "https://developers.google.com/speed/webp",
+    "licencia": "BSD-3-Clause",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "cwebp",
+      "dwebp"
+    ],
+    "ejemplos": [
+      "Convierte PNG/JPG a WebP.",
+      "Decodifica WebP a PNG."
+    ],
+    "escena": {
+      "comando": "cwebp --help | head -5",
+      "pasos": [
+        {
+          "detalle": "cwebp --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Convierte PNG/JPG a WebP.",
+      "respuesta": "WebP tools listo.",
+      "resultado": "terminal",
+      "salida": "cwebp disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "WebP tools",
+      "subtitulo": "Conversión a WebP",
+      "sonda": "command -v cwebp >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes webp\ncommand -v cwebp >/dev/null 2>&1\ncwebp -version 2>&1 | head -2",
+      "quitar": "hefesto_paquetes --remove webp >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala herramientas WebP con hefesto_paquetes (cwebp/dwebp).",
+      "mb": 5,
+      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "color": "#00A86B",
+      "icono_fuente": "generic:image",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:librsvg",
+    "clase": "herramienta",
+    "lema": "Convierte SVG a PNG/PDF desde terminal.",
+    "origen": "https://wiki.gnome.org/Projects/LibRsvg",
+    "licencia": "LGPL-2.1-or-later",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por paquetes del sistema (apt/hefestos_paquetes).",
+    "parche": null,
+    "proporciona": [
+      "rsvg-convert"
+    ],
+    "ejemplos": [
+      "Convierte un SVG a PNG.",
+      "Renderiza un icono SVG a tamaño fijo."
+    ],
+    "escena": {
+      "comando": "rsvg-convert --help | head -5",
+      "pasos": [
+        {
+          "detalle": "rsvg-convert --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Convierte un SVG a PNG.",
+      "respuesta": "librsvg (rsvg-convert) listo.",
+      "resultado": "terminal",
+      "salida": "rsvg-convert disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "librsvg (rsvg-convert)",
+      "subtitulo": "Renderiza SVG a PNG/PDF",
+      "sonda": "command -v rsvg-convert >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes librsvg2-bin\ncommand -v rsvg-convert >/dev/null 2>&1\nrsvg-convert --version | head -2",
+      "quitar": "hefesto_paquetes --remove librsvg2-bin >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "media",
+      "info": "Instala librsvg2-bin con hefesto_paquetes. Útil para renderizar SVG en builds/scripts.",
+      "mb": 10,
+      "icono": "M12 0c-1.497 0-2.749.965-3.248 2.17a3.45 3.45 0 00-.238 1.416 3.459 3.459 0 00-1.168-.834 3.508 3.508 0 00-1.463-.256 3.513 3.513 0 00-2.367 1.02c-1.06 1.058-1.263 2.625-.764 3.83.179.432.47.82.82 1.154a3.49 3.49 0 00-1.402.252C.965 9.251 0 10.502 0 12c0 1.497.965 2.749 2.17 3.248.437.181.924.25 1.414.236-.357.338-.65.732-.832 1.17-.499 1.205-.295 2.772.764 3.83 1.058 1.06 2.625 1.263 3.83.764.437-.181.83-.476 1.168-.832-.014.49.057.977.238 1.414C9.251 23.035 10.502 24 12 24c1.497 0 2.749-.965 3.248-2.17a3.45 3.45 0 00.238-1.416c.338.356.73.653 1.168.834 1.205.499 2.772.295 3.83-.764 1.06-1.058 1.263-2.625.764-3.83a3.459 3.459 0 00-.834-1.168 3.45 3.45 0 001.416-.238C23.035 14.749 24 13.498 24 12c0-1.497-.965-2.749-2.17-3.248a3.455 3.455 0 00-1.414-.236c.357-.338.65-.732.832-1.17.499-1.205.295-2.772-.764-3.83a3.513 3.513 0 00-2.367-1.02 3.508 3.508 0 00-1.463.256c-.437.181-.83.475-1.168.832a3.45 3.45 0 00-.238-1.414C14.749.965 13.498 0 12 0zm-.041 1.613a1.902 1.902 0 011.387 3.246v3.893L16.098 6A1.902 1.902 0 1118 7.902l-2.752 2.752h3.893a1.902 1.902 0 110 2.692h-3.893L18 16.098A1.902 1.902 0 1116.098 18l-2.752-2.752v3.893a1.902 1.902 0 11-2.692 0v-3.893L7.902 18A1.902 1.902 0 116 16.098l2.752-2.752H4.859a1.902 1.902 0 110-2.692h3.893L6 7.902A1.902 1.902 0 117.902 6l2.752 2.752V4.859a1.902 1.902 0 011.305-3.246z",
+      "color": "#F9A825",
+      "icono_fuente": "simpleicons:svg",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:fonttools",
+    "clase": "herramienta",
+    "lema": "Subset y manipulación de fuentes con fontTools.",
+    "origen": "https://github.com/fonttools/fonttools",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instalación por apt (fonttools/python3-fonttools) o pip3 --user como fallback.",
+    "parche": null,
+    "proporciona": [
+      "pyftsubset",
+      "ttx"
+    ],
+    "ejemplos": [
+      "Haz subset de una fuente TTF/WOFF2.",
+      "Inspecciona una fuente con ttx."
+    ],
+    "escena": {
+      "comando": "pyftsubset --help | head -5",
+      "pasos": [
+        {
+          "detalle": "pyftsubset --help | head -5",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Haz subset de una fuente TTF/WOFF2.",
+      "respuesta": "fonttools listo.",
+      "resultado": "terminal",
+      "salida": "pyftsubset disponible"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "fonttools",
+      "subtitulo": "Herramientas para fuentes (subset/TTX)",
+      "sonda": "command -v pyftsubset >/dev/null 2>&1 || command -v ttx >/dev/null 2>&1",
+      "guion": "set -e\nif command -v apt-get >/dev/null 2>&1; then hefesto_paquetes fonttools || hefesto_paquetes python3-fonttools || true; fi\nif ! command -v pyftsubset >/dev/null 2>&1 && command -v pip3 >/dev/null 2>&1; then pip3 install --user --break-system-packages fonttools brotli zopfli >/tmp/fonttools-install.log 2>&1 || pip3 install --user fonttools brotli zopfli >/tmp/fonttools-install.log 2>&1 || true; fi\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v pyftsubset >/dev/null 2>&1 || command -v ttx >/dev/null 2>&1\n(pyftsubset --help 2>&1 | head -2) || (ttx --version 2>&1 | head -2)",
+      "quitar": "if command -v pip3 >/dev/null 2>&1; then pip3 uninstall -y fonttools >/dev/null 2>&1 || true; fi\nhefesto_paquetes --remove fonttools python3-fonttools >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala fontTools (apt o pip3 --user). Da pyftsubset/ttx para subsetting y conversión de fuentes.",
+      "mb": 20,
+      "icono": "M9.93 13.5h4.14L12 7.98 9.93 13.5zM20 2H4a2 2 0 00-2 2v16a2 2 0 002 2h16a2 2 0 002-2V4a2 2 0 00-2-2zm-4.29 15l-.95-2.5H9.24L8.29 17H6.08L10.7 5h2.6l4.62 12h-2.21z",
+      "color": "#5C6BC0",
+      "icono_fuente": "generic:font",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]
