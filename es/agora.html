@@ -138,7 +138,7 @@
 <tr id="jmonkeyengine" class="" data-busca="jmonkeyengine jme java motor juego gradle plantilla starter jmonkey"><td><a href="#jmonkeyengine">jMonkeyEngine</a><small>Motor de juegos Java (plantilla)</small></td><td>Instala un starter/plantilla jME; para compilar usa JDK y Gradle de Ágora.</td><td class="m">jme-starter</td><td class="m">BSD-3-Clause</td><td class="m num">—</td></tr>
 <tr id="flax" class="" data-busca="flax engine motor juego desktop propietario windows linux flax"><td><a href="#flax">Flax Engine</a><small>Motor desktop (solo referencia)</small></td><td>Solo escritorio/proprietario; no compatible con el entorno Android/proot de Forge (sin instalación automática).</td><td class="m">—</td><td class="m">Proprietary</td><td class="m num">—</td></tr>
 </tbody></table></div>
-    <p class="cuenta"><span id="cuenta">80</span> de 82 piezas (80 instalables) · catálogo del 20 de octubre de 2026</p>
+    <p class="cuenta"><span id="cuenta">82</span> de 84 piezas (82 instalables) · catálogo del 20 de octubre de 2026</p>
   </div>
 </main>
 <footer>
@@ -166,7 +166,7 @@ document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('cli
 
 <script>
 var filtro='todas',filas=[].slice.call(document.querySelectorAll('#piezas tr'));
-function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:80}
+function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:82}
 document.getElementById('q').addEventListener('input',piezas);
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});piezas()}});
 piezas();addEventListener('hashchange',piezas);
