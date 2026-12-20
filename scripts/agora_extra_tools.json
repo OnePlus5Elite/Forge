@@ -1,0 +1,204 @@
+[
+  {
+    "id": "toolchain:ioquake3",
+    "clase": "herramienta",
+    "lema": "Motor abierto de Quake III (ioquake3).",
+    "origen": "https://ioquake3.org",
+    "licencia": "GPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Compila desde código fuente (Linux/ARM64) con SDL2 y toolchain C; la compilación puede tardar. Para jugar hacen falta los datos originales de Quake III (pak0.pk3), no incluidos.",
+    "parche": null,
+    "proporciona": [
+      "ioq3ded"
+    ],
+    "ejemplos": [
+      "Compila e instala ioquake3 dedicated server.",
+      "Arranca un servidor dedicado de Quake III con ioq3ded."
+    ],
+    "escena": {
+      "comando": "ioq3ded +map q3dm1",
+      "pasos": [
+        {
+          "detalle": "ioq3ded +map q3dm1",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Arranca un servidor dedicado de ioquake3.",
+      "respuesta": "Servidor dedicado ioquake3 listo (necesita pak0.pk3 en /opt/ioquake3/baseq3/).",
+      "resultado": "terminal",
+      "salida": "ioq3ded running"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "ioquake3",
+      "subtitulo": "Motor Quake III (compila desde fuente)",
+      "sonda": "command -v ioq3ded >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes git build-essential libsdl2-dev\nmkdir -p /opt/ioquake3 /usr/local/bin\nif [ ! -x /opt/ioquake3/ioq3ded ]; then\n  rm -rf /tmp/ioq3-src\n  git clone --depth 1 https://github.com/ioquake/ioq3.git /tmp/ioq3-src\n  make -C /tmp/ioq3-src -j2 release\n  BDIR=$(ls -d /tmp/ioq3-src/build/release-linux-* 2>/dev/null | head -1)\n  [ -n \"$BDIR\" ] || { echo \"No se encontró build de ioquake3\"; exit 1; }\n  cp \"$BDIR\"/ioq3ded.* /opt/ioquake3/ioq3ded 2>/dev/null || cp \"$BDIR\"/ioq3ded /opt/ioquake3/ioq3ded 2>/dev/null || true\n  cp \"$BDIR\"/ioquake3.* /opt/ioquake3/ioquake3 2>/dev/null || cp \"$BDIR\"/ioquake3 /opt/ioquake3/ioquake3 2>/dev/null || true\n  cp \"$BDIR\"/*.so /opt/ioquake3/ 2>/dev/null || true\n  cp \"$BDIR\"/baseq3/*.so /opt/ioquake3/baseq3/ 2>/dev/null || true\n  cp \"$BDIR\"/missionpack/*.so /opt/ioquake3/missionpack/ 2>/dev/null || true\n  rm -rf /tmp/ioq3-src\nfi\ncat > /usr/local/bin/ioq3ded <<'SH'\n#!/bin/sh\nexec /opt/ioquake3/ioq3ded \"$@\"\nSH\nchmod +x /usr/local/bin/ioq3ded /opt/ioquake3/ioq3ded 2>/dev/null || true\ncommand -v ioq3ded >/dev/null 2>&1\necho \"ioquake3 instalado (dedicated). Para jugar necesitas los datos originales de Quake III (pak0.pk3) en /opt/ioquake3/baseq3/.\"\n",
+      "quitar": "rm -f /usr/local/bin/ioq3ded /usr/local/bin/ioquake3\nrm -rf /opt/ioquake3\n",
+      "requiere": [
+        "toolchain:cpp",
+        "toolchain:git"
+      ],
+      "tipos": [
+        "game",
+        "desktop"
+      ],
+      "grupo": "game",
+      "info": "Compila ioquake3 desde el código fuente oficial para Linux ARM64. Instala dependencias SDL2 y build-essential vía hefesto_paquetes. El binario dedicado queda en /usr/local/bin/ioq3ded. Los datos del juego original (Quake III Arena) no se incluyen.",
+      "mb": 250,
+      "icono": "M 3.607 13.88 c 1.32 1.197 3.862 2.008 6.781 2.008 2.375 0 4.503 -0.481 5.923 -1.325 -1.555 1.413 -4.328 2.41 -7.495 2.41 C 3.947 16.972 0 14.745 0 11.999 c 0 -2.747 3.948 -4.973 8.818 -4.972 3.179 0.001 5.96 1.001 7.511 2.425 -1.421 -0.85 -3.558 -1.34 -5.941 -1.34 -2.828 0 -5.303 0.761 -6.655 1.897 0.01 -0.004 0.019 -0.008 0.028 -0.013 0.253 -0.119 0.548 -0.179 0.885 -0.179 0.336 0 0.631 0.06 0.885 0.179 0.253 0.12 0.465 0.28 0.635 0.48 0.171 0.201 0.298 0.431 0.383 0.691 0.086 0.26 0.128 0.531 0.128 0.812 0 0.282 -0.042 0.553 -0.128 0.813 -0.085 0.26 -0.212 0.49 -0.383 0.691 -0.17 0.2 -0.382 0.359 -0.635 0.477 -0.254 0.117 -0.549 0.176 -0.885 0.176 -0.337 0 -0.632 -0.059 -0.885 -0.176 a 2.2 2.2 0 0 1 -0.154 -0.08 m -0.347 -1.283 c 0.056 0.203 0.143 0.385 0.262 0.547 s 0.271 0.292 0.458 0.391 q 0.279 0.147 0.666 0.147 t 0.666 -0.147 c 0.186 -0.099 0.339 -0.229 0.458 -0.391 s 0.206 -0.344 0.261 -0.547 a 2.3 2.3 0 0 0 0 -1.232 c -0.055 -0.203 -0.142 -0.385 -0.261 -0.547 s -0.272 -0.293 -0.458 -0.391 -0.408 -0.148 -0.666 -0.148 -0.48 0.05 -0.666 0.148 c -0.187 0.099 -0.339 0.229 -0.458 0.391 s -0.206 0.344 -0.262 0.547 c -0.055 0.202 -0.083 0.407 -0.083 0.616 0 0.208 0.028 0.414 0.083 0.616 m 4.254 -1.183 v 0.356 h 0.009 c 0.073 -0.146 0.187 -0.252 0.344 -0.318 0.156 -0.066 0.328 -0.099 0.515 -0.099 0.208 0 0.39 0.037 0.544 0.112 0.155 0.074 0.283 0.175 0.385 0.302 0.103 0.128 0.18 0.274 0.232 0.441 0.052 0.166 0.078 0.342 0.078 0.529 s -0.025 0.363 -0.075 0.529 c -0.051 0.167 -0.127 0.312 -0.229 0.435 -0.103 0.124 -0.231 0.222 -0.386 0.293 -0.154 0.071 -0.334 0.107 -0.539 0.107 -0.066 0 -0.139 -0.007 -0.221 -0.02 a 1.25 1.25 0 0 1 -0.242 -0.067 0.94 0.94 0 0 1 -0.227 -0.125 0.67 0.67 0 0 1 -0.179 -0.196 h -0.009 v 1.359 h -0.446 v -3.638 z m 1.585 0.936 c -0.033 -0.117 -0.083 -0.222 -0.151 -0.313 -0.067 -0.092 -0.154 -0.165 -0.26 -0.219 -0.105 -0.054 -0.229 -0.081 -0.371 -0.081 -0.149 0 -0.275 0.028 -0.379 0.086 a 0.76 0.76 0 0 0 -0.255 0.226 c -0.066 0.094 -0.113 0.2 -0.143 0.318 -0.029 0.119 -0.044 0.24 -0.044 0.362 0 0.129 0.016 0.253 0.047 0.373 0.031 0.121 0.08 0.227 0.148 0.319 0.067 0.091 0.155 0.165 0.262 0.221 q 0.162 0.084 0.39 0.084 c 0.152 0 0.28 -0.029 0.382 -0.087 a 0.694 0.694 0 0 0 0.246 -0.229 c 0.063 -0.095 0.108 -0.203 0.135 -0.325 0.028 -0.122 0.042 -0.248 0.042 -0.377 0 -0.122 -0.016 -0.241 -0.049 -0.358 m 2.799 1.527 c -0.201 0.149 -0.455 0.224 -0.761 0.224 q -0.324 0 -0.561 -0.102 c -0.159 -0.068 -0.292 -0.163 -0.4 -0.285 -0.107 -0.122 -0.188 -0.268 -0.242 -0.438 -0.054 -0.169 -0.084 -0.354 -0.091 -0.554 0 -0.2 0.031 -0.384 0.094 -0.55 0.062 -0.166 0.15 -0.311 0.263 -0.433 s 0.248 -0.217 0.402 -0.285 c 0.155 -0.067 0.325 -0.101 0.51 -0.101 0.24 0 0.439 0.048 0.598 0.145 0.158 0.097 0.285 0.22 0.381 0.37 q 0.144 0.224 0.198 0.489 c 0.037 0.177 0.052 0.345 0.045 0.505 h -2.018 c -0.004 0.115 0.01 0.224 0.041 0.328 0.032 0.103 0.082 0.195 0.151 0.274 0.07 0.08 0.158 0.143 0.266 0.191 0.108 0.047 0.234 0.071 0.38 0.071 0.187 0 0.341 -0.043 0.461 -0.128 q 0.178 -0.128 0.237 -0.387 h 0.438 c -0.059 0.295 -0.19 0.517 -0.392 0.666 m -0.108 -1.688 c -0.04 -0.092 -0.093 -0.171 -0.161 -0.237 a 0.77 0.77 0 0 0 -0.239 -0.157 c -0.092 -0.039 -0.194 -0.059 -0.304 -0.059 -0.115 0 -0.218 0.02 -0.31 0.059 a 0.71 0.71 0 0 0 -0.237 0.16 0.8 0.8 0 0 0 -0.156 0.236 c -0.038 0.09 -0.06 0.186 -0.067 0.287 h 1.545 a 0.86 0.86 0 0 0 -0.071 -0.289 m 1.259 -0.775 v 0.418 h 0.009 c 0.185 -0.32 0.478 -0.479 0.88 -0.479 0.178 0 0.326 0.023 0.445 0.071 s 0.215 0.114 0.288 0.199 c 0.074 0.085 0.125 0.186 0.155 0.303 0.029 0.117 0.044 0.247 0.044 0.39 v 1.733 h -0.446 v -1.783 q 0 -0.244 -0.147 -0.387 c -0.097 -0.095 -0.231 -0.143 -0.402 -0.143 -0.136 0 -0.253 0.021 -0.353 0.062 -0.099 0.04 -0.182 0.098 -0.248 0.173 a 0.75 0.75 0 0 0 -0.149 0.262 c -0.033 0.1 -0.049 0.21 -0.049 0.328 v 1.487 h -0.447 v -2.634 z m 4.908 2.606 c -0.202 0.083 -0.406 0.125 -0.611 0.125 -0.324 0 -0.616 -0.056 -0.875 -0.166 s -0.477 -0.262 -0.655 -0.456 c -0.178 -0.193 -0.314 -0.42 -0.409 -0.682 -0.095 -0.261 -0.142 -0.542 -0.142 -0.844 0 -0.31 0.047 -0.597 0.142 -0.862 0.094 -0.265 0.23 -0.496 0.408 -0.694 0.177 -0.197 0.395 -0.352 0.654 -0.464 0.259 -0.113 0.55 -0.169 0.875 -0.169 0.217 0 0.427 0.032 0.631 0.096 0.203 0.064 0.387 0.158 0.551 0.282 0.164 0.125 0.3 0.277 0.406 0.459 0.107 0.182 0.172 0.391 0.196 0.626 h -0.889 c -0.055 -0.231 -0.162 -0.405 -0.32 -0.521 -0.159 -0.116 -0.35 -0.174 -0.575 -0.174 -0.21 0 -0.388 0.04 -0.534 0.119 s -0.265 0.186 -0.356 0.319 q -0.137 0.201 -0.198 0.456 -0.063 0.255 -0.063 0.528 c 0 0.174 0.021 0.344 0.063 0.508 0.041 0.165 0.108 0.313 0.199 0.444 0.091 0.132 0.209 0.237 0.356 0.316 0.146 0.08 0.324 0.119 0.534 0.119 0.309 0 0.547 -0.076 0.715 -0.228 0.169 -0.152 0.267 -0.372 0.294 -0.661 h -0.936 v -0.681 h 1.776 v 2.237 h -0.591 l -0.095 -0.47 c -0.166 0.209 -0.35 0.355 -0.551 0.438 m 2.746 -4.107 v 3.368 h 2.063 v 0.768 h -2.992 V 9.913 z M 24 13.667 c 0 0.07 -0.017 0.134 -0.052 0.194 a 0.389 0.389 0 0 1 -0.336 0.194 0.389 0.389 0 0 1 -0.336 -0.194 0.39 0.39 0 0 1 -0.052 -0.194 0.389 0.389 0 0 1 0.194 -0.336 0.39 0.39 0 0 1 0.194 -0.052 0.389 0.389 0 0 1 0.336 0.194 c 0.035 0.06 0.052 0.125 0.052 0.194 m -0.075 0 c 0 -0.086 -0.031 -0.16 -0.092 -0.221 a 0.302 0.302 0 0 0 -0.221 -0.092 c -0.086 0 -0.16 0.031 -0.221 0.092 a 0.302 0.302 0 0 0 -0.092 0.221 c 0 0.086 0.031 0.16 0.092 0.221 s 0.135 0.092 0.221 0.092 0.16 -0.031 0.221 -0.092 a 0.302 0.302 0 0 0 0.092 -0.221 m -0.489 -0.207 h 0.186 c 0.052 0 0.09 0.01 0.114 0.032 0.023 0.021 0.035 0.049 0.035 0.085 q 0 0.041 -0.027 0.072 c -0.018 0.02 -0.046 0.035 -0.085 0.044 0.016 0.006 0.028 0.013 0.035 0.019 q 0.017 0.015 0.033 0.042 c 0.001 0.002 0.023 0.042 0.067 0.12 h -0.122 c -0.039 -0.079 -0.066 -0.126 -0.079 -0.141 -0.014 -0.016 -0.028 -0.023 -0.041 -0.023 -0.003 0 -0.007 0 -0.013 0.001 v 0.163 h -0.103 z m 0.103 0.176 h 0.045 q 0.045 0 0.063 -0.015 a 0.046 0.046 0 0 0 0.018 -0.037 0.05 0.05 0 0 0 -0.017 -0.038 c -0.012 -0.009 -0.032 -0.014 -0.06 -0.014 h -0.049 z",
+      "color": "#C0392B",
+      "icono_fuente": "thesvg:opengl",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:openmw",
+    "clase": "herramienta",
+    "lema": "Reimplementación abierta de Morrowind (referencia).",
+    "origen": "https://openmw.org",
+    "licencia": "GPL-3.0",
+    "acabado": 0,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Motor pesado (OpenSceneGraph, Boost, SDL2, OpenAL, Bullet, MyGUI). Compilarlo en Linux ARM64 dentro de proot es posible pero costoso (muchas deps y tiempo); no se ofrece instalación automática en Forge.",
+    "parche": null,
+    "proporciona": [],
+    "ejemplos": [
+      "Consulta requisitos de OpenMW para compilar en Linux ARM64."
+    ],
+    "escena": {
+      "comando": "openmw --version",
+      "pasos": [
+        {
+          "detalle": "openmw --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba OpenMW.",
+      "respuesta": "OpenMW es un motor desktop pesado; no se instala automáticamente en Forge.",
+      "resultado": "terminal",
+      "salida": "openmw 0.x"
+    },
+    "versiones": []
+  },
+  {
+    "id": "toolchain:jmonkeyengine",
+    "clase": "herramienta",
+    "lema": "Motor de juegos Java (jMonkeyEngine, plantilla).",
+    "origen": "https://jmonkeyengine.org",
+    "licencia": "BSD-3-Clause",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Se instala como plantilla/starter (no SDK de escritorio completo). Requiere JDK y Gradle para compilar proyectos jME.",
+    "parche": null,
+    "proporciona": [
+      "jme-starter"
+    ],
+    "ejemplos": [
+      "Prepara base jMonkeyEngine y compila con Gradle.",
+      "Clona el starter de jMonkeyEngine para un proyecto Java."
+    ],
+    "escena": {
+      "comando": "jme-starter",
+      "pasos": [
+        {
+          "detalle": "jme-starter",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Prepara jMonkeyEngine para un proyecto Java.",
+      "respuesta": "Starter de jMonkeyEngine listo; usa JDK/Gradle para compilar.",
+      "resultado": "terminal",
+      "salida": "jMonkeyEngine starter: /opt/jmonkeyengine/jme-initializer"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "jMonkeyEngine",
+      "subtitulo": "Starter/plantilla (Java)",
+      "sonda": "command -v jme-starter >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes git\nmkdir -p /opt/jmonkeyengine\nif [ ! -d /opt/jmonkeyengine/jme-initializer ]; then\n  rm -rf /tmp/jme-init\n  git clone --depth 1 https://github.com/jMonkeyEngine/jme-initializer.git /tmp/jme-init\n  mv /tmp/jme-init /opt/jmonkeyengine/jme-initializer\nfi\ncat > /usr/local/bin/jme-starter <<'SH'\n#!/bin/sh\necho \"jMonkeyEngine starter: /opt/jmonkeyengine/jme-initializer\"\necho \"Plantilla/base Java. Para compilar proyectos jME usa JDK + Gradle (piezas de Ágora).\"\necho \"Ejemplo: cp -r /opt/jmonkeyengine/jme-initializer mi-juego && cd mi-juego\"\nSH\nchmod +x /usr/local/bin/jme-starter\njme-starter\n",
+      "quitar": "rm -f /usr/local/bin/jme-starter\nrm -rf /opt/jmonkeyengine\n",
+      "requiere": [
+        "toolchain:git"
+      ],
+      "tipos": [
+        "game",
+        "app"
+      ],
+      "grupo": "game",
+      "info": "Instala una plantilla/starter de jMonkeyEngine (no un CLI/SDK de escritorio global). Para compilar juegos jME necesitas JDK y Gradle (piezas disponibles en Ágora).",
+      "mb": 20,
+      "icono": "M 11.915 0 11.7 0.215 C 9.515 2.4 7.47 6.39 6.046 10.483 c -1.064 1.024 -3.633 2.81 -3.711 3.551 -0.093 0.87 1.746 2.611 1.55 3.235 -0.198 0.625 -1.304 1.408 -1.014 1.939 0.1 0.188 0.823 0.011 1.277 -0.491 a 13.389 13.389 0 0 0 -0.017 2.14 c 0.076 0.906 0.27 1.668 0.643 2.232 0.372 0.563 0.956 0.911 1.667 0.911 0.397 0 0.727 -0.114 1.024 -0.264 0.298 -0.149 0.571 -0.33 0.91 -0.5 0.68 -0.34 1.634 -0.666 3.53 -0.604 1.903 0.062 2.872 0.39 3.559 0.704 0.687 0.314 1.15 0.664 1.925 0.664 0.767 0 1.395 -0.336 1.807 -0.9 0.412 -0.563 0.631 -1.33 0.72 -2.24 0.06 -0.623 0.055 -1.32 0 -2.066 0.454 0.45 1.117 0.604 1.213 0.424 0.29 -0.53 -0.816 -1.314 -1.013 -1.937 -0.198 -0.624 1.642 -2.366 1.549 -3.236 -0.08 -0.748 -2.707 -2.568 -3.748 -3.586 C 16.428 6.374 14.308 2.394 12.13 0.215 z m 0.175 6.038 a 2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1 -2.943 2.943 A 2.95 2.95 0 0 1 9.148 8.98 a 2.95 2.95 0 0 1 2.942 -2.942 z M 8.685 7.983 a 3.515 3.515 0 0 0 -0.145 0.997 c 0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55 -1.598 3.55 -3.55 0 -0.329 -0.046 -0.648 -0.132 -0.951 0.334 0.095 0.64 0.208 0.915 0.336 a 42.699 42.699 0 0 1 2.042 5.829 c 0.678 2.545 1.01 4.92 0.846 6.607 -0.082 0.844 -0.29 1.51 -0.606 1.94 -0.315 0.431 -0.713 0.651 -1.315 0.651 -0.593 0 -0.932 -0.27 -1.673 -0.61 -0.741 -0.338 -1.825 -0.694 -3.792 -0.758 -1.974 -0.064 -3.073 0.293 -3.821 0.669 -0.375 0.188 -0.659 0.373 -0.911 0.5 s -0.466 0.2 -0.752 0.2 c -0.53 0 -0.876 -0.209 -1.16 -0.64 -0.285 -0.43 -0.474 -1.101 -0.545 -1.948 -0.141 -1.693 0.176 -4.069 0.823 -6.614 a 43.155 43.155 0 0 1 1.934 -5.783 c 0.348 -0.167 0.749 -0.31 1.192 -0.425 z m -3.382 4.362 a 0.216 0.216 0 0 1 0.13 0.031 c -0.166 0.56 -0.323 1.116 -0.463 1.665 a 33.849 33.849 0 0 0 -0.547 2.555 3.9 3.9 0 0 0 -0.2 -0.39 c -0.58 -1.012 -0.914 -1.642 -1.16 -2.08 0.315 -0.24 1.679 -1.755 2.24 -1.781 z m 13.394 0.01 c 0.562 0.027 1.926 1.543 2.24 1.783 -0.246 0.438 -0.58 1.068 -1.16 2.08 a 4.428 4.428 0 0 0 -0.163 0.309 32.354 32.354 0 0 0 -0.562 -2.49 40.579 40.579 0 0 0 -0.482 -1.652 0.216 0.216 0 0 1 0.127 -0.03 z",
+      "color": "#F89820",
+      "icono_fuente": "thesvg:openjdk",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:flax",
+    "clase": "herramienta",
+    "lema": "Flax Engine (solo escritorio, referencia).",
+    "origen": "https://flaxengine.com",
+    "licencia": "Proprietary",
+    "acabado": 0,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Flax es un motor desktop propietario (Windows/Linux) con editor/runtime nativos; no es compatible con el entorno Android/proot de Forge ni tiene instalación automática. Solo referencia (desktop only).",
+    "parche": null,
+    "proporciona": [],
+    "ejemplos": [
+      "Consulta por qué Flax no se instala en Forge."
+    ],
+    "escena": {
+      "comando": "",
+      "pasos": [],
+      "peticion": "¿Puedo instalar Flax Engine en Forge?",
+      "respuesta": "Flax es desktop-only y propietario; no hay instalación automática compatible con Forge/Android.",
+      "resultado": "terminal",
+      "salida": "desktop only"
+    },
+    "versiones": []
+  }
+]

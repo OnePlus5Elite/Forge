@@ -49,12 +49,17 @@ if apktool_yml.exists():
         y = '\n'.join(lines) + ('\n' if y.endswith('\n') else '')
         apktool_yml.write_text(y)
 
-# --- Agora catalog: add npm toolchain entries (real install via Node/npm) ---
+# --- Agora catalog: add npm toolchain entries (real install via Node/npm) + extra non-npm entries ---
 indice_path = ROOT / 'unknown/agora/indice.json'
 tools_path = REPO / 'scripts/agora_npm_tools.json'
-if indice_path.exists() and tools_path.exists():
+extra_path = REPO / 'scripts/agora_extra_tools.json'
+if indice_path.exists() and (tools_path.exists() or extra_path.exists()):
     data = json.loads(indice_path.read_text())
-    tools = json.loads(tools_path.read_text())
+    tools = []
+    if tools_path.exists():
+        tools.extend(json.loads(tools_path.read_text()))
+    if extra_path.exists():
+        tools.extend(json.loads(extra_path.read_text()))
     fichas = data.get('fichas', [])
     ids = {f.get('id') for f in fichas if isinstance(f, dict)}
     added = 0
@@ -79,9 +84,15 @@ if indice_path.exists() and tools_path.exists():
                     v = ins.get(k)
                     if isinstance(v, str) and v and cur_ins.get(k) != v:
                         cur_ins[k] = v
+        for k in ('lema', 'nota', 'acabado', 'versionReal', 'proporciona', 'ejemplos', 'escena'):
+            v = tool.get(k)
+            if v is not None and v != '' and v != [] and v != {} and cur.get(k) != v:
+                # only fill missing/empty metadata, don't overwrite richer upstream
+                if cur.get(k) in (None, '', [], {}):
+                    cur[k] = v
     data['fichas'] = fichas
     indice_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    print(f'agora_npm_tools: added={added} total={len(fichas)}')
+    print(f'agora_tools: added={added} total={len(fichas)}')
     icons_src = REPO / 'scripts/agora_icons'
     icons_dst = ROOT / 'unknown/agora/icons'
     if icons_src.exists():
@@ -94,7 +105,7 @@ if indice_path.exists() and tools_path.exists():
                 copied += 1
         print(f'agora_icons: copied={copied} total={len(list(icons_src.glob("*.svg")))}')
 else:
-    print(f'agora_npm_tools: skipped (indice={indice_path.exists()} tools={tools_path.exists()})')
+    print(f'agora_tools: skipped (indice={indice_path.exists()} tools={tools_path.exists()} extra={extra_path.exists()})')
 
 p_smali = ROOT / 'smali/W1/P.smali'
 if p_smali.exists():
