@@ -80,9 +80,12 @@ if indice_path.exists() and (tools_path.exists() or extra_path.exists()):
             if not isinstance(cur_ins, dict):
                 cur['instalacion'] = ins
             else:
-                for k in ('icono', 'color', 'icono_fuente'):
-                    v = ins.get(k)
-                    if isinstance(v, str) and v and cur_ins.get(k) != v:
+                for k, v in ins.items():
+                    if v is None:
+                        continue
+                    if isinstance(v, str) and v == '' and isinstance(cur_ins.get(k), str) and cur_ins.get(k) != '':
+                        continue
+                    if cur_ins.get(k) != v:
                         cur_ins[k] = v
         for k in ('lema', 'nota', 'acabado', 'versionReal', 'proporciona', 'ejemplos', 'escena'):
             v = tool.get(k)
