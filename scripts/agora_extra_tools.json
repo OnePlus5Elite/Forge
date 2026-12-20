@@ -4987,5 +4987,965 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:btop",
+    "clase": "herramienta",
+    "lema": "Monitor de recursos con aspecto moderno.",
+    "origen": "https://packages.ubuntu.com",
+    "licencia": "Ubuntu",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Pulsa q para salir; muestra CPU, memoria, discos y red.",
+    "parche": null,
+    "proporciona": [
+      "btop"
+    ],
+    "ejemplos": [
+      "Instala btop en el Linux de Forge.",
+      "Usa btop desde la terminal."
+    ],
+    "escena": {
+      "comando": "btop",
+      "pasos": [
+        {
+          "detalle": "btop",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que btop está instalado.",
+      "respuesta": "btop disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "btop listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "btop",
+      "subtitulo": "Monitor de sistema",
+      "sonda": "command -v btop >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes btop\nexport PATH=\"/usr/local/bin:$PATH\"\ncommand -v btop >/dev/null 2>&1\nbtop --version 2>&1 | head -2 || true\n",
+      "quitar": "hefesto_paquetes --remove btop >/dev/null 2>&1 || true\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Instala btop con hefesto_paquetes. Funciona solo en Terminal, sin GUI ni root.",
+      "mb": 3,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:zoxide",
+    "clase": "herramienta",
+    "lema": "Salta a carpetas que usas a menudo.",
+    "origen": "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para usar el atajo z, añade eval \"$(zoxide init bash)\" a tu shell.",
+    "parche": null,
+    "proporciona": [
+      "zoxide"
+    ],
+    "ejemplos": [
+      "Instala zoxide en el Linux de Forge.",
+      "Usa zoxide desde la terminal."
+    ],
+    "escena": {
+      "comando": "zoxide",
+      "pasos": [
+        {
+          "detalle": "zoxide",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que zoxide está instalado.",
+      "respuesta": "zoxide disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "zoxide listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "zoxide",
+      "subtitulo": "Navegación inteligente",
+      "sonda": "command -v zoxide >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/zoxide\nX=/var/cache/hefesto/descargas/zoxide-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-aarch64-unknown-linux-musl.tar.gz\" \"$D/zoxide-0.11.0-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/zoxide-0.11.0-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'zoxide' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró zoxide en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/zoxide\nrm -rf \"$D\" \"$X\"\ncommand -v zoxide >/dev/null 2>&1\nzoxide --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/zoxide\nrm -rf /var/cache/hefesto/descargas/zoxide*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga zoxide ARM64 oficial con hefesto_descarga e instala zoxide en /usr/local/bin.",
+      "mb": 3,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:hyperfine",
+    "clase": "herramienta",
+    "lema": "Mide cuánto tarda cada comando.",
+    "origen": "https://github.com/sharkdp/hyperfine/releases/download/v2.0.0",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: hyperfine \"python3 -c pass\".",
+    "parche": null,
+    "proporciona": [
+      "hyperfine"
+    ],
+    "ejemplos": [
+      "Instala hyperfine en el Linux de Forge.",
+      "Usa hyperfine desde la terminal."
+    ],
+    "escena": {
+      "comando": "hyperfine",
+      "pasos": [
+        {
+          "detalle": "hyperfine",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que hyperfine está instalado.",
+      "respuesta": "hyperfine disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "hyperfine listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "hyperfine",
+      "subtitulo": "Benchmark de terminal",
+      "sonda": "command -v hyperfine >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/hyperfine\nX=/var/cache/hefesto/descargas/hyperfine-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/sharkdp/hyperfine/releases/download/v2.0.0/hyperfine-v2.0.0-aarch64-unknown-linux-musl.tar.gz\" \"$D/hyperfine-v2.0.0-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/hyperfine-v2.0.0-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'hyperfine' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró hyperfine en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/hyperfine\nrm -rf \"$D\" \"$X\"\ncommand -v hyperfine >/dev/null 2>&1\nhyperfine --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/hyperfine\nrm -rf /var/cache/hefesto/descargas/hyperfine*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga hyperfine ARM64 oficial con hefesto_descarga e instala hyperfine en /usr/local/bin.",
+      "mb": 6,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:dust",
+    "clase": "herramienta",
+    "lema": "Visualiza el tamaño de carpetas en la terminal.",
+    "origen": "https://github.com/bootandy/dust/releases/download/v1.2.8",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Alternativa visual a du; ejemplo: dust -n 20.",
+    "parche": null,
+    "proporciona": [
+      "dust"
+    ],
+    "ejemplos": [
+      "Instala dust en el Linux de Forge.",
+      "Usa dust desde la terminal."
+    ],
+    "escena": {
+      "comando": "dust",
+      "pasos": [
+        {
+          "detalle": "dust",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que dust está instalado.",
+      "respuesta": "dust disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "dust listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "dust",
+      "subtitulo": "Uso de disco visual",
+      "sonda": "command -v dust >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/dust\nX=/var/cache/hefesto/descargas/dust-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-unknown-linux-musl.tar.gz\" \"$D/dust-v1.2.8-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/dust-v1.2.8-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'dust' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró dust en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/dust\nrm -rf \"$D\" \"$X\"\ncommand -v dust >/dev/null 2>&1\ndust --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/dust\nrm -rf /var/cache/hefesto/descargas/dust*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga dust ARM64 oficial con hefesto_descarga e instala dust en /usr/local/bin.",
+      "mb": 4,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:procs",
+    "clase": "herramienta",
+    "lema": "Lista procesos con columnas legibles.",
+    "origen": "https://github.com/dalance/procs/releases/download/v0.14.12",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Se abre en Terminal; no necesita root.",
+    "parche": null,
+    "proporciona": [
+      "procs"
+    ],
+    "ejemplos": [
+      "Instala procs en el Linux de Forge.",
+      "Usa procs desde la terminal."
+    ],
+    "escena": {
+      "comando": "procs",
+      "pasos": [
+        {
+          "detalle": "procs",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que procs está instalado.",
+      "respuesta": "procs disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "procs listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "procs",
+      "subtitulo": "Visor de procesos",
+      "sonda": "command -v procs >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/procs\nX=/var/cache/hefesto/descargas/procs-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/dalance/procs/releases/download/v0.14.12/procs-v0.14.12-aarch64-linux.zip\" \"$D/procs-v0.14.12-aarch64-linux.zip\"\nunzip -oq \"$D/procs-v0.14.12-aarch64-linux.zip\" -d \"$X\"\nB=$(find \"$X\" -type f -name 'procs' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró procs en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/procs\nrm -rf \"$D\" \"$X\"\ncommand -v procs >/dev/null 2>&1\nprocs --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/procs\nrm -rf /var/cache/hefesto/descargas/procs*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga procs ARM64 oficial con hefesto_descarga e instala procs en /usr/local/bin.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:sd",
+    "clase": "herramienta",
+    "lema": "Busca y reemplaza con sintaxis simple.",
+    "origen": "https://github.com/chmln/sd/releases/download/v1.1.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: sd \"viejo\" \"nuevo\" archivo.txt.",
+    "parche": null,
+    "proporciona": [
+      "sd"
+    ],
+    "ejemplos": [
+      "Instala sd en el Linux de Forge.",
+      "Usa sd desde la terminal."
+    ],
+    "escena": {
+      "comando": "sd",
+      "pasos": [
+        {
+          "detalle": "sd",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que sd está instalado.",
+      "respuesta": "sd disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "sd listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "sd",
+      "subtitulo": "Buscar y reemplazar",
+      "sonda": "command -v sd >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/sd\nX=/var/cache/hefesto/descargas/sd-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz\" \"$D/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'sd' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró sd en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/sd\nrm -rf \"$D\" \"$X\"\ncommand -v sd >/dev/null 2>&1\nsd --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/sd\nrm -rf /var/cache/hefesto/descargas/sd*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga sd ARM64 oficial con hefesto_descarga e instala sd en /usr/local/bin.",
+      "mb": 3,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:vegeta",
+    "clase": "herramienta",
+    "lema": "Pruebas de carga HTTP desde la terminal.",
+    "origen": "https://github.com/tsenart/vegeta/releases/download/v12.13.0",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "No instala Docker ni servicios; lanza cargas desde el propio Linux.",
+    "parche": null,
+    "proporciona": [
+      "vegeta"
+    ],
+    "ejemplos": [
+      "Instala Vegeta en el Linux de Forge.",
+      "Usa vegeta desde la terminal."
+    ],
+    "escena": {
+      "comando": "vegeta",
+      "pasos": [
+        {
+          "detalle": "vegeta",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Vegeta está instalado.",
+      "respuesta": "Vegeta disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "vegeta listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Vegeta",
+      "subtitulo": "Load testing",
+      "sonda": "command -v vegeta >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/vegeta\nX=/var/cache/hefesto/descargas/vegeta-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/tsenart/vegeta/releases/download/v12.13.0/vegeta_12.13.0_linux_arm64.tar.gz\" \"$D/vegeta_12.13.0_linux_arm64.tar.gz\"\ntar -xzf \"$D/vegeta_12.13.0_linux_arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'vegeta' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró vegeta en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/vegeta\nrm -rf \"$D\" \"$X\"\ncommand -v vegeta >/dev/null 2>&1\nvegeta --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/vegeta\nrm -rf /var/cache/hefesto/descargas/vegeta*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga Vegeta ARM64 oficial con hefesto_descarga e instala vegeta en /usr/local/bin.",
+      "mb": 12,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:xh",
+    "clase": "herramienta",
+    "lema": "Cliente HTTP amigable para la terminal.",
+    "origen": "https://github.com/ducaale/xh/releases/download/v0.26.3",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: xh https://api.github.com. Alternativa ligera a HTTPie.",
+    "parche": null,
+    "proporciona": [
+      "xh"
+    ],
+    "ejemplos": [
+      "Instala xh en el Linux de Forge.",
+      "Usa xh desde la terminal."
+    ],
+    "escena": {
+      "comando": "xh",
+      "pasos": [
+        {
+          "detalle": "xh",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que xh está instalado.",
+      "respuesta": "xh disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "xh listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "xh",
+      "subtitulo": "Cliente HTTP",
+      "sonda": "command -v xh >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/xh\nX=/var/cache/hefesto/descargas/xh-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/ducaale/xh/releases/download/v0.26.3/xh-v0.26.3-aarch64-unknown-linux-musl.tar.gz\" \"$D/xh-v0.26.3-aarch64-unknown-linux-musl.tar.gz\"\ntar -xzf \"$D/xh-v0.26.3-aarch64-unknown-linux-musl.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'xh' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró xh en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/xh\nrm -rf \"$D\" \"$X\"\ncommand -v xh >/dev/null 2>&1\nxh --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/xh\nrm -rf /var/cache/hefesto/descargas/xh*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga xh ARM64 oficial con hefesto_descarga e instala xh en /usr/local/bin.",
+      "mb": 5,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:hurl",
+    "clase": "herramienta",
+    "lema": "Pruebas HTTP desde archivos Hurl.",
+    "origen": "https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Ejemplo: hurl --test pruebas.hurl. No necesita navegador.",
+    "parche": null,
+    "proporciona": [
+      "hurl"
+    ],
+    "ejemplos": [
+      "Instala hurl en el Linux de Forge.",
+      "Usa hurl desde la terminal."
+    ],
+    "escena": {
+      "comando": "hurl",
+      "pasos": [
+        {
+          "detalle": "hurl",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que hurl está instalado.",
+      "respuesta": "hurl disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "hurl listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "hurl",
+      "subtitulo": "Pruebas HTTP",
+      "sonda": "command -v hurl >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/hurl\nX=/var/cache/hefesto/descargas/hurl-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/Orange-OpenSource/hurl/releases/download/8.1.0/hurl-8.1.0-aarch64-unknown-linux-gnu.tar.gz\" \"$D/hurl-8.1.0-aarch64-unknown-linux-gnu.tar.gz\"\ntar -xzf \"$D/hurl-8.1.0-aarch64-unknown-linux-gnu.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'hurl' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró hurl en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/hurl\nrm -rf \"$D\" \"$X\"\ncommand -v hurl >/dev/null 2>&1\nhurl --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/hurl\nrm -rf /var/cache/hefesto/descargas/hurl*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga hurl ARM64 oficial con hefesto_descarga e instala hurl en /usr/local/bin.",
+      "mb": 12,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mkcert",
+    "clase": "herramienta",
+    "lema": "Crea certificados locales de desarrollo.",
+    "origen": "https://github.com/FiloSottile/mkcert/releases/download/v1.4.4",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Para confiar en el certificado dentro de Forge usa CAROOT y los archivos generados; no necesita root.",
+    "parche": null,
+    "proporciona": [
+      "mkcert"
+    ],
+    "ejemplos": [
+      "Instala mkcert en el Linux de Forge.",
+      "Usa mkcert desde la terminal."
+    ],
+    "escena": {
+      "comando": "mkcert",
+      "pasos": [
+        {
+          "detalle": "mkcert",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que mkcert está instalado.",
+      "respuesta": "mkcert disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "mkcert listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "mkcert",
+      "subtitulo": "Certificados locales",
+      "sonda": "command -v mkcert >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/mkcert\nX=/var/cache/hefesto/descargas/mkcert-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/FiloSottile/mkcert/releases/download/v1.4.4/mkcert-v1.4.4-linux-arm64\" \"$D/mkcert-v1.4.4-linux-arm64\"\ninstall -m 755 \"$D/mkcert-v1.4.4-linux-arm64\" /usr/local/bin/mkcert\nrm -rf \"$D\" \"$X\"\ncommand -v mkcert >/dev/null 2>&1\nmkcert --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/mkcert\nrm -rf /var/cache/hefesto/descargas/mkcert*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el binario ARM64 oficial de mkcert con hefesto_descarga y lo instala en /usr/local/bin.",
+      "mb": 4,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:step",
+    "clase": "herramienta",
+    "lema": "CLI de Smallstep para certificados y PKI.",
+    "origen": "https://github.com/smallstep/cli/releases/download/v0.31.1",
+    "licencia": "Apache-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el cliente CLI; no instala servidor ni servicios del sistema.",
+    "parche": null,
+    "proporciona": [
+      "step"
+    ],
+    "ejemplos": [
+      "Instala step en el Linux de Forge.",
+      "Usa step desde la terminal."
+    ],
+    "escena": {
+      "comando": "step",
+      "pasos": [
+        {
+          "detalle": "step",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que step está instalado.",
+      "respuesta": "step disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "step listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "step",
+      "subtitulo": "Herramientas PKI",
+      "sonda": "command -v step >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/step\nX=/var/cache/hefesto/descargas/step-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/smallstep/cli/releases/download/v0.31.1/step_linux_0.31.1_arm64.tar.gz\" \"$D/step_linux_0.31.1_arm64.tar.gz\"\ntar -xzf \"$D/step_linux_0.31.1_arm64.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'step' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró step en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/step\nrm -rf \"$D\" \"$X\"\ncommand -v step >/dev/null 2>&1\nstep --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/step\nrm -rf /var/cache/hefesto/descargas/step*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga step CLI ARM64 oficial con hefesto_descarga e instala step en /usr/local/bin.",
+      "mb": 20,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:packer",
+    "clase": "herramienta",
+    "lema": "Construye imágenes de máquina desde plantillas.",
+    "origen": "https://releases.hashicorp.com/packer/1.16.3",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el CLI; no instala Docker, QEMU ni hipervisores. Las plantillas que los requieran necesitan esas piezas aparte.",
+    "parche": null,
+    "proporciona": [
+      "packer"
+    ],
+    "ejemplos": [
+      "Instala Packer en el Linux de Forge.",
+      "Usa packer desde la terminal."
+    ],
+    "escena": {
+      "comando": "packer",
+      "pasos": [
+        {
+          "detalle": "packer",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Packer está instalado.",
+      "respuesta": "Packer disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "packer listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Packer",
+      "subtitulo": "Build de imágenes",
+      "sonda": "command -v packer >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/packer\nX=/var/cache/hefesto/descargas/packer-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_arm64.zip\" \"$D/packer_1.16.3_linux_arm64.zip\"\nunzip -oq \"$D/packer_1.16.3_linux_arm64.zip\" -d \"$X\"\nB=$(find \"$X\" -type f -name 'packer' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró packer en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/packer\nrm -rf \"$D\" \"$X\"\ncommand -v packer >/dev/null 2>&1\npacker --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/packer\nrm -rf /var/cache/hefesto/descargas/packer*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el ZIP ARM64 oficial de Packer con hefesto_descarga e instala packer en /usr/local/bin.",
+      "mb": 60,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:vault",
+    "clase": "herramienta",
+    "lema": "Cliente CLI para secretos y cifrado.",
+    "origen": "https://releases.hashicorp.com/vault/2.2.2",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el cliente; no levanta servidor ni usa systemd. Necesita un Vault accesible.",
+    "parche": null,
+    "proporciona": [
+      "vault"
+    ],
+    "ejemplos": [
+      "Instala Vault en el Linux de Forge.",
+      "Usa vault desde la terminal."
+    ],
+    "escena": {
+      "comando": "vault",
+      "pasos": [
+        {
+          "detalle": "vault",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Vault está instalado.",
+      "respuesta": "Vault disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "vault listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Vault",
+      "subtitulo": "Cliente de secretos",
+      "sonda": "command -v vault >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/vault\nX=/var/cache/hefesto/descargas/vault-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_arm64.zip\" \"$D/vault_2.2.2_linux_arm64.zip\"\nunzip -oq \"$D/vault_2.2.2_linux_arm64.zip\" -d \"$X\"\nB=$(find \"$X\" -type f -name 'vault' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró vault en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/vault\nrm -rf \"$D\" \"$X\"\ncommand -v vault >/dev/null 2>&1\nvault --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/vault\nrm -rf /var/cache/hefesto/descargas/vault*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el ZIP ARM64 oficial de Vault con hefesto_descarga e instala vault en /usr/local/bin.",
+      "mb": 70,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:nomad",
+    "clase": "herramienta",
+    "lema": "Cliente CLI para trabajos y clústeres.",
+    "origen": "https://releases.hashicorp.com/nomad/2.1.1",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el cliente; no instala Docker ni agente del sistema. Necesita un clúster accesible.",
+    "parche": null,
+    "proporciona": [
+      "nomad"
+    ],
+    "ejemplos": [
+      "Instala Nomad en el Linux de Forge.",
+      "Usa nomad desde la terminal."
+    ],
+    "escena": {
+      "comando": "nomad",
+      "pasos": [
+        {
+          "detalle": "nomad",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Nomad está instalado.",
+      "respuesta": "Nomad disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "nomad listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Nomad",
+      "subtitulo": "Cliente de orquestación",
+      "sonda": "command -v nomad >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/nomad\nX=/var/cache/hefesto/descargas/nomad-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://releases.hashicorp.com/nomad/2.1.1/nomad_2.1.1_linux_arm64.zip\" \"$D/nomad_2.1.1_linux_arm64.zip\"\nunzip -oq \"$D/nomad_2.1.1_linux_arm64.zip\" -d \"$X\"\nB=$(find \"$X\" -type f -name 'nomad' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró nomad en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/nomad\nrm -rf \"$D\" \"$X\"\ncommand -v nomad >/dev/null 2>&1\nnomad --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/nomad\nrm -rf /var/cache/hefesto/descargas/nomad*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el ZIP ARM64 oficial de Nomad con hefesto_descarga e instala nomad en /usr/local/bin.",
+      "mb": 55,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:consul",
+    "clase": "herramienta",
+    "lema": "Cliente CLI para descubrimiento y configuración.",
+    "origen": "https://releases.hashicorp.com/consul/2.1.1",
+    "licencia": "MPL-2.0",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Solo el cliente; no levanta agente ni servicios del sistema. Necesita un cluster accesible.",
+    "parche": null,
+    "proporciona": [
+      "consul"
+    ],
+    "ejemplos": [
+      "Instala Consul en el Linux de Forge.",
+      "Usa consul desde la terminal."
+    ],
+    "escena": {
+      "comando": "consul",
+      "pasos": [
+        {
+          "detalle": "consul",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que Consul está instalado.",
+      "respuesta": "Consul disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "consul listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Consul",
+      "subtitulo": "Cliente de servicios",
+      "sonda": "command -v consul >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/consul\nX=/var/cache/hefesto/descargas/consul-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://releases.hashicorp.com/consul/2.1.1/consul_2.1.1_linux_arm64.zip\" \"$D/consul_2.1.1_linux_arm64.zip\"\nunzip -oq \"$D/consul_2.1.1_linux_arm64.zip\" -d \"$X\"\nB=$(find \"$X\" -type f -name 'consul' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró consul en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/consul\nrm -rf \"$D\" \"$X\"\ncommand -v consul >/dev/null 2>&1\nconsul --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/consul\nrm -rf /var/cache/hefesto/descargas/consul*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga el ZIP ARM64 oficial de Consul con hefesto_descarga e instala consul en /usr/local/bin.",
+      "mb": 55,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#607D8B",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
   }
 ]
