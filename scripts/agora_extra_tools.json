@@ -6003,5 +6003,70 @@
       "proximamente": false,
       "icono_fuente": "generic:network"
     }
+  },
+  {
+    "id": "toolchain:tokei",
+    "clase": "herramienta",
+    "lema": "Cuenta líneas de código por lenguaje.",
+    "origen": "https://github.com/XAMPPRocky/tokei/releases/download/v12.1.2",
+    "licencia": "MIT",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Usa el binario oficial ARM64 v12.1.2; las versiones 13 y posteriores no publican binarios. Solo lee archivos, no compila.",
+    "parche": null,
+    "proporciona": [
+      "tokei"
+    ],
+    "ejemplos": [
+      "Instala tokei en el Linux de Forge.",
+      "Cuenta las líneas de un proyecto desde la terminal."
+    ],
+    "escena": {
+      "comando": "tokei",
+      "pasos": [
+        {
+          "detalle": "tokei",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba que tokei está instalado.",
+      "respuesta": "tokei disponible en la terminal.",
+      "resultado": "terminal",
+      "salida": "tokei listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "tokei",
+      "subtitulo": "Conteo de código",
+      "sonda": "command -v tokei >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64) ;; *) echo \"No hay ARM64 para $(uname -m)\"; exit 1 ;; esac\nD=/var/cache/hefesto/descargas/tokei\nX=/var/cache/hefesto/descargas/tokei-x\nmkdir -p \"$D\" \"$X\"\nhefesto_descarga \"https://github.com/XAMPPRocky/tokei/releases/download/v12.1.2/tokei-aarch64-unknown-linux-gnu.tar.gz\" \"$D/tokei-aarch64-unknown-linux-gnu.tar.gz\"\ntar -xzf \"$D/tokei-aarch64-unknown-linux-gnu.tar.gz\" -C \"$X\" --no-same-owner\nB=$(find \"$X\" -type f -name 'tokei' | head -1)\n[ -n \"$B\" ] || { echo \"No se encontró tokei en el paquete\"; exit 1; }\ninstall -m 755 \"$B\" /usr/local/bin/tokei\nrm -rf \"$D\" \"$X\"\ncommand -v tokei >/dev/null 2>&1\ntokei --version 2>&1 | head -2 || true\n",
+      "quitar": "rm -f /usr/local/bin/tokei\nrm -rf /var/cache/hefesto/descargas/tokei*\n",
+      "requiere": [],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Descarga tokei v12.1.2 ARM64 oficial con hefesto_descarga e instala el binario en /usr/local/bin.",
+      "mb": 6,
+      "icono": "M 8 3 L 3 12 L 8 21 M 16 3 L 21 12 L 16 21 M 13 5 L 11 19",
+      "color": "#26A69A",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false,
+      "icono_fuente": "generic:dev"
+    }
   }
 ]
