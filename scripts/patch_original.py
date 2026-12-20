@@ -274,13 +274,47 @@ fi'''.replace('\n', '\\n')
         path.write_text(new)
         count += 1
 
-theme_file = REPO / 'adjuntos/black-and-green.hefesto-tema.json'
+default_theme = {
+    'formato': 1,
+    'nombre': 'Black and Green',
+    'apariencia': {
+        'theme': 'dark',
+        'dynamicColor': False,
+        'accent': 'naranja',
+        'accentModo': 'personalizado',
+        'accentCustom': -16711936,
+        'lienzo': 'personalizado',
+        'lienzoCustom': -14277339,
+        'radius': 'normal',
+        'gradientBackground': False,
+        'gradientIntensity': 'notable',
+        'amoled': True,
+        'uiDensity': 'compacta',
+        'chatFuente': 'app',
+        'chatTamano': 'normal',
+        'chatFondo': 'liso',
+        'lineSpacing': 'normal',
+        'letterSpacing': 'normal',
+    },
+    'estilo': {
+        'fuenteCuerpo': 'sistema',
+        'fuenteTitulos': 'marca',
+        'burbujaForma': 'redonda',
+        'burbujaOpacidad': 'velo',
+        'burbujaColor': 'acento',
+        'barras': 'invisible',
+        'forjando': 'fragua',
+    },
+}
 p0_smali = ROOT / 'smali/T1/P0.smali'
-if theme_file.exists() and p0_smali.exists():
-    theme_json = json.dumps(json.loads(theme_file.read_text()), ensure_ascii=True, separators=(',', ':'))
+if p0_smali.exists():
+    theme_json = json.dumps(default_theme, ensure_ascii=True, separators=(',', ':'))
     theme_literal = theme_json.replace('\\', '\\\\').replace('"', '\\"')
+    marker = 'forgeDefaultThemeApplied'
     t = p0_smali.read_text()
-    old = '''    const-string v3, "aparienciaGuardada"
+    old = '''    if-eqz v0, :cond_5
+
+    const-string v3, "aparienciaGuardada"
 
     const-string v4, ""
 
@@ -289,12 +323,56 @@ if theme_file.exists() and p0_smali.exists():
     move-result-object v0
 
     if-nez v0, :cond_0'''
-    new = old.replace('const-string v4, ""', f'const-string v4, "{theme_literal}"', 1)
+    new = f'''    if-eqz v0, :cond_5
+
+    const-string v4, "{marker}"
+
+    const/4 v1, 0x0
+
+    invoke-interface {{v0, v4, v1}}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    invoke-interface {{v0}}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v5
+
+    const-string v4, "aparienciaGuardada"
+
+    const-string v1, "{theme_literal}"
+
+    invoke-interface {{v5, v4, v1}}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v5
+
+    const-string v4, "{marker}"
+
+    const/4 v1, 0x1
+
+    invoke-interface {{v5, v4, v1}}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v5
+
+    invoke-interface {{v5}}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :cond_6
+
+    const-string v3, "aparienciaGuardada"
+
+    const-string v4, ""
+
+    invoke-interface {{v0, v3, v4}}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0'''
     if old in t:
         p0_smali.write_text(t.replace(old, new, 1))
-        print('forge default theme: applied black-and-green.hefesto-tema.json')
-    elif new in t:
-        print('forge default theme: already applied')
+        print('forge default theme: migration applied')
+    elif f'const-string v4, "{marker}"' in t:
+        print('forge default theme: migration already applied')
     else:
         print('forge default theme: startup block not found')
 
