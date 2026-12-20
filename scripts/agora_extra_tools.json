@@ -665,5 +665,1690 @@
       "pista": "",
       "proximamente": false
     }
+  },
+  {
+    "id": "toolchain:sqlite",
+    "clase": "herramienta",
+    "lema": "Bases de datos .db a la vista.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala sqlite (CLI sqlite3) vía hefesto_paquetes. Incluye paquete Termux `sqlite`.",
+    "parche": null,
+    "proporciona": [
+      "sqlite3"
+    ],
+    "ejemplos": [
+      "Instala SQLite (sqlite3).",
+      "Usa sqlite3 --version."
+    ],
+    "escena": {
+      "comando": "sqlite3 --version",
+      "pasos": [
+        {
+          "detalle": "sqlite3 --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba SQLite (sqlite3).",
+      "respuesta": "SQLite (sqlite3) listo.",
+      "resultado": "terminal",
+      "salida": "sqlite3 ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "SQLite (sqlite3)",
+      "subtitulo": "CLI para bases de datos SQLite",
+      "sonda": "command -v sqlite3 >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes sqlite\ncommand -v sqlite3 >/dev/null 2>&1\nsqlite3 --version | head -2",
+      "quitar": "hefesto_paquetes --remove sqlite >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "data",
+      "info": "Instala sqlite (CLI sqlite3) vía hefesto_paquetes. Incluye paquete Termux `sqlite`.",
+      "mb": 3,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#003B57",
+      "icono_fuente": "generic:db",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:redis",
+    "clase": "herramienta",
+    "lema": "Caché y colas en memoria.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala redis (redis-server/redis-cli) vía hefesto_paquetes (paquete Termux `redis`).",
+    "parche": null,
+    "proporciona": [
+      "redis-server",
+      "redis-cli"
+    ],
+    "ejemplos": [
+      "Instala Redis.",
+      "Usa redis-server --version."
+    ],
+    "escena": {
+      "comando": "redis-server --version",
+      "pasos": [
+        {
+          "detalle": "redis-server --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Redis.",
+      "respuesta": "Redis listo.",
+      "resultado": "terminal",
+      "salida": "redis-server ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Redis",
+      "subtitulo": "Servidor y CLI de Redis",
+      "sonda": "command -v redis-server >/dev/null 2>&1 && command -v redis-cli >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes redis\ncommand -v redis-server >/dev/null 2>&1\ncommand -v redis-cli >/dev/null 2>&1\nredis-server --version | head -2",
+      "quitar": "hefesto_paquetes --remove redis >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "data",
+      "info": "Instala redis (redis-server/redis-cli) vía hefesto_paquetes (paquete Termux `redis`).",
+      "mb": 10,
+      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "color": "#DC382D",
+      "icono_fuente": "simpleicons:redis",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:lua",
+    "clase": "herramienta",
+    "lema": "Lua para scripts y automatización.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala Lua 5.4 vía hefesto_paquetes (paquete Termux `lua54`).",
+    "parche": null,
+    "proporciona": [
+      "lua",
+      "lua5.4",
+      "luac"
+    ],
+    "ejemplos": [
+      "Instala Lua 5.4.",
+      "Usa lua --version."
+    ],
+    "escena": {
+      "comando": "lua --version",
+      "pasos": [
+        {
+          "detalle": "lua --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Lua 5.4.",
+      "respuesta": "Lua 5.4 listo.",
+      "resultado": "terminal",
+      "salida": "lua ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Lua 5.4",
+      "subtitulo": "Lenguaje Lua 5.4",
+      "sonda": "command -v lua5.4 >/dev/null 2>&1 || command -v lua >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes lua54\ncommand -v lua5.4 >/dev/null 2>&1 || command -v lua >/dev/null 2>&1\n(lua5.4 -v 2>&1 || lua -v 2>&1) | head -2",
+      "quitar": "hefesto_paquetes --remove lua54 >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala Lua 5.4 vía hefesto_paquetes (paquete Termux `lua54`).",
+      "mb": 2,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#2C2D72",
+      "icono_fuente": "simpleicons:lua",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:luajit",
+    "clase": "herramienta",
+    "lema": "LuaJIT para scripts rápidos.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala LuaJIT vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "luajit"
+    ],
+    "ejemplos": [
+      "Instala LuaJIT.",
+      "Usa luajit --version."
+    ],
+    "escena": {
+      "comando": "luajit --version",
+      "pasos": [
+        {
+          "detalle": "luajit --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba LuaJIT.",
+      "respuesta": "LuaJIT listo.",
+      "resultado": "terminal",
+      "salida": "luajit ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "LuaJIT",
+      "subtitulo": "Lua con JIT",
+      "sonda": "command -v luajit >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes luajit\ncommand -v luajit >/dev/null 2>&1\nluajit -v 2>&1 | head -2",
+      "quitar": "hefesto_paquetes --remove luajit >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala LuaJIT vía hefesto_paquetes.",
+      "mb": 3,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#2C2D72",
+      "icono_fuente": "simpleicons:lua",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:ripgrep",
+    "clase": "herramienta",
+    "lema": "Busca texto en archivos a gran velocidad.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala ripgrep (rg) vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "rg"
+    ],
+    "ejemplos": [
+      "Instala ripgrep (rg).",
+      "Usa rg --version."
+    ],
+    "escena": {
+      "comando": "rg --version",
+      "pasos": [
+        {
+          "detalle": "rg --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba ripgrep (rg).",
+      "respuesta": "ripgrep (rg) listo.",
+      "resultado": "terminal",
+      "salida": "rg ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "ripgrep (rg)",
+      "subtitulo": "Búsqueda rápida en código",
+      "sonda": "command -v rg >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes ripgrep\ncommand -v rg >/dev/null 2>&1\nrg --version | head -2",
+      "quitar": "hefesto_paquetes --remove ripgrep >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala ripgrep (rg) vía hefesto_paquetes.",
+      "mb": 6,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#00A3A3",
+      "icono_fuente": "generic:terminal",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:json",
+    "clase": "herramienta",
+    "lema": "Procesa JSON/YAML desde CLI.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala jq y yq vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "jq",
+      "yq"
+    ],
+    "ejemplos": [
+      "Instala jq y yq.",
+      "Usa jq --version."
+    ],
+    "escena": {
+      "comando": "jq --version",
+      "pasos": [
+        {
+          "detalle": "jq --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba jq y yq.",
+      "respuesta": "jq y yq listo.",
+      "resultado": "terminal",
+      "salida": "jq ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "jq y yq",
+      "subtitulo": "JSON/YAML en terminal",
+      "sonda": "command -v jq >/dev/null 2>&1 && command -v yq >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes jq yq\ncommand -v jq >/dev/null 2>&1\ncommand -v yq >/dev/null 2>&1\njq --version | head -2\nyq --version | head -2",
+      "quitar": "hefesto_paquetes --remove yq jq >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala jq y yq vía hefesto_paquetes.",
+      "mb": 12,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#C7522A",
+      "icono_fuente": "generic:terminal",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:fzf",
+    "clase": "herramienta",
+    "lema": "Filtro interactivo fuzzy para terminal.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala fzf vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "fzf"
+    ],
+    "ejemplos": [
+      "Instala fzf.",
+      "Usa fzf --version."
+    ],
+    "escena": {
+      "comando": "fzf --version",
+      "pasos": [
+        {
+          "detalle": "fzf --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba fzf.",
+      "respuesta": "fzf listo.",
+      "resultado": "terminal",
+      "salida": "fzf ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "fzf",
+      "subtitulo": "Buscador difuso en terminal",
+      "sonda": "command -v fzf >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes fzf\ncommand -v fzf >/dev/null 2>&1\nfzf --version | head -2",
+      "quitar": "hefesto_paquetes --remove fzf >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala fzf vía hefesto_paquetes.",
+      "mb": 4,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#4E9A06",
+      "icono_fuente": "generic:terminal",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:tmux",
+    "clase": "herramienta",
+    "lema": "Sesiones de terminal persistentes.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala tmux vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "tmux"
+    ],
+    "ejemplos": [
+      "Instala tmux.",
+      "Usa tmux --version."
+    ],
+    "escena": {
+      "comando": "tmux --version",
+      "pasos": [
+        {
+          "detalle": "tmux --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba tmux.",
+      "respuesta": "tmux listo.",
+      "resultado": "terminal",
+      "salida": "tmux ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "tmux",
+      "subtitulo": "Multiplexor de terminal",
+      "sonda": "command -v tmux >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes tmux\ncommand -v tmux >/dev/null 2>&1\ntmux -V | head -2",
+      "quitar": "hefesto_paquetes --remove tmux >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala tmux vía hefesto_paquetes.",
+      "mb": 2,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#1BB91F",
+      "icono_fuente": "simpleicons:tmux",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:pandoc",
+    "clase": "herramienta",
+    "lema": "Convierte entre Markdown/HTML/DOCX/etc.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala pandoc vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "pandoc"
+    ],
+    "ejemplos": [
+      "Instala Pandoc.",
+      "Usa pandoc --version."
+    ],
+    "escena": {
+      "comando": "pandoc --version",
+      "pasos": [
+        {
+          "detalle": "pandoc --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Pandoc.",
+      "respuesta": "Pandoc listo.",
+      "resultado": "terminal",
+      "salida": "pandoc ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Pandoc",
+      "subtitulo": "Conversor de documentos",
+      "sonda": "command -v pandoc >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes pandoc\ncommand -v pandoc >/dev/null 2>&1\npandoc --version | head -2",
+      "quitar": "hefesto_paquetes --remove pandoc >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala pandoc vía hefesto_paquetes.",
+      "mb": 120,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#2A6DB0",
+      "icono_fuente": "generic:package",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:doxygen",
+    "clase": "herramienta",
+    "lema": "Genera docs desde comentarios de código.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala doxygen vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "doxygen"
+    ],
+    "ejemplos": [
+      "Instala Doxygen.",
+      "Usa doxygen --version."
+    ],
+    "escena": {
+      "comando": "doxygen --version",
+      "pasos": [
+        {
+          "detalle": "doxygen --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Doxygen.",
+      "respuesta": "Doxygen listo.",
+      "resultado": "terminal",
+      "salida": "doxygen ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Doxygen",
+      "subtitulo": "Generador de documentación",
+      "sonda": "command -v doxygen >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes doxygen\ncommand -v doxygen >/dev/null 2>&1\ndoxygen --version | head -2",
+      "quitar": "hefesto_paquetes --remove doxygen >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala doxygen vía hefesto_paquetes.",
+      "mb": 20,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#2C4AA8",
+      "icono_fuente": "generic:package",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:apktool",
+    "clase": "herramienta",
+    "lema": "Descompila y recompila APKs.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala apktool vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "apktool"
+    ],
+    "ejemplos": [
+      "Instala Apktool.",
+      "Usa apktool --version."
+    ],
+    "escena": {
+      "comando": "apktool --version",
+      "pasos": [
+        {
+          "detalle": "apktool --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Apktool.",
+      "respuesta": "Apktool listo.",
+      "resultado": "terminal",
+      "salida": "apktool ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Apktool",
+      "subtitulo": "Desensambla/reconstruye APK",
+      "sonda": "command -v apktool >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes apktool\ncommand -v apktool >/dev/null 2>&1\napktool --version | head -2",
+      "quitar": "hefesto_paquetes --remove apktool >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "android",
+      "info": "Instala apktool vía hefesto_paquetes.",
+      "mb": 25,
+      "icono": "M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0013.92 2h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.73 8.47c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z",
+      "color": "#6CA42C",
+      "icono_fuente": "simpleicons:android",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:android-tools",
+    "clase": "herramienta",
+    "lema": "Herramientas Android (adb/fastboot etc. según paquete).",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala android-tools vía hefesto_paquetes (provee adb).",
+    "parche": null,
+    "proporciona": [
+      "adb"
+    ],
+    "ejemplos": [
+      "Instala Android Tools (adb).",
+      "Usa adb --version."
+    ],
+    "escena": {
+      "comando": "adb --version",
+      "pasos": [
+        {
+          "detalle": "adb --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Android Tools (adb).",
+      "respuesta": "Android Tools (adb) listo.",
+      "resultado": "terminal",
+      "salida": "adb ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Android Tools (adb)",
+      "subtitulo": "ADB y herramientas Android",
+      "sonda": "command -v adb >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes android-tools\ncommand -v adb >/dev/null 2>&1\nadb version 2>&1 | head -2",
+      "quitar": "hefesto_paquetes --remove android-tools >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "android",
+      "info": "Instala android-tools vía hefesto_paquetes (provee adb).",
+      "mb": 20,
+      "icono": "M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0013.92 2h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.73 8.47c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z",
+      "color": "#3DDC84",
+      "icono_fuente": "simpleicons:android",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:git-lfs",
+    "clase": "herramienta",
+    "lema": "Extensión de Git para archivos grandes.",
+    "origen": "",
+    "licencia": "",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala git-lfs vía hefesto_paquetes.",
+    "parche": null,
+    "proporciona": [
+      "git-lfs"
+    ],
+    "ejemplos": [
+      "Instala Git LFS.",
+      "Usa git-lfs --version."
+    ],
+    "escena": {
+      "comando": "git-lfs --version",
+      "pasos": [
+        {
+          "detalle": "git-lfs --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba Git LFS.",
+      "respuesta": "Git LFS listo.",
+      "resultado": "terminal",
+      "salida": "git-lfs ok"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Git LFS",
+      "subtitulo": "Archivos grandes en Git",
+      "sonda": "command -v git-lfs >/dev/null 2>&1",
+      "guion": "set -e\nhefesto_paquetes git-lfs\ncommand -v git-lfs >/dev/null 2>&1\ngit lfs version | head -2",
+      "quitar": "hefesto_paquetes --remove git-lfs >/dev/null 2>&1 || true",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala git-lfs vía hefesto_paquetes.",
+      "mb": 10,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#F64935",
+      "icono_fuente": "simpleicons:gitlfs",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mkdocs",
+    "clase": "herramienta",
+    "lema": "Sitios de documentación con Markdown.",
+    "origen": "https://www.mkdocs.org",
+    "licencia": "BSD-2-Clause",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala mkdocs con pip (user). Requiere Python.",
+    "parche": null,
+    "proporciona": [
+      "mkdocs"
+    ],
+    "ejemplos": [
+      "Crea y sirve una doc con MkDocs."
+    ],
+    "escena": {
+      "comando": "mkdocs --version",
+      "pasos": [
+        {
+          "detalle": "mkdocs --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba mkdocs.",
+      "respuesta": "MkDocs listo.",
+      "resultado": "terminal",
+      "salida": "mkdocs, version ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "MkDocs",
+      "subtitulo": "Documentación estática en Markdown",
+      "sonda": "command -v mkdocs >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages mkdocs >/tmp/mkdocs-install.log 2>&1 || python3 -m pip install --user mkdocs >/tmp/mkdocs-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v mkdocs >/dev/null 2>&1\nmkdocs --version | head -2",
+      "quitar": "python3 -m pip uninstall -y mkdocs >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "web",
+      "info": "Instala MkDocs con pip (usuario). Requiere Python.",
+      "mb": 40,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#526CFE",
+      "icono_fuente": "generic:package",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:httpie",
+    "clase": "herramienta",
+    "lema": "Cliente HTTP amigable para terminal.",
+    "origen": "https://httpie.io",
+    "licencia": "BSD-3-Clause",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala httpie con pip (user). Requiere Python.",
+    "parche": null,
+    "proporciona": [
+      "http",
+      "https"
+    ],
+    "ejemplos": [
+      "Haz una petición GET con http."
+    ],
+    "escena": {
+      "comando": "http --version",
+      "pasos": [
+        {
+          "detalle": "http --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba httpie.",
+      "respuesta": "HTTPie listo.",
+      "resultado": "terminal",
+      "salida": "http ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "HTTPie",
+      "subtitulo": "Cliente HTTP para CLI",
+      "sonda": "command -v http >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages httpie >/tmp/httpie-install.log 2>&1 || python3 -m pip install --user httpie >/tmp/httpie-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v http >/dev/null 2>&1\nhttp --version | head -2",
+      "quitar": "python3 -m pip uninstall -y httpie >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala HTTPie con pip (usuario). Da `http`/`https`. Requiere Python.",
+      "mb": 20,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#73DC8C",
+      "icono_fuente": "generic:terminal",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:pyforge",
+    "clase": "herramienta",
+    "lema": "Paquete Python pyforge (pip).",
+    "origen": "https://pypi.org/project/pyforge/",
+    "licencia": "BSD",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala el paquete PyPI `pyforge` con pip (usuario). No expone un binario CLI estable; se verifica por importación en Python.",
+    "parche": null,
+    "proporciona": [
+      "pyforge"
+    ],
+    "ejemplos": [
+      "Instala pyforge desde pip."
+    ],
+    "escena": {
+      "comando": "python3 -c \"import forge; print(1)\"",
+      "pasos": [
+        {
+          "detalle": "python3 -c \"import forge; print(1)\"",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba pyforge.",
+      "respuesta": "pyforge instalado (módulo Python).",
+      "resultado": "terminal",
+      "salida": "1"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "pyforge (pip)",
+      "subtitulo": "Paquete Python pyforge",
+      "sonda": "python3 -c \"import forge\" >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Falta Python (instala toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages pyforge >/tmp/pyforge-install.log 2>&1 || python3 -m pip install --user pyforge >/tmp/pyforge-install.log 2>&1\npython3 -c \"import forge; print('pyforge ok')\"",
+      "quitar": "python3 -m pip uninstall -y pyforge >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala paquete PyPI `pyforge` con pip (usuario). Verificación por import (`forge`). Requiere Python.",
+      "mb": 5,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#3776AB",
+      "icono_fuente": "simpleicons:python",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:deno",
+    "clase": "herramienta",
+    "lema": "Runtime JS/TS seguro.",
+    "origen": "https://deno.com",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 de Deno en /usr/local/bin.",
+    "parche": null,
+    "proporciona": [
+      "deno"
+    ],
+    "ejemplos": [
+      "Ejecuta un script TS con deno."
+    ],
+    "escena": {
+      "comando": "deno --version",
+      "pasos": [
+        {
+          "detalle": "deno --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba deno.",
+      "respuesta": "Deno listo.",
+      "resultado": "terminal",
+      "salida": "deno ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Deno",
+      "subtitulo": "Runtime JavaScript/TypeScript",
+      "sonda": "command -v deno >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=aarch64 ;; *) echo \"Deno: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nmkdir -p /usr/local/bin /tmp/deno-dl\ncurl -fsSL -o /tmp/deno-dl/deno.zip \"https://github.com/denoland/deno/releases/latest/download/deno-${ARCH}-unknown-linux-gnu.zip\"\nunzip -oq /tmp/deno-dl/deno.zip -d /tmp/deno-dl\ninstall -m 0755 /tmp/deno-dl/deno /usr/local/bin/deno\nrm -rf /tmp/deno-dl\ncommand -v deno >/dev/null 2>&1\ndeno --version | head -2",
+      "quitar": "rm -f /usr/local/bin/deno",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala Deno (binario oficial ARM64) en /usr/local/bin. Sin Docker/GUI/root.",
+      "mb": 40,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#000000",
+      "icono_fuente": "simpleicons:deno",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:zig",
+    "clase": "herramienta",
+    "lema": "Compilador y toolchain Zig.",
+    "origen": "https://ziglang.org",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala Zig oficial ARM64 (tar.xz) en /opt/zig y enlaza /usr/local/bin/zig.",
+    "parche": null,
+    "proporciona": [
+      "zig"
+    ],
+    "ejemplos": [
+      "Compila un programa Zig."
+    ],
+    "escena": {
+      "comando": "zig version",
+      "pasos": [
+        {
+          "detalle": "zig version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba zig.",
+      "respuesta": "Zig listo.",
+      "resultado": "terminal",
+      "salida": "0.x.y"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Zig",
+      "subtitulo": "Lenguaje/compilador Zig",
+      "sonda": "command -v zig >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=aarch64 ;; *) echo \"Zig: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://ziglang.org/download/index.json | python3 -c \"import sys,json; d=json.load(sys.stdin); print([k for k in d.keys() if k!='master'][0])\")\nURL=\"https://ziglang.org/download/${VER}/zig-${ARCH}-linux-${VER}.tar.xz\"\nmkdir -p /opt /tmp/zig-dl\ncurl -fsSL -o /tmp/zig-dl/zig.tar.xz \"$URL\"\nrm -rf /opt/zig /opt/zig-${ARCH}-linux-${VER}\ntar -xJf /tmp/zig-dl/zig.tar.xz -C /opt\nln -sfn /opt/zig-${ARCH}-linux-${VER} /opt/zig\nln -sfn /opt/zig/zig /usr/local/bin/zig\nrm -rf /tmp/zig-dl\ncommand -v zig >/dev/null 2>&1\nzig version",
+      "quitar": "rm -f /usr/local/bin/zig; rm -rf /opt/zig /opt/zig-aarch64-linux-*",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala Zig oficial ARM64 desde ziglang.org en /opt/zig + symlink /usr/local/bin/zig.",
+      "mb": 120,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#F7A41D",
+      "icono_fuente": "simpleicons:zig",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:kubectl",
+    "clase": "herramienta",
+    "lema": "CLI de Kubernetes.",
+    "origen": "https://kubernetes.io/docs/tasks/tools/",
+    "licencia": "Apache-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala kubectl oficial ARM64 en /usr/local/bin.",
+    "parche": null,
+    "proporciona": [
+      "kubectl"
+    ],
+    "ejemplos": [
+      "Comprueba versión de kubectl."
+    ],
+    "escena": {
+      "comando": "kubectl version --client",
+      "pasos": [
+        {
+          "detalle": "kubectl version --client",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba kubectl.",
+      "respuesta": "kubectl listo.",
+      "resultado": "terminal",
+      "salida": "Client Version ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "kubectl",
+      "subtitulo": "Cliente Kubernetes",
+      "sonda": "command -v kubectl >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=arm64 ;; *) echo \"kubectl: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://dl.k8s.io/release/stable.txt)\ncurl -fsSL -o /usr/local/bin/kubectl \"https://dl.k8s.io/release/${VER}/bin/linux/${ARCH}/kubectl\"\nchmod +x /usr/local/bin/kubectl\ncommand -v kubectl >/dev/null 2>&1\nkubectl version --client --output=yaml 2>/dev/null | head -5 || kubectl version --client 2>/dev/null | head -2",
+      "quitar": "rm -f /usr/local/bin/kubectl",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala kubectl oficial ARM64 (release estable) en /usr/local/bin.",
+      "mb": 60,
+      "icono": "M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+      "color": "#326CE5",
+      "icono_fuente": "simpleicons:kubernetes",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:opentofu",
+    "clase": "herramienta",
+    "lema": "IaC open-source (fork de Terraform).",
+    "origen": "https://opentofu.org",
+    "licencia": "MPL-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 de OpenTofu (tofu).",
+    "parche": null,
+    "proporciona": [
+      "tofu"
+    ],
+    "ejemplos": [
+      "Comprueba tofu version."
+    ],
+    "escena": {
+      "comando": "tofu version",
+      "pasos": [
+        {
+          "detalle": "tofu version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba OpenTofu.",
+      "respuesta": "OpenTofu listo.",
+      "resultado": "terminal",
+      "salida": "OpenTofu v..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "OpenTofu (tofu)",
+      "subtitulo": "Infra como código (open source)",
+      "sonda": "command -v tofu >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=arm64 ;; *) echo \"OpenTofu: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://api.github.com/repos/opentofu/opentofu/releases/latest | python3 -c \"import sys,json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))\")\nmkdir -p /tmp/tofu-dl /usr/local/bin\ncurl -fsSL -o /tmp/tofu-dl/tofu.zip \"https://github.com/opentofu/opentofu/releases/download/v${VER}/tofu_${VER}_linux_${ARCH}.zip\"\npython3 -m zipfile -e /tmp/tofu-dl/tofu.zip /tmp/tofu-dl/ex >/dev/null 2>&1 || unzip -oq /tmp/tofu-dl/tofu.zip -d /tmp/tofu-dl/ex\ninstall -m 0755 /tmp/tofu-dl/ex/tofu /usr/local/bin/tofu\nrm -rf /tmp/tofu-dl\ncommand -v tofu >/dev/null 2>&1\ntofu version | head -2",
+      "quitar": "rm -f /usr/local/bin/tofu",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala OpenTofu (tofu) ARM64 oficial desde GitHub releases.",
+      "mb": 35,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#FFDA18",
+      "icono_fuente": "simpleicons:opentofu",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:k6",
+    "clase": "herramienta",
+    "lema": "Pruebas de carga modernas.",
+    "origen": "https://k6.io",
+    "licencia": "AGPL-3.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 de k6.",
+    "parche": null,
+    "proporciona": [
+      "k6"
+    ],
+    "ejemplos": [
+      "Ejecuta una prueba k6."
+    ],
+    "escena": {
+      "comando": "k6 version",
+      "pasos": [
+        {
+          "detalle": "k6 version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba k6.",
+      "respuesta": "k6 listo.",
+      "resultado": "terminal",
+      "salida": "k6 v..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "k6",
+      "subtitulo": "Pruebas de carga (Grafana k6)",
+      "sonda": "command -v k6 >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=arm64 ;; *) echo \"k6: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://api.github.com/repos/grafana/k6/releases/latest | python3 -c \"import sys,json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))\")\nmkdir -p /tmp/k6-dl /usr/local/bin\ncurl -fsSL -o /tmp/k6-dl/k6.tgz \"https://github.com/grafana/k6/releases/download/v${VER}/k6-v${VER}-linux-${ARCH}.tar.gz\"\ntar -xzf /tmp/k6-dl/k6.tgz -C /tmp/k6-dl\ninstall -m 0755 /tmp/k6-dl/k6-v${VER}-linux-${ARCH}/k6 /usr/local/bin/k6\nrm -rf /tmp/k6-dl\ncommand -v k6 >/dev/null 2>&1\nk6 version | head -2",
+      "quitar": "rm -f /usr/local/bin/k6",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala k6 ARM64 oficial desde GitHub releases.",
+      "mb": 30,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#7D64FF",
+      "icono_fuente": "simpleicons:k6",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:grpcurl",
+    "clase": "herramienta",
+    "lema": "curl para gRPC.",
+    "origen": "https://github.com/fullstorydev/grpcurl",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 de grpcurl.",
+    "parche": null,
+    "proporciona": [
+      "grpcurl"
+    ],
+    "ejemplos": [
+      "Llama a un servicio gRPC."
+    ],
+    "escena": {
+      "comando": "grpcurl -version",
+      "pasos": [
+        {
+          "detalle": "grpcurl -version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba grpcurl.",
+      "respuesta": "grpcurl listo.",
+      "resultado": "terminal",
+      "salida": "grpcurl ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "grpcurl",
+      "subtitulo": "Cliente gRPC en CLI",
+      "sonda": "command -v grpcurl >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=arm64 ;; *) echo \"grpcurl: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://api.github.com/repos/fullstorydev/grpcurl/releases/latest | python3 -c \"import sys,json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))\")\nmkdir -p /tmp/grpcurl-dl /usr/local/bin\ncurl -fsSL -o /tmp/grpcurl-dl/grpcurl.tgz \"https://github.com/fullstorydev/grpcurl/releases/download/v${VER}/grpcurl_${VER}_linux_${ARCH}.tar.gz\"\ntar -xzf /tmp/grpcurl-dl/grpcurl.tgz -C /tmp/grpcurl-dl\ninstall -m 0755 /tmp/grpcurl-dl/grpcurl /usr/local/bin/grpcurl\nrm -rf /tmp/grpcurl-dl\ncommand -v grpcurl >/dev/null 2>&1\ngrpcurl -version 2>&1 | head -2",
+      "quitar": "rm -f /usr/local/bin/grpcurl",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala grpcurl ARM64 oficial desde GitHub releases.",
+      "mb": 15,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#00ADD8",
+      "icono_fuente": "simpleicons:go",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:websocat",
+    "clase": "herramienta",
+    "lema": "Cliente/servidor WebSocket en CLI.",
+    "origen": "https://github.com/vi/websocat",
+    "licencia": "MIT",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario ARM64 de websocat.",
+    "parche": null,
+    "proporciona": [
+      "websocat"
+    ],
+    "ejemplos": [
+      "Conecta a un WebSocket."
+    ],
+    "escena": {
+      "comando": "websocat --version",
+      "pasos": [
+        {
+          "detalle": "websocat --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba websocat.",
+      "respuesta": "websocat listo.",
+      "resultado": "terminal",
+      "salida": "websocat ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "websocat",
+      "subtitulo": "WebSocket en terminal",
+      "sonda": "command -v websocat >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=aarch64 ;; *) echo \"websocat: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nmkdir -p /usr/local/bin\ncurl -fsSL -o /usr/local/bin/websocat \"https://github.com/vi/websocat/releases/latest/download/websocat.${ARCH}-unknown-linux-musl\"\nchmod +x /usr/local/bin/websocat\ncommand -v websocat >/dev/null 2>&1\nwebsocat --version | head -2",
+      "quitar": "rm -f /usr/local/bin/websocat",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala websocat ARM64 (musl) desde GitHub releases.",
+      "mb": 8,
+      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "color": "#4A5568",
+      "icono_fuente": "generic:terminal",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:cloudflared",
+    "clase": "herramienta",
+    "lema": "Túneles y cliente Cloudflare.",
+    "origen": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+    "licencia": "Apache-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 de cloudflared.",
+    "parche": null,
+    "proporciona": [
+      "cloudflared"
+    ],
+    "ejemplos": [
+      "Crea un túnel cloudflared."
+    ],
+    "escena": {
+      "comando": "cloudflared --version",
+      "pasos": [
+        {
+          "detalle": "cloudflared --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba cloudflared.",
+      "respuesta": "cloudflared listo.",
+      "resultado": "terminal",
+      "salida": "cloudflared version ..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "cloudflared",
+      "subtitulo": "Túneles Cloudflare",
+      "sonda": "command -v cloudflared >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=arm64 ;; *) echo \"cloudflared: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nmkdir -p /usr/local/bin\ncurl -fsSL -o /usr/local/bin/cloudflared \"https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${ARCH}\"\nchmod +x /usr/local/bin/cloudflared\ncommand -v cloudflared >/dev/null 2>&1\ncloudflared --version | head -2",
+      "quitar": "rm -f /usr/local/bin/cloudflared",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala cloudflared ARM64 oficial desde GitHub releases.",
+      "mb": 35,
+      "icono": "M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+      "color": "#F38020",
+      "icono_fuente": "simpleicons:cloudflare",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:mdbook",
+    "clase": "herramienta",
+    "lema": "Generador de libros/docs desde Markdown.",
+    "origen": "https://rust-lang.github.io/mdBook/",
+    "licencia": "MPL-2.0",
+    "acabado": 2,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Instala binario oficial ARM64 musl de mdBook.",
+    "parche": null,
+    "proporciona": [
+      "mdbook"
+    ],
+    "ejemplos": [
+      "Construye un libro con mdbook build."
+    ],
+    "escena": {
+      "comando": "mdbook --version",
+      "pasos": [
+        {
+          "detalle": "mdbook --version",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Comprueba mdbook.",
+      "respuesta": "mdBook listo.",
+      "resultado": "terminal",
+      "salida": "mdbook v..."
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "mdBook",
+      "subtitulo": "Libros/documentación en Markdown",
+      "sonda": "command -v mdbook >/dev/null 2>&1",
+      "guion": "set -e\ncase \"$(uname -m)\" in aarch64|arm64) ARCH=aarch64 ;; *) echo \"mdbook: arquitectura no soportada: $(uname -m)\"; exit 1 ;; esac\nVER=$(curl -fsSL https://api.github.com/repos/rust-lang/mdBook/releases/latest | python3 -c \"import sys,json; print(json.load(sys.stdin)['tag_name'].lstrip('v'))\")\nmkdir -p /tmp/mdbook-dl /usr/local/bin\ncurl -fsSL -o /tmp/mdbook-dl/mdbook.tgz \"https://github.com/rust-lang/mdBook/releases/download/v${VER}/mdbook-v${VER}-${ARCH}-unknown-linux-musl.tar.gz\"\ntar -xzf /tmp/mdbook-dl/mdbook.tgz -C /tmp/mdbook-dl\ninstall -m 0755 /tmp/mdbook-dl/mdbook /usr/local/bin/mdbook\nrm -rf /tmp/mdbook-dl\ncommand -v mdbook >/dev/null 2>&1\nmdbook --version | head -2",
+      "quitar": "rm -f /usr/local/bin/mdbook",
+      "requiere": [],
+      "tipos": [
+        "linux",
+        "desktop"
+      ],
+      "grupo": "dev",
+      "info": "Instala mdBook ARM64 (musl) oficial desde GitHub releases.",
+      "mb": 10,
+      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "color": "#000000",
+      "icono_fuente": "simpleicons:mdbook",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false
+    }
+  },
+  {
+    "id": "toolchain:bats",
+    "nombre": "Bats",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v1.0.9",
+    "proporciona": [
+      "bats"
+    ],
+    "descripcion_corta": {
+      "es": "Framework de tests para scripts Bash.",
+      "en": "Testing framework for Bash scripts."
+    },
+    "historia": {
+      "es": "Bats (Bash Automated Testing System) permite escribir tests de shell en un formato sencillo. Útil para comprobar scripts de instalación y automatización.",
+      "en": "Bats (Bash Automated Testing System) lets you write shell tests in a simple format. Useful for checking install and automation scripts."
+    },
+    "verificacion": [
+      "bats --version"
+    ],
+    "instalacion": {
+      "sonda": "command -v bats",
+      "guion": "set -e\nnpm install -g bats\nhash -r 2>/dev/null || true\ncommand -v bats >/dev/null",
+      "quitar": "npm uninstall -g bats >/dev/null 2>&1 || true",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#4EAA25",
+      "necesita": [
+        "node",
+        "npm"
+      ],
+      "mb": 5
+    }
   }
 ]
