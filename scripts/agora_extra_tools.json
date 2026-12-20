@@ -2402,8 +2402,8 @@
       "grupo": "terminal",
       "info": "Instala Ruby y Bundler con hefesto_paquetes. Deja ruby y bundle en /usr/bin.",
       "mb": 35,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 7 L 21 17 L 12 22 L 3 17 L 3 7 Z M 12 2 L 12 12 M 3 7 L 12 12 L 21 7 M 12 12 L 12 22",
+      "color": "#CC342D",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2413,7 +2413,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:package"
     }
   },
   {
@@ -2467,8 +2468,8 @@
       "grupo": "terminal",
       "info": "Instala php-cli y Composer con hefesto_paquetes. No instala servidor web ni systemd.",
       "mb": 45,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 7 L 21 17 L 12 22 L 3 17 L 3 7 Z M 12 2 L 12 12 M 3 7 L 12 12 L 21 7 M 12 12 L 12 22",
+      "color": "#777BB4",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2478,7 +2479,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:package"
     }
   },
   {
@@ -2531,7 +2533,7 @@
       "grupo": "terminal",
       "info": "Instala bat con hefesto_paquetes. Si Ubuntu instala el binario como batcat, crea /usr/local/bin/bat -> batcat.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
       "color": "#607D8B",
       "version": 1,
       "retirada": false,
@@ -2542,7 +2544,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -2595,8 +2598,8 @@
       "grupo": "terminal",
       "info": "Instala fd-find con hefesto_paquetes y crea /usr/local/bin/fd -> fdfind cuando el paquete solo ofrece fdfind.",
       "mb": 3,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#00A3A3",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2606,7 +2609,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -2659,8 +2663,8 @@
       "grupo": "terminal",
       "info": "Instala htop con hefesto_paquetes. Funciona en la terminal sin root.",
       "mb": 2,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#E53935",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2670,7 +2674,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -2723,8 +2728,8 @@
       "grupo": "terminal",
       "info": "Instala ncdu con hefesto_paquetes y lo deja listo para analizar el disco desde la terminal.",
       "mb": 2,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#8D6E63",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2734,7 +2739,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -2787,8 +2793,8 @@
       "grupo": "terminal",
       "info": "Instala shellcheck con hefesto_paquetes. Analiza .sh antes de ejecutarlos.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#4CAF50",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2798,7 +2804,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -2851,8 +2858,8 @@
       "grupo": "terminal",
       "info": "Instala Graphviz con hefesto_paquetes. Deja dot, neato y las demás herramientas del paquete.",
       "mb": 15,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#6A1B9A",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2862,7 +2869,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -2915,8 +2923,8 @@
       "grupo": "terminal",
       "info": "Descarga el CLI ARM64 oficial de DuckDB con hefesto_descarga y extrae duckdb en /usr/local/bin.",
       "mb": 25,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
+      "color": "#1976D2",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2926,7 +2934,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -2979,8 +2988,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de Helm con hefesto_descarga y extrae helm en /usr/local/bin.",
       "mb": 18,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 7 L 21 17 L 12 22 L 3 17 L 3 7 Z M 12 2 L 12 12 M 3 7 L 12 12 L 21 7 M 12 12 L 12 22",
+      "color": "#0F1689",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -2990,7 +2999,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:package"
     }
   },
   {
@@ -3043,8 +3053,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de K9s con hefesto_descarga y extrae k9s en /usr/local/bin.",
       "mb": 20,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#00ACC1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3054,7 +3064,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -3107,8 +3118,8 @@
       "grupo": "terminal",
       "info": "Descarga Hugo Extended ARM64 oficial con hefesto_descarga e instala hugo en /usr/local/bin.",
       "mb": 25,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#FF4081",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3118,7 +3129,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3171,8 +3183,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de Zola con hefesto_descarga e instala zola en /usr/local/bin.",
       "mb": 18,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#2196F3",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3182,7 +3194,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3236,8 +3249,8 @@
       "grupo": "terminal",
       "info": "Descarga age ARM64 oficial con hefesto_descarga e instala age y age-keygen en /usr/local/bin.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#00BFA5",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3247,7 +3260,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -3300,8 +3314,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de sops con hefesto_descarga y lo instala en /usr/local/bin.",
       "mb": 20,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#FF6F00",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3311,7 +3325,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -3366,8 +3381,8 @@
       "grupo": "terminal",
       "info": "Instala yamllint con python3 -m pip --user. Deja yamllint en ~/.local/bin.",
       "mb": 3,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#F44336",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3377,7 +3392,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3432,8 +3448,8 @@
       "grupo": "terminal",
       "info": "Instala Sphinx con python3 -m pip --user. Deja sphinx-build en ~/.local/bin.",
       "mb": 40,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#00BCD4",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3443,7 +3459,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3496,8 +3513,8 @@
       "grupo": "datos",
       "info": "Instala PostgreSQL y sus clientes con hefesto_paquetes. No hay systemd: arranca el servidor a mano desde la terminal. El cliente psql queda en /usr/bin.",
       "mb": 250,
-      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
-      "color": "#3F51B5",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
+      "color": "#336791",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3507,7 +3524,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -3560,8 +3578,8 @@
       "grupo": "datos",
       "info": "Instala MariaDB server y cliente con hefesto_paquetes. No hay systemd: arranca mariadbd a mano desde la terminal. El cliente mariadb queda en /usr/bin.",
       "mb": 220,
-      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
-      "color": "#3F51B5",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
+      "color": "#003545",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3571,7 +3589,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -3624,7 +3643,7 @@
       "grupo": "imagen",
       "info": "Instala PlantUML y un JRE con hefesto_paquetes. Genera PNG/SVG desde archivos .puml sin GUI.",
       "mb": 90,
-      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
       "color": "#7B1FA2",
       "version": 1,
       "retirada": false,
@@ -3635,7 +3654,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3688,8 +3708,8 @@
       "grupo": "terminal",
       "info": "Descarga lazygit ARM64 oficial con hefesto_descarga e instala lazygit en /usr/local/bin.",
       "mb": 8,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#FF7043",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3699,7 +3719,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -3752,8 +3773,8 @@
       "grupo": "terminal",
       "info": "Descarga starship ARM64 oficial con hefesto_descarga e instala starship en /usr/local/bin.",
       "mb": 6,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#7E57C2",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3763,7 +3784,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -3816,8 +3838,8 @@
       "grupo": "terminal",
       "info": "Descarga delta ARM64 oficial con hefesto_descarga e instala delta en /usr/local/bin.",
       "mb": 8,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#42A5F5",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3827,7 +3849,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -3880,8 +3903,8 @@
       "grupo": "terminal",
       "info": "Descarga trivy ARM64 oficial con hefesto_descarga e instala trivy en /usr/local/bin.",
       "mb": 30,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#1565C0",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3891,7 +3914,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -3944,8 +3968,8 @@
       "grupo": "terminal",
       "info": "Descarga gitleaks ARM64 oficial con hefesto_descarga e instala gitleaks en /usr/local/bin.",
       "mb": 12,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#D32F2F",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -3955,7 +3979,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -4008,8 +4033,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de cosign con hefesto_descarga y lo instala en /usr/local/bin.",
       "mb": 25,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#2E7D32",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4019,7 +4044,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -4072,8 +4098,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de shfmt con hefesto_descarga y lo instala en /usr/local/bin.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#5C6BC0",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4083,7 +4109,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -4136,8 +4163,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de hadolint con hefesto_descarga y lo instala en /usr/local/bin.",
       "mb": 10,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#0D47A1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4147,7 +4174,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -4202,7 +4230,7 @@
       "grupo": "datos",
       "info": "Instala pgcli con python3 -m pip --user. Deja pgcli en ~/.local/bin.",
       "mb": 12,
-      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
       "color": "#3F51B5",
       "version": 1,
       "retirada": false,
@@ -4213,7 +4241,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -4268,8 +4297,8 @@
       "grupo": "datos",
       "info": "Instala mycli con python3 -m pip --user. Deja mycli en ~/.local/bin.",
       "mb": 12,
-      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
-      "color": "#3F51B5",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
+      "color": "#00796B",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4279,7 +4308,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -4334,8 +4364,8 @@
       "grupo": "datos",
       "info": "Instala litecli con python3 -m pip --user. Deja litecli en ~/.local/bin.",
       "mb": 10,
-      "icono": "M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 .99 6 2s-2.13 2-6 2-6-.99-6-2 2.13-2 6-2zm0 14c-3.87 0-6-.99-6-2v-2.23c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V17c0 1.01-2.13 2-6 2zm0-5c-3.87 0-6-.99-6-2V9.77c1.3.76 3.47 1.23 6 1.23s4.7-.47 6-1.23V12c0 1.01-2.13 2-6 2z",
-      "color": "#3F51B5",
+      "icono": "M 12 2 C 6.5 2 3 4 3 6.5 L 3 17.5 C 3 20 6.5 22 12 22 C 17.5 22 21 20 21 17.5 L 21 6.5 C 21 4 17.5 2 12 2 Z M 3 6.5 C 3 9 6.5 11 12 11 C 17.5 11 21 9 21 6.5",
+      "color": "#5D4037",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4345,7 +4375,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:database"
     }
   },
   {
@@ -4398,7 +4429,7 @@
       "grupo": "red",
       "info": "Instala socat con hefesto_paquetes. Permite reenviar TCP/UDP y unir descriptores sin root.",
       "mb": 4,
-      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
       "color": "#0277BD",
       "version": 1,
       "retirada": false,
@@ -4409,7 +4440,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -4462,7 +4494,7 @@
       "grupo": "red",
       "info": "Instala netcat-openbsd con hefesto_paquetes y deja el comando nc en /usr/bin.",
       "mb": 2,
-      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
       "color": "#0277BD",
       "version": 1,
       "retirada": false,
@@ -4473,7 +4505,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -4526,8 +4559,8 @@
       "grupo": "red",
       "info": "Instala mtr-tiny con hefesto_paquetes. Deja mtr en /usr/bin para diagnosticar saltos de red.",
       "mb": 4,
-      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
-      "color": "#0277BD",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#0288D1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4537,7 +4570,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -4590,8 +4624,8 @@
       "grupo": "red",
       "info": "Instala dnsutils con hefesto_paquetes. Deja dig, nslookup y host en /usr/bin.",
       "mb": 3,
-      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
-      "color": "#0277BD",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#1565C0",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4601,7 +4635,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -4654,8 +4689,8 @@
       "grupo": "red",
       "info": "Instala traceroute con hefesto_paquetes y lo deja listo desde la terminal.",
       "mb": 2,
-      "icono": "M12 2a10 10 0 100 20 10 10 0 000-20zm0 2c1.35 0 2.6 1.12 3.28 2.87h-6.56C9.4 5.12 10.65 4 12 4zM6.3 8.87h11.4c.2.66.3 1.37.3 2.13s-.1 1.47-.3 2.13H6.3A7.9 7.9 0 016 11s.1-1.47.3-2.13zM12 20c-1.35 0-2.6-1.12-3.28-2.87h6.56C14.6 18.88 13.35 20 12 20z",
-      "color": "#0277BD",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#1E88E5",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4665,7 +4700,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -4718,7 +4754,7 @@
       "grupo": "multimedia",
       "info": "Instala mediainfo con hefesto_paquetes. Muestra códecs, bitrate y duración sin GUI.",
       "mb": 6,
-      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
+      "icono": "M 12 2 L 22 12 L 12 22 L 2 12 Z M 9 7 L 9 17 L 17 12 Z",
       "color": "#7B1FA2",
       "version": 1,
       "retirada": false,
@@ -4729,7 +4765,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:media"
     }
   },
   {
@@ -4782,8 +4819,8 @@
       "grupo": "multimedia",
       "info": "Instala libimage-exiftool-perl con hefesto_paquetes. Deja exiftool en /usr/bin.",
       "mb": 8,
-      "icono": "M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5zM8 8a1 1 0 100 2 1 1 0 000-2z",
-      "color": "#7B1FA2",
+      "icono": "M 12 2 L 22 12 L 12 22 L 2 12 Z M 9 7 L 9 17 L 17 12 Z",
+      "color": "#8E24AA",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4793,7 +4830,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:media"
     }
   },
   {
@@ -4846,7 +4884,7 @@
       "grupo": "documentos",
       "info": "Instala qpdf con hefesto_paquetes. Permite unir, dividir y comprobar PDFs sin GUI.",
       "mb": 6,
-      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
       "color": "#009688",
       "version": 1,
       "retirada": false,
@@ -4857,7 +4895,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -4910,8 +4949,8 @@
       "grupo": "documentos",
       "info": "Instala poppler-utils con hefesto_paquetes. Deja pdftoppm, pdfinfo, pdftotext y pdfimages.",
       "mb": 15,
-      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
-      "color": "#009688",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#00897B",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4921,7 +4960,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -4974,8 +5014,8 @@
       "grupo": "documentos",
       "info": "Instala ghostscript con hefesto_paquetes y deja gs en /usr/bin.",
       "mb": 20,
-      "icono": "M21 16.5v-9l-9-4.5-9 4.5v9l9 4.5 9-4.5zm-9-11.25 6.75 3.38L12 12 5.25 8.63 12 5.25zM4.5 9.87 11.25 13.25v5.63L4.5 15.5V9.87zm8.25 9.01v-5.63l6.75-3.38v5.63l-6.75 3.38z",
-      "color": "#009688",
+      "icono": "M 5 2 L 15 2 L 20 7 L 20 22 L 5 22 Z M 15 2 L 15 7 L 20 7 M 8 11 L 17 11 M 8 15 L 17 15 M 8 19 L 14 19",
+      "color": "#00695C",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -4985,7 +5025,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:docs"
     }
   },
   {
@@ -5038,8 +5079,8 @@
       "grupo": "terminal",
       "info": "Instala btop con hefesto_paquetes. Funciona solo en Terminal, sin GUI ni root.",
       "mb": 3,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#37474F",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5049,7 +5090,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -5102,8 +5144,8 @@
       "grupo": "terminal",
       "info": "Descarga zoxide ARM64 oficial con hefesto_descarga e instala zoxide en /usr/local/bin.",
       "mb": 3,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#795548",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5113,7 +5155,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -5166,8 +5209,8 @@
       "grupo": "terminal",
       "info": "Descarga hyperfine ARM64 oficial con hefesto_descarga e instala hyperfine en /usr/local/bin.",
       "mb": 6,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#FF5722",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5177,7 +5220,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -5230,8 +5274,8 @@
       "grupo": "terminal",
       "info": "Descarga dust ARM64 oficial con hefesto_descarga e instala dust en /usr/local/bin.",
       "mb": 4,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#8D6E63",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5241,7 +5285,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -5294,8 +5339,8 @@
       "grupo": "terminal",
       "info": "Descarga procs ARM64 oficial con hefesto_descarga e instala procs en /usr/local/bin.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#3F51B5",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5305,7 +5350,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -5358,8 +5404,8 @@
       "grupo": "terminal",
       "info": "Descarga sd ARM64 oficial con hefesto_descarga e instala sd en /usr/local/bin.",
       "mb": 3,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 3 3 L 21 3 L 21 21 L 3 21 Z M 7 8 L 11 12 L 7 16 M 13 16 L 18 16",
+      "color": "#26A69A",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5369,7 +5415,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:terminal"
     }
   },
   {
@@ -5422,8 +5469,8 @@
       "grupo": "terminal",
       "info": "Descarga Vegeta ARM64 oficial con hefesto_descarga e instala vegeta en /usr/local/bin.",
       "mb": 12,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#C62828",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5433,7 +5480,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -5486,8 +5534,8 @@
       "grupo": "terminal",
       "info": "Descarga xh ARM64 oficial con hefesto_descarga e instala xh en /usr/local/bin.",
       "mb": 5,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#5E35B1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5497,7 +5545,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -5550,8 +5599,8 @@
       "grupo": "terminal",
       "info": "Descarga hurl ARM64 oficial con hefesto_descarga e instala hurl en /usr/local/bin.",
       "mb": 12,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#0288D1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5561,7 +5610,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   },
   {
@@ -5614,8 +5664,8 @@
       "grupo": "terminal",
       "info": "Descarga el binario ARM64 oficial de mkcert con hefesto_descarga y lo instala en /usr/local/bin.",
       "mb": 4,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#2E7D32",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5625,7 +5675,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -5678,8 +5729,8 @@
       "grupo": "terminal",
       "info": "Descarga step CLI ARM64 oficial con hefesto_descarga e instala step en /usr/local/bin.",
       "mb": 20,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#4527A0",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5689,7 +5740,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -5742,8 +5794,8 @@
       "grupo": "terminal",
       "info": "Descarga el ZIP ARM64 oficial de Packer con hefesto_descarga e instala packer en /usr/local/bin.",
       "mb": 60,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 7 L 21 17 L 12 22 L 3 17 L 3 7 Z M 12 2 L 12 12 M 3 7 L 12 12 L 21 7 M 12 12 L 12 22",
+      "color": "#FF8F00",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5753,7 +5805,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:package"
     }
   },
   {
@@ -5806,8 +5859,8 @@
       "grupo": "terminal",
       "info": "Descarga el ZIP ARM64 oficial de Vault con hefesto_descarga e instala vault en /usr/local/bin.",
       "mb": 70,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 21 5 L 20 13 C 19 18 15 21 12 22 C 9 21 5 18 4 13 L 3 5 Z M 9 11 L 11 13 L 15 9",
+      "color": "#F9A825",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5817,7 +5870,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:security"
     }
   },
   {
@@ -5870,8 +5924,8 @@
       "grupo": "terminal",
       "info": "Descarga el ZIP ARM64 oficial de Nomad con hefesto_descarga e instala nomad en /usr/local/bin.",
       "mb": 55,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 14.5 5 L 18.5 4 L 20 8 L 17 11 L 18 15 L 14.5 17 L 12 20 L 9.5 17 L 6 15 L 7 11 L 4 8 L 5.5 4 L 9.5 5 Z M 9 11 L 15 15 M 15 9 L 9 15",
+      "color": "#00ACC1",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5881,7 +5935,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:devops"
     }
   },
   {
@@ -5934,8 +5989,8 @@
       "grupo": "terminal",
       "info": "Descarga el ZIP ARM64 oficial de Consul con hefesto_descarga e instala consul en /usr/local/bin.",
       "mb": 55,
-      "icono": "M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z",
-      "color": "#607D8B",
+      "icono": "M 12 2 L 16 8 L 22 8 L 18 14 L 21 22 L 15 18 L 12 22 L 9 18 L 3 22 L 6 14 L 2 8 L 8 8 Z M 8 8 L 12 2 L 16 8",
+      "color": "#D81B60",
       "version": 1,
       "retirada": false,
       "motivo": "",
@@ -5945,7 +6000,8 @@
       "publicada": "",
       "confirmacion": "",
       "pista": "",
-      "proximamente": false
+      "proximamente": false,
+      "icono_fuente": "generic:network"
     }
   }
 ]
