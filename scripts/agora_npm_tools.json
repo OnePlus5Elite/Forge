@@ -1826,7 +1826,7 @@
     "version": 1,
     "versionReal": "",
     "publicada": "",
-    "nota": "Требуется компонент Web (Node.js). Устанавливает глобальный бинарник через npm.",
+    "nota": "Требуется компонент Web (Node.js). Устанавливает закреплённую версию 5.0.0 без скачивания Chromium.",
     "parche": null,
     "proporciona": [
       "glyphhanger"
@@ -1853,7 +1853,7 @@
       "titulo": "Glyphhanger",
       "subtitulo": "Субсет шрифта по используемым символам",
       "sonda": "command -v glyphhanger >/dev/null 2>&1",
-      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Сначала нужна компонента Web (Node.js).\"; exit 1; }\nnpm install -g glyphhanger@latest 2>&1 | tail -5\nglyphhanger --version || glyphhanger --help | head -2",
+      "guion": "set -e\ncommand -v npm >/dev/null 2>&1 || { echo \"Сначала нужна компонента Web (Node.js).\"; exit 1; }\nnpm install -g --no-audit --no-fund --omit=optional --ignore-scripts glyphhanger@5.0.0 2>&1 | tail -5\ncommand -v glyphhanger >/dev/null 2>&1 || { echo \"Glyphhanger не установился\"; exit 1; }\nglyphhanger --version || glyphhanger --help | head -2",
       "quitar": "npm uninstall -g glyphhanger >/dev/null 2>&1 || true",
       "requiere": [
         "toolchain:web"
@@ -1862,7 +1862,7 @@
         "web"
       ],
       "grupo": "interfaz",
-      "info": "Устанавливает Glyphhanger глобально через npm. Требуется Node.js (компонент Web). Для некоторых форматов могут потребоваться системные инструменты.",
+      "info": "Устанавливает Glyphhanger 5.0.0 глобально через npm без скачивания Chromium (--ignore-scripts). Требуется Node.js (компонент Web). Для обхода веб-страниц нужна отдельная компонента Chromium.",
       "mb": 30,
       "icono": "M9.93 13.5h4.14L12 7.98 9.93 13.5zM20 2H4a2 2 0 00-2 2v16a2 2 0 002 2h16a2 2 0 002-2V4a2 2 0 00-2-2zm-4.29 15l-.95-2.5H9.24L8.29 17H6.08L10.7 5h2.6l4.62 12h-2.21z",
       "color": "#4285F4",

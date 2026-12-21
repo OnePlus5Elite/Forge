@@ -600,7 +600,16 @@ patch_once(
     'agora Maven remover',
 )
 
+j0_smali = ROOT / 'smali/W1/j0.smali'
+patch_once(
+    j0_smali,
+    '    const-string p2, "echo \\"$(id -u postgres 2>/dev/null):$(id -g postgres 2>/dev/null)\\""',
+    '    const-string p2, "id -u postgres >/dev/null 2>&1 || (adduser --system --group --home /var/lib/postgresql --no-create-home postgres >/dev/null 2>&1 || useradd --system -U -d /var/lib/postgresql postgres >/dev/null 2>&1) || true; echo \\"$(id -u postgres 2>/dev/null):$(id -g postgres 2>/dev/null)\\""',
+    'postgres user bootstrap',
+)
+
 c_smali = ROOT / 'smali/Y1/c.smali'
+
 patch_once(
     c_smali,
     '    const-string v2, "python3 python3-pip"',

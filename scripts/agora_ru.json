@@ -519,7 +519,7 @@
   "Instala shellcheck con hefesto_paquetes. Analiza .sh antes de ejecutarlos.": "Устанавливает shellcheck через hefesto_paquetes. Проверяет .sh перед выполнением.",
   "Instala socat con hefesto_paquetes. Permite reenviar TCP/UDP y unir descriptores sin root.": "Устанавливает socat через hefesto_paquetes. Позволяет перенаправлять TCP/UDP и объединять дескрипторы без root.",
   "Instala traceroute con hefesto_paquetes y lo deja listo desde la terminal.": "Устанавливает traceroute через hefesto_paquetes и подготавливает его для работы в терминале.",
-  "Instala una plantilla/starter de jMonkeyEngine (no un CLI/SDK de escritorio global). Para compilar juegos jME necesitas JDK y Gradle (piezas disponibles en Ágora).": "Устанавливает шаблон/starter jMonkeyEngine (не глобальную desktop CLI/SDK). Для сборки игр jME нужны JDK и Gradle (доступны в Агоре).",
+  "Instala una plantilla/starter de jMonkeyEngine (no un CLI/SDK de escritorio global). Para compilar juegos jME necesitas JDK y Gradle (piezas disponibles en Ágora).": "Устанавливает шаблон/starter jMonkeyEngine (не глобальную desktop CLI/SDK). Для сборки игр jME нужны JDK и Gradle (доступны в Agora).",
   "Instala webp con hefesto_paquetes; cwebp convierte a WebP y dwebp vuelve a PNG o JPEG.": "Устанавливает webp через hefesto_paquetes; cwebp преобразует в WebP, а dwebp обратно в PNG или JPEG.",
   "Instala websocat ARM64 (musl) desde GitHub releases.": "Устанавливает ARM64-версию websocat (musl) из GitHub releases.",
   "Instala yamllint con python3 -m pip --user. Deja yamllint en ~/.local/bin.": "Устанавливает yamllint через python3 -m pip --user. Размещает yamllint в ~/.local/bin.",
