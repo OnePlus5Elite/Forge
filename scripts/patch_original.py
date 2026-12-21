@@ -181,6 +181,11 @@ for path in smali_root.rglob('*.smali'):
     # Fix OpenCode log level: upstream passes --log-level ERROR but opencode expects lowercase (e.g. error).
     if path.as_posix().endswith('smali/U1/l1.smali') and 'const-string v11, "ERROR"' in new:
         new = new.replace('const-string v11, "ERROR"', 'const-string v11, "error"', 1)
+    if path.as_posix().endswith('smali/W1/v0.smali'):
+        new = new.replace(
+            'const-string v2, "nameserver 8.8.8.8\\nnameserver 1.1.1.1\\n"',
+            'const-string v2, "nameserver 223.5.5.5\\nnameserver 119.29.29.29\\nnameserver 8.8.8.8\\nnameserver 8.8.4.4\\noptions timeout:2 attempts:1\\n"',
+        )
     # Chromium (hefesto_pagina): make install more robust on proot/low-memory devices.
     if path.as_posix().endswith('smali/W1/k1.smali') and 'playwright-core install chromium' in new:
         old_block = r'''NAVEGADOR_CODIGO=0\nPLAYWRIGHT_BROWSERS_PATH=/opt/hefesto/navegador playwright-core install chromium > /tmp/hefesto-chromium.log 2>&1 || NAVEGADOR_CODIGO=$?\ntail -3 /tmp/hefesto-chromium.log || true\nHAY_NAVEGADOR=no\nif find /opt/hefesto/navegador -type f -name chrome -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi\nif find /opt/hefesto/navegador -type f -name headless_shell -print -quit 2>/dev/null | grep -q .; then HAY_NAVEGADOR=si; fi\nif [ \"$HAY_NAVEGADOR\" != \"si\" ]; then\n  if [ \"$NAVEGADOR_CODIGO\" != \"0\" ]; then\n    echo \"ERROR: no se pudo bajar Chromium: el instalador fall\u00f3 (c\u00f3digo $NAVEGADOR_CODIGO).\"\n    echo \"Lo \u00faltimo que dijo:\"\n    tail -6 /tmp/hefesto-chromium.log 2>/dev/null || true\n    echo \"No es la red: suele ser falta de espacio (Chromium ocupa \u2248 420 MB) o que proot no puede arrancar el binario en este Android.\"\n  else\n    echo \"ERROR: el navegador no lleg\u00f3 a bajarse (la descarga se cort\u00f3 a mitad).\"\n    echo \"Vuelve a intentarlo: lo bajado se reanuda. Si se repite, avisa desde Ajustes \u2192 Contar un problema.\"\n  fi\n  exit 1\nfi'''
