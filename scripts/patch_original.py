@@ -545,8 +545,31 @@ if q_smali.exists():
 patch_once(
     k_smali,
     '    const-string v40, "hefesto_paquetes python3 python3-pip python3-venv"',
-    '    const-string v40, "python3 --version && python3 -m pip --version"',
+    '    const-string v40, "set -e\\n'
+    'python3 --version\\n'
+    'if ! python3 -m pip --version >/dev/null 2>&1; then\\n'
+    '  python3 -m ensurepip --user --upgrade >/tmp/forge-pip-install.log 2>&1 || true\\n'
+    'fi\\n'
+    'if ! python3 -m pip --version >/dev/null 2>&1; then\\n'
+    '  D=/var/cache/hefesto/descargas\\n'
+    '  mkdir -p \\"$D\\"\\n'
+    '  curl -fsSL -o \\"$D/get-pip.py\\" https://bootstrap.pypa.io/get-pip.py\\n'
+    '  python3 \\"$D/get-pip.py\\" --user --break-system-packages >>/tmp/forge-pip-install.log 2>&1 || python3 \\"$D/get-pip.py\\" --user >>/tmp/forge-pip-install.log 2>&1\\n'
+    '  rm -f \\"$D/get-pip.py\\"\\n'
+    'fi\\n'
+    'export PATH=\\"$HOME/.local/bin:$PATH\\"\\n'
+    'for c in pip pip3; do\\n'
+    '  [ -x \\"$HOME/.local/bin/$c\\" ] && ln -sf \\"$HOME/.local/bin/$c\\" \\"/usr/local/bin/$c\\"\\n'
+    'done\\n'
+    'python3 -m pip --version\\n'
+    'command -v pip3 >/dev/null 2>&1 || { echo \\"Не удалось установить pip3\\"; exit 1; }"',
     'agora Python installer',
+)
+patch_once(
+    k_smali,
+    '    const-string v45, "Int\\u00e9rprete de Python con pip y entornos virtuales (venv). Sirve para scripts, automatizar tareas, webs con Django o Flask y an\\u00e1lisis de datos. Trae compilador de C porque algunas librer\\u00edas lo usan al instalarse. Ejemplo: \\u00abpython3 -m venv .venv\\u00bb."',
+    '    const-string v45, "Интерпретатор Python с pip и виртуальными окружениями (venv). Для скриптов, автоматизации, веб-приложений Django/Flask и анализа данных. Пример: «python3 -m venv .venv»."',
+    'agora Python description',
 )
 patch_once(
     k_smali,
