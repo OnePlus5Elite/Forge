@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1])
 REPO = Path(__file__).resolve().parent.parent
+AGORA_FORCE_GROUPS = {'red', 'database', 'seguridad', 'documentacion', 'devops', 'interfaz', 'motores', 'pruebas'}
 
 RES = ROOT / 'res'
 DRAWABLE = RES / 'drawable-nodpi'
@@ -63,6 +64,7 @@ if indice_path.exists() and (tools_path.exists() or extra_path.exists()):
     fichas = data.get('fichas', [])
     ids = {f.get('id') for f in fichas if isinstance(f, dict)}
     added = 0
+    forced = 0
     by_id = {f.get('id'): f for f in fichas if isinstance(f, dict)}
     for tool in tools:
         tid = tool.get('id')
@@ -90,12 +92,17 @@ if indice_path.exists() and (tools_path.exists() or extra_path.exists()):
         for k in ('lema', 'nota', 'acabado', 'versionReal', 'proporciona', 'ejemplos', 'escena'):
             v = tool.get(k)
             if v is not None and v != '' and v != [] and v != {} and cur.get(k) != v:
-                # only fill missing/empty metadata, don't overwrite richer upstream
                 if cur.get(k) in (None, '', [], {}):
                     cur[k] = v
+        cur_ins = cur.get('instalacion')
+        if isinstance(cur_ins, dict) and cur_ins.get('grupo') in AGORA_FORCE_GROUPS and tid != 'toolchain:tokei':
+            v = tool.get('nota')
+            if isinstance(v, str) and v and cur.get('nota') != v:
+                cur['nota'] = v
+                forced += 1
     data['fichas'] = fichas
     indice_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    print(f'agora_tools: added={added} total={len(fichas)}')
+    print(f'agora_tools: added={added} forced_nota={forced} total={len(fichas)}')
     icons_src = REPO / 'scripts/agora_icons'
     icons_dst = ROOT / 'unknown/agora/icons'
     if icons_src.exists():
@@ -280,6 +287,186 @@ fi'''.replace('\n', '\\n')
     if new != text:
         path.write_text(new)
         count += 1
+
+NEW_SHELVES = [
+    ('red', 'Red', 'Conectar puertos, consultar DNS, medir rutas y probar servicios HTTP y gRPC desde la terminal'),
+    ('database', 'Bases de datos', 'Bases de datos SQL, clientes de consola y consultas analíticas sobre archivos'),
+    ('seguridad', 'Seguridad', 'Cifrado, secretos, firmas y análisis de vulnerabilidades'),
+    ('documentacion', 'Documentación', 'Generar documentación, diagramas y libros desde texto'),
+    ('devops', 'DevOps', 'Clústeres, infraestructura como código, secretos y pruebas de carga'),
+    ('interfaz', 'Interfaz y diseño', 'Optimizar imágenes, SVG, fuentes y estilos para interfaces web'),
+    ('motores', 'Motores y juegos', 'Motores de juegos y servidores dedicados para proyectos 3D'),
+    ('pruebas', 'Pruebas', 'Tests, linters y formato para Bash, Docker, Markdown y YAML'),
+]
+
+
+def smali_string(value):
+    out = []
+    for ch in value:
+        code = ord(ch)
+        if ch == '"':
+            out.append('\\"')
+        elif ch == '\\':
+            out.append('\\\\')
+        elif 32 <= code < 127:
+            out.append(ch)
+        elif code <= 0xFFFF:
+            out.append(f'\\u{code:04x}')
+        else:
+            code -= 0x10000
+            out.append(f'\\u{0xD800 + (code >> 10):04x}')
+            out.append(f'\\u{0xDC00 + (code & 0x3FF):04x}')
+    return ''.join(out)
+
+
+def patch_once(path, old, new, label):
+    if not path.exists():
+        return
+    t = path.read_text()
+    if old in t:
+        path.write_text(t.replace(old, new, 1))
+        print(f'{label}: applied')
+    elif new in t:
+        print(f'{label}: already applied')
+    else:
+        print(f'{label}: NOT FOUND')
+
+
+def patch_after(path, anchor, old, new, label, window=8000):
+    if not path.exists():
+        return
+    t = path.read_text()
+    i = t.find(anchor)
+    if i < 0:
+        print(f'{label}: NOT FOUND')
+        return
+    j = t.find(old, i, i + window)
+    if j >= 0:
+        path.write_text(t[:j] + new + t[j + len(old):])
+        print(f'{label}: applied')
+    elif t.find(new, i, i + window) >= 0:
+        print(f'{label}: already applied')
+    else:
+        print(f'{label}: NOT FOUND')
+
+
+def insert_after(path, anchor, insertion, label):
+    if not path.exists():
+        return
+    t = path.read_text()
+    if insertion in t:
+        print(f'{label}: already applied')
+        return
+    i = t.find(anchor)
+    if i < 0:
+        print(f'{label}: NOT FOUND')
+        return
+    path.write_text(t[:i + len(anchor)] + insertion + t[i + len(anchor):])
+    print(f'{label}: applied')
+
+
+def shelf_equals_chain(prefix, pairs):
+    lines = []
+    for gid, value in pairs:
+        label = f':forge_{prefix}_{gid}'
+        lines.extend([
+            f'    const-string v0, "{smali_string(gid)}"',
+            '',
+            '    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z',
+            '',
+            '    move-result v0',
+            '',
+            f'    if-eqz v0, {label}',
+            '',
+            f'    const-string p0, "{smali_string(value)}"',
+            '',
+            '    goto :goto_1',
+            '',
+            label,
+            '',
+        ])
+    return '\n'.join(lines)
+
+
+p_smali = ROOT / 'smali/W1/P.smali'
+patch_once(
+    p_smali,
+    '    const-string v9, "media"\n\n'
+    '    const-string v12, "data"\n\n'
+    '    move-object/from16 v45, v4\n\n'
+    '    const-string v4, "dev"\n\n'
+    '    move-object/from16 v46, v3\n\n'
+    '    const-string v3, "android"\n\n'
+    '    filled-new-array {v4, v3, v10, v9, v12}, [Ljava/lang/String;\n\n'
+    '    move-result-object v3\n\n'
+    '    invoke-static {v3}, Ld2/m;->k2([Ljava/lang/Object;)Ljava/util/Set;\n\n'
+    '    move-result-object v3\n\n'
+    '    invoke-interface {v3, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z\n\n'
+    '    move-result v3',
+    '    move-object/from16 v45, v4\n\n'
+    '    const-string v4, "dev"\n\n'
+    '    move-object/from16 v46, v3\n\n'
+    '    sget-object v3, LW1/k1;->b:Ljava/util/List;\n\n'
+    '    invoke-interface {v3, v5}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\n\n'
+    '    move-result v3',
+    'agora group whitelist',
+)
+
+k_smali = ROOT / 'smali/W1/k1.smali'
+patch_once(
+    k_smali,
+    '    const-string v0, "android"\n\n'
+    '    const-string v1, "terminal"\n\n'
+    '    const-string v2, "dev"\n\n'
+    '    const-string v3, "media"\n\n'
+    '    const-string v4, "data"\n\n'
+    '    filled-new-array {v2, v0, v1, v3, v4}, [Ljava/lang/String;\n\n'
+    '    move-result-object v0',
+    '    const-string v0, "android"\n\n'
+    '    const-string v1, "terminal"\n\n'
+    '    const-string v2, "dev"\n\n'
+    '    const-string v3, "media"\n\n'
+    '    const-string v4, "data"\n\n'
+    '    const-string v5, "red"\n\n'
+    '    const-string v6, "database"\n\n'
+    '    const-string v7, "seguridad"\n\n'
+    '    const-string v8, "documentacion"\n\n'
+    '    const-string v9, "devops"\n\n'
+    '    const-string v10, "interfaz"\n\n'
+    '    const-string v11, "motores"\n\n'
+    '    const-string v12, "pruebas"\n\n'
+    '    filled-new-array {v2, v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12}, [Ljava/lang/String;\n\n'
+    '    move-result-object v0',
+    'agora shelf list',
+)
+
+for anchor, group_const, label in (
+    ('const-string v82, "toolchain:godot"', 'const-string v87, "dev"', 'agora Godot group'),
+    ('const-string v83, "toolchain:godot.web"', 'const-string v88, "dev"', 'agora Godot web group'),
+    ('const-string v84, "toolchain:godot.linux"', 'const-string v89, "dev"', 'agora Godot linux group'),
+    ('const-string v85, "toolchain:godot.windows"', 'const-string v90, "dev"', 'agora Godot windows group'),
+):
+    patch_after(k_smali, anchor, group_const, group_const.replace('"dev"', '"motores"'), label)
+
+j_anchor = (
+    '.method public static j(Ljava/lang/String;)Ljava/lang/String;\n'
+    '    .locals 1\n\n'
+    '    const-string v0, "group"\n\n'
+    '    invoke-static {p0, v0}, Lr2/i;->e(Ljava/lang/Object;Ljava/lang/String;)V\n'
+)
+k_anchor = j_anchor.replace('public static j(', 'public static k(')
+insert_after(
+    k_smali,
+    j_anchor,
+    '\n' + shelf_equals_chain('j', [(gid, subtitle) for gid, _, subtitle in NEW_SHELVES]),
+    'agora shelf subtitles',
+)
+insert_after(
+    k_smali,
+    k_anchor,
+    '\n' + shelf_equals_chain('k', [(gid, title) for gid, title, _ in NEW_SHELVES]),
+    'agora shelf titles',
+)
 
 default_theme = {
     'formato': 1,
