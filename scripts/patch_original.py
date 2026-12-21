@@ -489,26 +489,21 @@ insert_after(
 
 q_smali = ROOT / 'smali/Z1/q2.smali'
 COLOR_GROUPS = [
-    ('red', '8', 'v46', '0xffe05252L', '0x1b891'),
-    ('database', '9', 'v47', '0xff42a5f5L', '0x6aa9117b'),
-    ('seguridad', '10', 'v48', '0xff66bb6aL', '-0x52aae0d0'),
-    ('documentacion', '11', 'v49', '0xff26c6daL', '0x5e96286b'),
-    ('devops', '12', 'v50', '0xff7e57c2L', '-0x4f94c983'),
-    ('interfaz', '13', 'v51', '0xffec407aL', '0x21ffa8c3'),
-    ('motores', '14', 'v52', '0xffffa726L', '0x4a07fbe3'),
-    ('pruebas', '15', 'v53', '0xff9ccc65L', '-0x121d793e'),
+    ('red', '8', '0xffe05252L', '0x1b891'),
+    ('database', '9', '0xff42a5f5L', '0x6aa9117b'),
+    ('seguridad', '10', '0xff66bb6aL', '-0x52aae0d0'),
+    ('documentacion', '11', '0xff26c6daL', '0x5e96286b'),
+    ('devops', '12', '0xff7e57c2L', '-0x4f94c983'),
+    ('interfaz', '13', '0xffec407aL', '0x21ffa8c3'),
+    ('motores', '14', '0xffffa726L', '0x4a07fbe3'),
+    ('pruebas', '15', '0xff9ccc65L', '-0x121d793e'),
 ]
 if q_smali.exists():
-    color_consts = '\n'.join(f'    const-string {reg}, "{gid}"' for gid, _, reg, _, _ in COLOR_GROUPS)
-    insert_after(
-        q_smali,
-        '    sparse-switch v5, :sswitch_data_0',
-        '\n' + color_consts,
-        'agora shelf color constants',
-    )
     color_blocks = '\n'.join(
         f'''    :sswitch_{label}
-    invoke-virtual {{v2, {reg}}}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-object/from16 v46, v2
+    const-string v47, "{gid}"
+    invoke-virtual/range {{v46 .. v47}}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
@@ -522,7 +517,7 @@ if q_smali.exists():
 
     goto :goto_6
 '''
-        for _, label, reg, color, _ in COLOR_GROUPS
+        for gid, label, color, _ in COLOR_GROUPS
     )
     patch_once(
         q_smali,
@@ -538,7 +533,7 @@ if q_smali.exists():
         '        0x2eefaa -> :sswitch_1\n'
         '        0x62f6fe4 -> :sswitch_0\n'
     )
-    sparse_new = sparse_old + ''.join(f'        {hash_} -> :sswitch_{label}\n' for _, label, _, _, hash_ in COLOR_GROUPS)
+    sparse_new = sparse_old + ''.join(f'        {hash_} -> :sswitch_{label}\n' for _, label, _, hash_ in COLOR_GROUPS)
     patch_once(q_smali, sparse_old, sparse_new, 'agora shelf color switch')
     patch_once(
         q_smali,
