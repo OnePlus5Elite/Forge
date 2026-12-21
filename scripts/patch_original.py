@@ -422,9 +422,9 @@ patch_once(
     '    const-string v4, "data"\n\n'
     '    filled-new-array {v2, v0, v1, v3, v4}, [Ljava/lang/String;\n\n'
     '    move-result-object v0',
-    '    const-string v0, "android"\n\n'
-    '    const-string v1, "terminal"\n\n'
-    '    const-string v2, "dev"\n\n'
+    '    const-string v0, "dev"\n\n'
+    '    const-string v1, "android"\n\n'
+    '    const-string v2, "terminal"\n\n'
     '    const-string v3, "media"\n\n'
     '    const-string v4, "data"\n\n'
     '    const-string v5, "red"\n\n'
@@ -435,7 +435,7 @@ patch_once(
     '    const-string v10, "interfaz"\n\n'
     '    const-string v11, "motores"\n\n'
     '    const-string v12, "pruebas"\n\n'
-    '    filled-new-array {v2, v0, v1, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12}, [Ljava/lang/String;\n\n'
+    '    filled-new-array/range {v0 .. v12}, [Ljava/lang/String;\n\n'
     '    move-result-object v0',
     'agora shelf list',
 )
