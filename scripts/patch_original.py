@@ -7,6 +7,12 @@ from pathlib import Path
 ROOT = Path(sys.argv[1])
 REPO = Path(__file__).resolve().parent.parent
 AGORA_FORCE_GROUPS = {'red', 'database', 'seguridad', 'documentacion', 'devops', 'interfaz', 'motores', 'pruebas'}
+RU_TEXT_PATH = REPO / 'scripts/agora_ru.json'
+RU_TEXT = json.loads(RU_TEXT_PATH.read_text(encoding='utf-8')) if RU_TEXT_PATH.exists() else {}
+
+
+def ru_text(value):
+    return RU_TEXT.get(value, value) if isinstance(value, str) else value
 
 RES = ROOT / 'res'
 DRAWABLE = RES / 'drawable-nodpi'
@@ -100,6 +106,17 @@ if indice_path.exists() and (tools_path.exists() or extra_path.exists()):
             if isinstance(v, str) and v and cur.get('nota') != v:
                 cur['nota'] = v
                 forced += 1
+    for ficha in fichas:
+        if not isinstance(ficha, dict):
+            continue
+        for key in ('lema', 'nota', 'info', 'subtitulo'):
+            if isinstance(ficha.get(key), str):
+                ficha[key] = ru_text(ficha[key])
+        ins = ficha.get('instalacion')
+        if isinstance(ins, dict):
+            for key in ('subtitulo', 'info'):
+                if isinstance(ins.get(key), str):
+                    ins[key] = ru_text(ins[key])
     data['fichas'] = fichas
     indice_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     print(f'agora_tools: added={added} forced_nota={forced} total={len(fichas)}')
@@ -278,25 +295,27 @@ if [ \"$HAY_NAVEGADOR\" != \"si\" ]; then
   echo \"Suele ser falta de espacio (necesita ~700 MB libres) o un fallo del instalador de Node/proot en este Android (crash tipo 'double free' / c\u00f3digo 134). Libera espacio y vuelve a intentarlo; si se repite, avisa desde Ajustes \u2192 Contar un problema.\"
   exit 1
 fi'''.replace('\n', '\\n')
-        if old_block not in new:
-            print('NOT FOUND')
-        else:
+        if new_block in new:
+            print('already applied')
+        elif old_block in new:
             new = new.replace(old_block, new_block)
             print('replaced')
+        else:
+            print('NOT FOUND')
 
     if new != text:
         path.write_text(new)
         count += 1
 
 NEW_SHELVES = [
-    ('red', 'Red', 'Conectar puertos, consultar DNS, medir rutas y probar servicios HTTP y gRPC desde la terminal'),
-    ('database', 'Bases de datos', 'Bases de datos SQL, clientes de consola y consultas analíticas sobre archivos'),
-    ('seguridad', 'Seguridad', 'Cifrado, secretos, firmas y análisis de vulnerabilidades'),
-    ('documentacion', 'Documentación', 'Generar documentación, diagramas y libros desde texto'),
-    ('devops', 'DevOps', 'Clústeres, infraestructura como código, secretos y pruebas de carga'),
-    ('interfaz', 'Interfaz y diseño', 'Optimizar imágenes, SVG, fuentes y estilos para interfaces web'),
-    ('motores', 'Motores y juegos', 'Motores de juegos y servidores dedicados para proyectos 3D'),
-    ('pruebas', 'Pruebas', 'Tests, linters y formato para Bash, Docker, Markdown y YAML'),
+    ('red', 'Сеть', 'Порты, DNS, маршруты, HTTP и gRPC в терминале'),
+    ('database', 'Базы данных', 'SQL-базы, консольные клиенты и аналитические запросы к файлам'),
+    ('seguridad', 'Безопасность', 'Шифрование, секреты, подписи и анализ уязвимостей'),
+    ('documentacion', 'Документация', 'Генерация документации, диаграмм и книг из текста'),
+    ('devops', 'DevOps/Инфраструктура', 'Кластеры, инфраструктура как код, секреты и нагрузочные тесты'),
+    ('interfaz', 'Интерфейс и дизайн', 'Оптимизация изображений, SVG, шрифтов и стилей для веба'),
+    ('motores', 'Движки и игры', 'Игровые движки и выделенные серверы для 3D-проектов'),
+    ('pruebas', 'Тестирование', 'Тесты, линтеры и форматирование для Bash, Docker, Markdown и YAML'),
 ]
 
 
@@ -323,11 +342,11 @@ def patch_once(path, old, new, label):
     if not path.exists():
         return
     t = path.read_text()
-    if old in t:
+    if new in t:
+        print(f'{label}: already applied')
+    elif old in t:
         path.write_text(t.replace(old, new, 1))
         print(f'{label}: applied')
-    elif new in t:
-        print(f'{label}: already applied')
     else:
         print(f'{label}: NOT FOUND')
 
@@ -468,6 +487,66 @@ insert_after(
     'agora shelf titles',
 )
 
+q_smali = ROOT / 'smali/Z1/q2.smali'
+COLOR_GROUPS = [
+    ('red', '8', 'v46', '0xffe05252L', '0x1b891'),
+    ('database', '9', 'v47', '0xff42a5f5L', '0x6aa9117b'),
+    ('seguridad', '10', 'v48', '0xff66bb6aL', '-0x52aae0d0'),
+    ('documentacion', '11', 'v49', '0xff26c6daL', '0x5e96286b'),
+    ('devops', '12', 'v50', '0xff7e57c2L', '-0x4f94c983'),
+    ('interfaz', '13', 'v51', '0xffec407aL', '0x21ffa8c3'),
+    ('motores', '14', 'v52', '0xffffa726L', '0x4a07fbe3'),
+    ('pruebas', '15', 'v53', '0xff9ccc65L', '-0x121d793e'),
+]
+if q_smali.exists():
+    color_consts = '\n'.join(f'    const-string {reg}, "{gid}"' for gid, _, reg, _, _ in COLOR_GROUPS)
+    insert_after(
+        q_smali,
+        '    sparse-switch v5, :sswitch_data_0',
+        '\n' + color_consts,
+        'agora shelf color constants',
+    )
+    color_blocks = '\n'.join(
+        f'''    :sswitch_{label}
+    invoke-virtual {{v2, {reg}}}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :goto_7
+
+    const-wide v18, {color}
+
+    invoke-static/range {{v18 .. v19}}, Lh0/M;->d(J)J
+
+    move-result-wide v18
+
+    goto :goto_6
+'''
+        for _, label, reg, color, _ in COLOR_GROUPS
+    )
+    patch_once(
+        q_smali,
+        '    goto :goto_6\n\n    :goto_8\n    sget-object v5, LW1/k1;->a:LW1/k1;',
+        '    goto :goto_6\n\n' + color_blocks + '    :goto_8\n    sget-object v5, LW1/k1;->a:LW1/k1;',
+        'agora shelf color cases',
+    )
+    sparse_old = (
+        '    :sswitch_data_0\n'
+        '    .sparse-switch\n'
+        '        -0x46686d84 -> :sswitch_3\n'
+        '        -0x3357c991 -> :sswitch_2\n'
+        '        0x2eefaa -> :sswitch_1\n'
+        '        0x62f6fe4 -> :sswitch_0\n'
+    )
+    sparse_new = sparse_old + ''.join(f'        {hash_} -> :sswitch_{label}\n' for _, label, _, _, hash_ in COLOR_GROUPS)
+    patch_once(q_smali, sparse_old, sparse_new, 'agora shelf color switch')
+    patch_once(
+        q_smali,
+        '    const-string v1, "La tienda de herramientas de Forge."',
+        '    const-string v1, "Магазин инструментов Forge."',
+        'agora Russian store launcher',
+    )
+
 patch_once(
     k_smali,
     '    const-string v40, "hefesto_paquetes python3 python3-pip python3-venv"',
@@ -477,7 +556,7 @@ patch_once(
 patch_once(
     k_smali,
     '    const-string v46, "hefesto_quitar python3-pip python3-venv\\nrm -rf /root/.cache/pip"',
-    "    const-string v46, \"echo 'Python de Forge: pip ya viene con la pieza Python; no se quita del sistema.'\"",
+    "    const-string v46, \"echo 'Python Forge: pip входит в компонент Python и не удаляется из системы.'\"",
     'agora Python remover',
 )
 patch_once(
@@ -515,6 +594,43 @@ patch_once(
     '    const-string v4, "python3-pip"',
     '    const-string v4, "python3"',
     'agora pip package map',
+)
+
+b_smali = ROOT / 'smali/T1/b.smali'
+patch_once(
+    b_smali,
+    '    sput-object v3, LT1/b;->d:LO/g0;\n\n'
+    '    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;\n\n'
+    '    move-result-object v1\n\n'
+    '    sput-object v1, LT1/b;->e:LO/g0;',
+    '    sput-object v3, LT1/b;->d:LO/g0;\n\n'
+    '    const-string v1, "ru"\n\n'
+    '    invoke-static {v1, v0}, LO/d;->O(Ljava/lang/Object;LO/I0;)LO/g0;\n\n'
+    '    move-result-object v1\n\n'
+    '    sput-object v1, LT1/b;->e:LO/g0;',
+    'agora Russian default locale',
+)
+
+k_lang = ROOT / 'smali/Q1/k.smali'
+patch_once(
+    k_lang,
+    '    move-object/from16 v16, v14',
+    '    const-string v16, "ru"',
+    'agora supported locales',
+)
+patch_once(
+    k_lang,
+    '    filled-new-array/range {v0 .. v13}, [LQ1/j;',
+    '    filled-new-array/range {v1 .. v13}, [LQ1/j;',
+    'agora remove Spanish locale option',
+)
+
+i_smali = ROOT / 'smali/Q1/i.smali'
+patch_once(
+    i_smali,
+    '    :cond_1\n    const-string v0, "en"\n\n    :goto_0\n    return-object v0\n.end method',
+    '    :cond_1\n    const-string v0, "ru"\n\n    :goto_0\n    return-object v0\n.end method',
+    'agora Russian locale fallback',
 )
 
 default_theme = {
