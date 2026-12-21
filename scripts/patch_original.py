@@ -468,6 +468,55 @@ insert_after(
     'agora shelf titles',
 )
 
+patch_once(
+    k_smali,
+    '    const-string v40, "hefesto_paquetes python3 python3-pip python3-venv"',
+    '    const-string v40, "python3 --version && python3 -m pip --version"',
+    'agora Python installer',
+)
+patch_once(
+    k_smali,
+    '    const-string v46, "hefesto_quitar python3-pip python3-venv\\nrm -rf /root/.cache/pip"',
+    "    const-string v46, \"echo 'Python de Forge: pip ya viene con la pieza Python; no se quita del sistema.'\"",
+    'agora Python remover',
+)
+patch_once(
+    k_smali,
+    '    const-string v52, "hefesto_paquetes openjdk-21-jdk-headless maven && mvn -v | head -1"',
+    '    const-string v52, "set -e\\n'
+    'hefesto_paquetes openjdk-21-jdk-headless\\n'
+    'if ! command -v mvn >/dev/null 2>&1; then\\n'
+    '  rm -rf /opt/forge/maven /tmp/forge-maven.tar.gz\\n'
+    '  mkdir -p /opt/forge/maven\\n'
+    '  curl -fsSL -o /tmp/forge-maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz\\n'
+    '  tar -xzf /tmp/forge-maven.tar.gz -C /opt/forge/maven --strip-components=1\\n'
+    '  ln -sf /opt/forge/maven/bin/mvn /usr/local/bin/mvn\\n'
+    '  rm -f /tmp/forge-maven.tar.gz\\n'
+    'fi\\n'
+    'mvn -v | head -1"',
+    'agora Maven installer',
+)
+patch_once(
+    k_smali,
+    '    const-string v58, "hefesto_quitar openjdk-21-jdk-headless maven"',
+    '    const-string v58, "hefesto_quitar openjdk-21-jdk-headless\\nrm -f /usr/local/bin/mvn\\nrm -rf /opt/forge/maven"',
+    'agora Maven remover',
+)
+
+c_smali = ROOT / 'smali/Y1/c.smali'
+patch_once(
+    c_smali,
+    '    const-string v2, "python3 python3-pip"',
+    '    const-string v2, "python3"',
+    'agora python package map',
+)
+patch_once(
+    c_smali,
+    '    const-string v4, "python3-pip"',
+    '    const-string v4, "python3"',
+    'agora pip package map',
+)
+
 default_theme = {
     'formato': 1,
     'nombre': 'Black and Green',
