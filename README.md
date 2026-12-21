@@ -1,90 +1,95 @@
+<div align="center">
+
+<img src="logo.png" alt="Forge logo" width="160" />
+
 # Forge
 
-### English
+**A full development workshop inside Android.**  
+Build websites, Android apps, and Godot 4 games from your phone — with AI agents, built-in Linux, and on-device APK builds.
 
-**Create apps, websites and video games from your phone.** Forge is a full development workshop
-inside Android: AI agents that write and fix code, its own Linux environment, and on-device APK
-builds — no PC needed. Free, no ads, no account.
+[![Release](https://img.shields.io/github/v/release/OnePlus5Elite/Forge?display_name=tag&label=release&color=f97316)](https://github.com/OnePlus5Elite/Forge/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-3ddc84)](https://oneplus5elite.github.io/Forge/en/instalar)
+[![Arch](https://img.shields.io/badge/arch-64--bit-64748b)](https://oneplus5elite.github.io/Forge/en/instalar)
+[![License](https://img.shields.io/badge/license-see%20LICENCIA.md-8b5cf6)](LICENCIA.md)
 
-**Download: [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk)** ·
-Android 8.0+ · 64-bit · ~126.2 MB · [Release notes](NOVEDADES.md) · [Privacy](PRIVACIDAD.md) ·
-[License](LICENCIA.md)
+[Download APK](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) · [Website](https://oneplus5elite.github.io/Forge/en/) · [Release notes](NOVEDADES.md) · [Privacy](PRIVACIDAD.md)
 
-**Forge 2.1 is coming soon.** We’re preparing an important update. More news soon.
+</div>
 
-**What would you like to see in Forge 2.1?** [Share your idea on GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
+> **Forge 2.1 is coming soon.** Have an idea? [Share it on GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
 
-- **Agents that actually work.** Ask in your own words and the agent builds web pages, Android apps
-  and Godot 4 games: it writes, runs, fixes and builds — the APK comes out of your phone. Several
-  engines: the built-in Forge agent (your OpenAI, Google, Anthropic or OpenRouter key),
-  Antigravity, OpenCode, and **Forge local**, an on-device model that works offline.
-- **A real workshop.** Ubuntu with a tabbed terminal, apt, Python, Node, Go, Rust and PHP. The Ágora
-  installs tools with one tap (Godot, Blender, interpreters) and the agent uses them as needed.
-- **Your call.** Review, Plan or Auto: you decide how much leash the agent gets. Git and GitHub are
-  built in: clone, branches, pull requests, and publishing your site to GitHub Pages.
-- **It sees and fixes.** The agent looks at your web preview and your game, and repairs what breaks.
-- **Made for daily use.** A free-asset library with a 3D viewer, fourteen languages, your own theme,
-  periodic backups — and many more quality-of-life improvements all over the app.
+## Highlights
 
-Official website: <https://oneplus5elite.github.io/Forge/en/> — step-by-step install guide and the
-certificate fingerprint to verify the APK.
+- **Agents that actually work.** Describe what you want and the agent writes, runs, fixes, and builds. Supports web, Android, and Godot 4 projects. Engines: Forge agent (OpenAI / Google / Anthropic / OpenRouter key), Antigravity, OpenCode, and **Forge local** (offline on-device model).
+- **A real workshop.** Ubuntu-based Linux with a tabbed terminal, `apt`, Python, Node, Go, Rust, PHP, and more. Ágora installs tools with one tap and makes them available to the agent.
+- **You stay in control.** Review, Plan, or Auto modes. Built-in Git/GitHub: clone, branches, pull requests, and publish to GitHub Pages.
+- **Sees and fixes.** The agent can inspect web preview/game output and repair what breaks.
+- **Made for daily use.** Free-asset library with 3D viewer, 14 languages, themes, periodic backups, and quality-of-life details across the app.
 
-By **Diego Ortiz**. If Forge is useful to you, [buy me a coffee](https://ko-fi.com/ortizdiego2026) ☕
+## Screenshots
+
+| Home | Agent | Build APK | Godot games |
+| --- | --- | --- | --- |
+| ![Home](capturas/inicio.webp) | ![Agent](capturas/conversacion.webp) | ![APK](capturas/apk.webp) | ![Games](capturas/juegos.webp) |
+
+## How Forge differs from Hefesto
+
+Forge is based on Hefesto, but ships as its own project:
+
+- **Own identity.** Forge name, logo, icons, and branding.
+- **Separate app package.** Installs as `com.forge.better.hefesto`, so it can coexist with Hefesto without provider/permission conflicts.
+- **Own links and release flow.** Official website, repository, and download links point to Forge (`OnePlus5Elite/Forge`).
+- **Expanded Ágora.** 100+ installable tools (compilers, editors, network/DB/cloud utilities, fonts, etc.) with packaged icons/descriptions and a catalog that works inside the APK.
+- **Forge-specific fixes.** Correct official/share links, no-conflict file provider, OpenCode log-level fix, and Ágora icon/packaging fixes.
+
+## Install
+
+1. Download **[Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk)** (~126.2 MB, Android 8.0+, 64-bit).
+2. Open the APK on Android and allow installation from unknown sources if asked.
+3. Optional: verify the SHA-256 and certificate fingerprint with the [install guide](https://oneplus5elite.github.io/Forge/en/instalar).
+
+**Automatic updates:** add `https://github.com/OnePlus5Elite/Forge` to [Obtainium](https://github.com/ImranR98/Obtainium).
 
 ---
 
-### Español
+<div align="center">
 
-**Crea aplicaciones, webs y videojuegos desde tu teléfono.** Forge lleva un taller de desarrollo
-completo dentro de Android: agentes de IA que escriben y corrigen código, un Linux propio y la
-compilación de APK — sin PC, gratis y sin anuncios.
+## Español
 
-**Descargar: [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk)** ·
-Android 8.0 o superior · 64 bits · ~126,2 MB · [Novedades](NOVEDADES.md) ·
-[Privacidad](PRIVACIDAD.md) · [Licencia](LICENCIA.md)
+</div>
 
-**Forge 2.1 próximamente.** Estamos preparando una actualización importante. Pronto te contamos más.
+**Crea aplicaciones, webs y videojuegos desde tu teléfono.** Forge lleva un taller de desarrollo completo dentro de Android: agentes de IA, Linux propio y compilación de APK en el propio dispositivo.
 
-**¿Qué te gustaría ver en Forge 2.1?** [Comparte tu idea en GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
+**Descargar:** [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) · [Web oficial](https://oneplus5elite.github.io/Forge/) · [Novedades](NOVEDADES.md) · [Privacidad](PRIVACIDAD.md) · [Licencia](LICENCIA.md)
 
-**Web oficial:** <https://oneplus5elite.github.io/Forge/> — con la guía de instalación paso a paso
-y la huella del certificado para verificar el APK.
+> **Forge 2.1 próximamente.** ¿Qué te gustaría ver? [Compártelo en GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
 
-## Qué hace
+### Qué hace
 
-- **Agentes que trabajan de verdad.** Pides con tus palabras y el agente crea páginas web,
-  aplicaciones Android y videojuegos Godot 4: escribe, ejecuta, corrige y compila — el APK sale del
-  teléfono. Varios motores: el agente de Forge (con tu clave de OpenAI, Google, Anthropic u
-  OpenRouter), Antigravity, OpenCode y **Forge local**, un modelo dentro del teléfono que funciona
-  sin conexión.
-- **Un taller completo.** Ubuntu con terminal de pestañas, apt, Python, Node, Go, Rust y PHP. El
-  Ágora instala herramientas con un toque (Godot, Blender, intérpretes) y el agente las usa si las
-  necesita.
-- **A tu manera.** Revisar, Plan y Auto: tú decides cuánta rienda tiene el agente. Git y GitHub van
-  dentro: clonar, ramas, pull requests y publicar tu web en GitHub Pages.
-- **El agente mira y corrige.** Ve la vista previa de tu web y de tu juego, y arregla lo que falla.
-- **Pensado para el día a día.** Biblioteca de material libre con visor 3D, catorce idiomas,
-  apariencia a tu gusto y copias de seguridad cada pocos días — y muchas más mejoras de calidad de
-  vida en cada rincón.
+- **Agentes que trabajan de verdad.** Pides con tus palabras y el agente crea páginas web, apps Android y juegos Godot 4: escribe, ejecuta, corrige y compila. Motores: agente de Forge (OpenAI / Google / Anthropic / OpenRouter), Antigravity, OpenCode y **Forge local** (sin conexión).
+- **Un taller completo.** Ubuntu con terminal de pestañas, `apt`, Python, Node, Go, Rust y PHP. El Ágora instala herramientas con un toque y el agente las usa cuando las necesita.
+- **A tu manera.** Revisar, Plan y Auto. Git y GitHub integrados: clonar, ramas, pull requests y publicar en GitHub Pages.
+- **Mira y corrige.** El agente revisa la vista previa web/juego y arregla lo que falla.
+- **Pensado para el día a día.** Biblioteca de material libre con visor 3D, 14 idiomas, apariencia personalizable y copias de seguridad.
 
-## Capturas
+### En qué se diferencia de Hefesto
 
-| Inicio | El agente | Compila tu APK | Juegos con Godot |
-| --- | --- | --- | --- |
-| ![Inicio](capturas/inicio.webp) | ![El agente](capturas/conversacion.webp) | ![APK](capturas/apk.webp) | ![Juegos](capturas/juegos.webp) |
+Forge parte de Hefesto, pero se publica como proyecto propio:
 
-## Instalar
+- **Identidad propia.** Nombre Forge, logo, iconos y marca.
+- **Paquete Android distinto.** Se instala como `com.forge.better.hefesto`, así puede convivir con Hefesto sin choques de proveedor de archivos o permisos.
+- **Enlaces y releases propios.** Web oficial, repositorio y descargas apuntan a Forge (`OnePlus5Elite/Forge`).
+- **Ágora ampliada.** Más de 100 herramientas instalables (compiladores, editores, redes, bases de datos, nube, tipografías y utilidades), con iconos/descripciones empaquetados y catálogo usable dentro del APK.
+- **Correcciones propias de Forge.** Enlaces oficiales/compartir corregidos, proveedor sin conflictos, ajuste de registro de OpenCode y correcciones de iconos/empaquetado en Ágora.
 
-1. Descarga el APK de [la última versión](https://github.com/OnePlus5Elite/Forge/releases/latest).
-2. Ábrelo en tu Android (hay que permitir instalar apps de origen desconocido).
-3. Opcional: comprueba el SHA-256 con la
-   [guía de instalación](https://oneplus5elite.github.io/Forge/es/instalar).
+### Instalar
 
-**Actualizaciones automáticas:** añade este repositorio a
-[Obtainium](https://github.com/ImranR98/Obtainium) (`https://github.com/OnePlus5Elite/Forge`) y te
-avisará de cada versión nueva.
+1. Descarga [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) (~126,2 MB, Android 8.0+, 64 bits).
+2. Ábrelo en Android y permite instalar apps de origen desconocido.
+3. Opcional: comprueba SHA-256 y huella del certificado en la [guía de instalación](https://oneplus5elite.github.io/Forge/es/instalar).
 
-## Autor
+**Actualizaciones automáticas:** añade `https://github.com/OnePlus5Elite/Forge` a [Obtainium](https://github.com/ImranR98/Obtainium).
 
-Hecho por **Diego Ortiz**. Si Forge te resulta útil,
-[invítame a un café](https://ko-fi.com/ortizdiego2026) ☕
+## Author / Autor
+
+Made by **Diego Ortiz**. If Forge is useful to you, [buy me a coffee](https://ko-fi.com/ortizdiego2026) ☕
