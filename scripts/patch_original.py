@@ -567,9 +567,20 @@ patch_once(
     '  rm -f \\"$D/get-pip.py\\"\\n'
     'fi\\n'
     'export PATH=\\"$HOME/.local/bin:$PATH\\"\\n'
+    'PYBIN=$(dirname \\"$(command -v python3)\\")\\n'
     'for c in pip pip3; do\\n'
-    '  [ -x \\"$HOME/.local/bin/$c\\" ] && ln -sf \\"$HOME/.local/bin/$c\\" \\"/usr/local/bin/$c\\"\\n'
+    '  if [ -x \\"$HOME/.local/bin/$c\\" ]; then\\n'
+    '    ln -sf \\"$HOME/.local/bin/$c\\" \\"/usr/local/bin/$c\\"\\n'
+    '  elif [ -x \\"$PYBIN/$c\\" ]; then\\n'
+    '    ln -sf \\"$PYBIN/$c\\" \\"/usr/local/bin/$c\\"\\n'
+    '  fi\\n'
     'done\\n'
+    'if ! command -v pip3 >/dev/null 2>&1; then\\n'
+    "  echo '#!/bin/sh' > /usr/local/bin/pip3\\n"
+    "  echo 'exec python3 -m pip \\\"$@\\\"' >> /usr/local/bin/pip3\\n"
+    "  chmod 755 /usr/local/bin/pip3\\n"
+    'fi\\n'
+    'if ! command -v pip >/dev/null 2>&1; then ln -sf /usr/local/bin/pip3 /usr/local/bin/pip; fi\\n'
     'python3 -m pip --version\\n'
     'command -v pip3 >/dev/null 2>&1 || { echo \\"Не удалось установить pip3\\"; exit 1; }"',
     'agora Python installer',
