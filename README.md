@@ -50,59 +50,6 @@ Forge is based on Hefesto, but ships as its own project:
 
 **Automatic updates:** add `https://github.com/OnePlus5Elite/Forge` to [Obtainium](https://github.com/ImranR98/Obtainium).
 
----
-
-<div align="center">
-
-## Español
-
-</div>
-
-**Crea aplicaciones, webs y videojuegos desde tu teléfono.** Forge lleva un taller de desarrollo completo dentro de Android: agentes de IA, Linux propio y compilación de APK en el propio dispositivo.
-
-**Descargar:** [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) · [Web oficial](https://oneplus5elite.github.io/Forge/) · [Novedades](NOVEDADES.md) · [Privacidad](PRIVACIDAD.md) · [Licencia](LICENCIA.md)
-
-> **Forge 2.1 próximamente.** ¿Qué te gustaría ver? [Compártelo en GitHub Discussions](https://github.com/OnePlus5Elite/Forge/discussions/categories/ideas-feature-requests-ideas-y-sugerencias).
-
-### Qué hace
-
-- **Agentes que trabajan de verdad.** Pides con tus palabras y el agente crea páginas web, apps Android y juegos Godot 4: escribe, ejecuta, corrige y compila. Motores: agente de Forge (OpenAI / Google / Anthropic / OpenRouter), Antigravity, OpenCode y **Forge local** (sin conexión).
-- **Un taller completo.** Ubuntu con terminal de pestañas, `apt`, Python, Node, Go, Rust y PHP. El Ágora instala herramientas con un toque y el agente las usa cuando las necesita.
-- **A tu manera.** Revisar, Plan y Auto. Git y GitHub integrados: clonar, ramas, pull requests y publicar en GitHub Pages.
-- **Mira y corrige.** El agente revisa la vista previa web/juego y arregla lo que falla.
-- **Pensado para el día a día.** Biblioteca de material libre con visor 3D, 14 idiomas, apariencia personalizable y copias de seguridad.
-
-### En qué se diferencia de Hefesto
-
-Forge parte de Hefesto, pero se publica como proyecto propio:
-
-- **Identidad propia.** Nombre Forge, logo, iconos y marca.
-- **Paquete Android distinto.** Se instala como `com.forge.better.hefesto`, así puede convivir con Hefesto sin choques de proveedor de archivos o permisos.
-- **Enlaces y releases propios.** Web oficial, repositorio y descargas apuntan a Forge (`OnePlus5Elite/Forge`).
-- **Ágora ampliada.** Más de 100 herramientas instalables (compiladores, editores, redes, bases de datos, nube, tipografías y utilidades), con iconos/descripciones empaquetados y catálogo usable dentro del APK.
-- **Correcciones propias de Forge.** Enlaces oficiales/compartir corregidos, proveedor sin conflictos, ajuste de registro de OpenCode y correcciones de iconos/empaquetado en Ágora.
-
-### Instalar
-
-1. Descarga [Forge v2.0](https://github.com/OnePlus5Elite/Forge/releases/download/v2.0/Forge-v2.0.apk) (~126,2 MB, Android 8.0+, 64 bits).
-2. Ábrelo en Android y permite instalar apps de origen desconocido.
-3. Opcional: comprueba SHA-256 y huella del certificado en la [guía de instalación](https://oneplus5elite.github.io/Forge/es/instalar).
-
-**Actualizaciones automáticas:** añade `https://github.com/OnePlus5Elite/Forge` a [Obtainium](https://github.com/ImranR98/Obtainium).
-
-## Чем Forge лучше Hefesto
-
-Forge — это отдельный проект на базе Hefesto, заточенный под ежедневную работу прямо с телефона. Это не просто смена названия:
-
-- **Ставится рядом с Hefesto.** Другой пакет `com.forge.better.hefesto`, собственный FileProvider и отдельные широковещательные команды: приложения не конфликтуют по разрешениям и не отвечают на чужие события.
-- **Больше инструментов в Ágora.** Более 100 установщиков: компиляторы, редакторы, сети, базы данных, DevOps, утилиты и другое. Инструменты разложены по полкам, а не свалены в один список.
-- **Сразу по-русски.** Русский язык выбран по умолчанию; переведены каталог, названия полок, описания и сообщения установки. Название `Agora` оставлено на латинице во всех языках.
-- **Установщики, доведённые для телефона.** Исправлены Python без `python3-pip`, Maven через официальный tar.gz, Chromium с запасным способом установки, `adb`/`fastboot`, ARM64-версия oxipng, `libvips-tools`, пользователь `postgres` и закреплённый Glyphhanger. Также изменён DNS, из-за которого Antigravity не мог войти в аккаунт.
-- **Своя идентичность и обновления.** Свои логотип, иконки, сайт, репозиторий, ссылки на скачивание и подпись APK. Release-ссылки всегда указывают на Forge, а обновления можно получать через Obtainium.
-- **Меньше чужих ссылок и скрытых сбоев.** Исправлены официальные ссылки и «Поделиться», уровень логов OpenCode, иконки внутри APK и зависимость каталога от внешнего репозитория.
-
-Если нужен оригинальный опыт Hefesto — это другое приложение. Forge создан для тех, кому важен расширенный каталог инструментов, русский интерфейс и рабочие установки на Android без компьютера.
-
-## Author / Autor
+## Author
 
 Made by **Diego Ortiz**. If Forge is useful to you, [buy me a coffee](https://ko-fi.com/ortizdiego2026) ☕

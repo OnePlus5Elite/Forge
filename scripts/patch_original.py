@@ -989,14 +989,6 @@ nx_lines.extend([
     '.end method',
     '',
     '# virtual methods',
-    '.method public constructor <init>(LW1/v0;LA0/T0;)V',
-    '    .locals 0',
-    '',
-    '    invoke-direct {p0, p1, p2}, LU1/X;-><init>(LW1/v0;LA0/T0;LU1/a0;)V',
-    '',
-    '    return-void',
-    '.end method',
-    '',
     '.method public final f()Ljava/lang/String;',
     '    .locals 1',
     '',
@@ -1049,13 +1041,15 @@ insert_after(
     '''
     new-instance v0, LU1/Nx;
 
-    iget-object v12, v1, LZ1/p7;->e:LW1/v0;
+    iget-object v8, v1, LZ1/p7;->e:LW1/v0;
 
-    iget-object v13, v1, LZ1/p7;->i:LU1/E;
+    const-string v9, "linux"
 
-    iget-object v13, v13, LU1/E;->b:LA0/T0;
+    invoke-static {v8, v9}, Lr2/i;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v0, v12, v13}, LU1/Nx;-><init>(LW1/v0;LA0/T0;)V
+    sget-object v10, LU1/Nx;->e:LU1/a0;
+
+    invoke-direct {v0, v8, v12, v10}, LU1/X;-><init>(LW1/v0;LA0/T0;LU1/a0;)V
 
     iput-object v0, v1, LZ1/p7;->nx:LU1/Nx;
 ''',
@@ -1175,8 +1169,12 @@ insert_before(
 
     move-result p1
 
-    if-nez p1, :goto_0
+    if-nez p1, :cond_8
 
+    :goto_0
+    return-void
+
+    :cond_8
     iget-object p1, p0, LZ1/p7;->nx:LU1/Nx;
 
     invoke-virtual {p1, p2}, LU1/X;->B(Ljava/lang/String;)V
@@ -1197,8 +1195,11 @@ insert_before(
 
     move-result p1
 
-    if-nez p1, :goto_0
+    if-nez p1, :cond_7
 
+    goto :goto_0
+
+    :cond_7
     iget-object p1, p0, LZ1/p7;->nx:LU1/Nx;
 
     invoke-virtual {p1}, LU1/X;->s()Ljava/lang/String;
