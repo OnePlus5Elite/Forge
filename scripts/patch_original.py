@@ -1171,8 +1171,7 @@ insert_before(
 
     if-nez p1, :cond_8
 
-    :goto_0
-    return-void
+    goto :goto_0
 
     :cond_8
     iget-object p1, p0, LZ1/p7;->nx:LU1/Nx;
