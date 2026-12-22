@@ -202,9 +202,8 @@
 <tr id="nomad" class="" data-busca="nomad cli client for jobs and clusters. cli client for jobs and clusters. cli client for jobs and clusters. nomad nomad"><td><a href="#nomad">Nomad</a><small>Orchestration client</small></td><td>CLI client for jobs and clusters.</td><td class="m">nomad</td><td class="m">MPL-2.0</td><td class="m num">55 MB</td></tr>
 <tr id="consul" class="" data-busca="consul cli client for discovery and configuration. cli client for discovery and configuration. cli client for discovery and configuration. consul consul"><td><a href="#consul">Consul</a><small>Services client</small></td><td>CLI client for discovery and configuration.</td><td class="m">consul</td><td class="m">MPL-2.0</td><td class="m num">55 MB</td></tr>
 <tr id="tokei" class="" data-busca="tokei counts lines of code by language. counts lines of code by language. counts lines of code by language. tokei tokei"><td><a href="#tokei">tokei</a><small>Code counting</small></td><td>Counts lines of code by language.</td><td class="m">tokei</td><td class="m">MIT</td><td class="m num">6 MB</td></tr>
-<tr id="nexus-agent" class="" data-busca="nexus-agent terminal agent for local and cloud models. terminal agent for local and cloud models. terminal agent for local and cloud models. nexus-agent nexus-agent"><td><a href="#nexus-agent">Nexus-Agent</a><small>CLI model agent</small></td><td>Terminal agent for local and cloud models.</td><td class="m">nexus-agent</td><td class="m">not declared</td><td class="m num">12 MB</td></tr>
 </tbody></table></div>
-    <p class="cuenta"><span id="cuenta">157</span> of 157 pieces (155 installable) · catalogue from December 20, 2026</p>
+    <p class="cuenta"><span id="cuenta">156</span> of 156 pieces (154 installable) · catalogue from December 20, 2026</p>
   </div>
 </main>
 <footer>
@@ -232,7 +231,7 @@ document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('cli
 
 <script>
 var filtro='todas',filas=[].slice.call(document.querySelectorAll('#piezas tr'));
-function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:157}
+function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:156}
 document.getElementById('q').addEventListener('input',piezas);
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});piezas()}});
 piezas();addEventListener('hashchange',piezas);
