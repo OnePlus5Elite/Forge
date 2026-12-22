@@ -6079,5 +6079,72 @@
       "proximamente": false,
       "icono_fuente": "generic:dev"
     }
+  },
+  {
+    "id": "toolchain:nexus-agent",
+    "clase": "herramienta",
+    "lema": "Агент для локальных и облачных моделей в терминале.",
+    "origen": "https://pypi.org/project/nexus-agent-ai",
+    "licencia": "не указана",
+    "acabado": 1,
+    "destacada": 0,
+    "maestra": 0,
+    "basica": 0,
+    "desde": "",
+    "version": 1,
+    "versionReal": "",
+    "publicada": "",
+    "nota": "Нужен toolchain:python. Установка: pip install nexus-agent-ai. Команда: nexus-agent chat \"Вопрос\" -p провайдер.",
+    "parche": null,
+    "proporciona": [
+      "nexus-agent"
+    ],
+    "ejemplos": [
+      "Устанавливает Nexus-Agent в Linux Forge.",
+      "Запускает Nexus-Agent в чате Forge."
+    ],
+    "escena": {
+      "comando": "nexus-agent chat \"Привет\"",
+      "pasos": [
+        {
+          "detalle": "nexus-agent chat \"Привет\"",
+          "herramienta": "bash"
+        }
+      ],
+      "peticion": "Проверяет установку Nexus-Agent.",
+      "respuesta": "Nexus-Agent готов к работе в чате Forge.",
+      "resultado": "terminal",
+      "salida": "nexus-agent listo"
+    },
+    "versiones": [],
+    "instalacion": {
+      "titulo": "Nexus-Agent",
+      "subtitulo": "CLI-агент для моделей",
+      "sonda": "export PATH=\"$HOME/.local/bin:$PATH\"; command -v nexus-agent >/dev/null 2>&1",
+      "guion": "set -e\ncommand -v python3 >/dev/null 2>&1 || { echo \"Нужен Python (установите toolchain:python).\"; exit 1; }\npython3 -m pip install --user --break-system-packages nexus-agent-ai >/tmp/nexus-agent-install.log 2>&1 || python3 -m pip install --user nexus-agent-ai >/tmp/nexus-agent-install.log 2>&1\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v nexus-agent >/dev/null 2>&1\nnexus-agent --version 2>&1 | head -2 || true\n",
+      "quitar": "python3 -m pip uninstall -y nexus-agent-ai >/dev/null 2>&1 || true\nrm -f /usr/local/bin/nexus-agent\n",
+      "requiere": [
+        "toolchain:python"
+      ],
+      "tipos": [
+        "terminal"
+      ],
+      "grupo": "terminal",
+      "info": "Устанавливает Nexus-Agent через pip install nexus-agent-ai (python3 -m pip --user). Бинарник может оказаться в ~/.local/bin; PATH добавляется автоматически. Удаление: pip uninstall nexus-agent-ai.",
+      "mb": 12,
+      "icono": "M 4 3 L 4 21 M 4 12 L 20 12 M 20 3 L 20 21 M 9 7 L 15 7",
+      "color": "#7E57C2",
+      "version": 1,
+      "retirada": false,
+      "motivo": "",
+      "prueba": false,
+      "minimo": "",
+      "disponible": 0,
+      "publicada": "",
+      "confirmacion": "",
+      "pista": "",
+      "proximamente": false,
+      "icono_fuente": "generic:dev"
+    }
   }
 ]

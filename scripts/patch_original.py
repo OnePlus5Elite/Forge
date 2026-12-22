@@ -715,4 +715,562 @@ if p0_smali.exists():
     else:
         print('forge default theme: startup block not found')
 
+def insert_before(path, anchor, insertion, label, occurrence=1):
+    if not path.exists():
+        return
+    t = path.read_text()
+    if insertion in t:
+        print(f'{label}: already applied')
+        return
+    start = 0
+    for _ in range(occurrence):
+        i = t.find(anchor, start)
+        if i < 0:
+            print(f'{label}: NOT FOUND')
+            return
+        start = i + 1
+    path.write_text(t[:i] + insertion + t[i:])
+    print(f'{label}: applied')
+
+
+def write_smali(path, text, label):
+    if path.exists() and path.read_text() == text:
+        print(f'{label}: already applied')
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    print(f'{label}: applied')
+
+
+def const_line(register, value):
+    return f'    const-string {register}, "{smali_string(value)}"'
+
+
+nexus_supplier_strings = [
+    'Nexus-Agent — локальный и облачный CLI-агент внутри Linux Forge.',
+    'Без Google-аккаунта: локальные и облачные модели настраиваются в CLI.',
+    'Локальные модели или свой API-ключ',
+    'Проверка установки Nexus-Agent и доступных моделей.',
+    'Провайдер Nexus-Agent (необязательно)',
+    'Проверка доступности nexus-agent.',
+]
+nxb_lines = [
+    '.class public final LU1/NxB;',
+    '.super Ljava/lang/Object;',
+    '.source "SourceFile"',
+    '',
+    '# interfaces',
+    '.implements Lq2/a;',
+    '',
+    '# instance fields',
+    '.field public final d:I',
+    '',
+    '# direct methods',
+    '.method public constructor <init>(I)V',
+    '    .locals 0',
+    '',
+    '    invoke-direct {p0}, Ljava/lang/Object;-><init>()V',
+    '',
+    '    iput p1, p0, LU1/NxB;->d:I',
+    '',
+    '    return-void',
+    '.end method',
+    '',
+    '# virtual methods',
+    '.method public final a()Ljava/lang/Object;',
+    '    .locals 1',
+    '',
+    const_line('v0', ''),
+    '',
+    '    iget p1, p0, LU1/NxB;->d:I',
+    '',
+    '    packed-switch p1, :pswitch_data_0',
+    '',
+    '    :goto_0',
+    '    invoke-static {v0}, LQ1/i;->B(Ljava/lang/String;)Ljava/lang/String;',
+    '',
+    '    move-result-object v0',
+    '',
+    '    return-object v0',
+    '',
+]
+for index, value in enumerate(nexus_supplier_strings):
+    nxb_lines.extend([
+        f'    :pswitch_{index}',
+        const_line('v0', value),
+        '',
+        '    goto :goto_0',
+        '',
+    ])
+nxb_lines.extend([
+    '    nop',
+    '',
+    '    :pswitch_data_0',
+    '    .packed-switch 0x0',
+])
+for index in range(len(nexus_supplier_strings)):
+    nxb_lines.append(f'        :pswitch_{index}')
+nxb_lines.extend([
+    '    .end packed-switch',
+    '.end method',
+    '',
+])
+write_smali(ROOT / 'smali/U1/NxB.smali', '\n'.join(nxb_lines) + '\n', 'nexus supplier class')
+
+nxa_lines = [
+    '.class public final LU1/NxA;',
+    '.super Ljava/lang/Object;',
+    '.source "SourceFile"',
+    '',
+    '# interfaces',
+    '.implements Lq2/c;',
+    '',
+    '# direct methods',
+    '.method public constructor <init>()V',
+    '    .locals 0',
+    '',
+    '    invoke-direct {p0}, Ljava/lang/Object;-><init>()V',
+    '',
+    '    return-void',
+    '.end method',
+    '',
+    '# virtual methods',
+    '.method public final i(Ljava/lang/Object;)Ljava/lang/Object;',
+    '    .locals 4',
+    '',
+    '    move-object v0, p1',
+    '',
+    '    check-cast v0, LU1/b0;',
+    '',
+    const_line('v1', 'state'),
+    '',
+    '    invoke-static {v0, v1}, Lr2/i;->e(Ljava/lang/Object;Ljava/lang/String;)V',
+    '',
+    '    invoke-static {}, LT0/f;->T0()Le2/b;',
+    '',
+    '    move-result-object v1',
+    '',
+    const_line('v2', 'chat'),
+    '',
+    '    invoke-virtual {v1, v2}, Le2/b;->add(Ljava/lang/Object;)Z',
+    '',
+    '    move-result v2',
+    '',
+    '    iget-object v2, v0, LU1/b0;->a:Ljava/lang/String;',
+    '',
+    '    invoke-virtual {v1, v2}, Le2/b;->add(Ljava/lang/Object;)Z',
+    '',
+    '    move-result v2',
+    '',
+    '    iget-object v2, v0, LU1/b0;->b:Ljava/lang/String;',
+    '',
+    '    if-eqz v2, :cond_0',
+    '',
+    '    invoke-static {v2}, Lz2/j;->g0(Ljava/lang/CharSequence;)Z',
+    '',
+    '    move-result v3',
+    '',
+    '    if-nez v3, :cond_0',
+    '',
+    const_line('v3', '-p'),
+    '',
+    '    invoke-virtual {v1, v3}, Le2/b;->add(Ljava/lang/Object;)Z',
+    '',
+    '    move-result v3',
+    '',
+    '    invoke-virtual {v1, v2}, Le2/b;->add(Ljava/lang/Object;)Z',
+    '',
+    '    move-result v3',
+    '',
+    '    :cond_0',
+    '    invoke-static {v1}, LT0/f;->Q0(Le2/b;)Le2/b;',
+    '',
+    '    move-result-object v1',
+    '',
+    '    return-object v1',
+    '.end method',
+    '',
+]
+write_smali(ROOT / 'smali/U1/NxA.smali', '\n'.join(nxa_lines) + '\n', 'nexus args class')
+
+nx_lines = [
+    '.class public final LU1/Nx;',
+    '.super LU1/X;',
+    '.source "SourceFile"',
+    '',
+    '# static fields',
+    '.field public static final e:LU1/a0;',
+    '',
+    '# direct methods',
+    '.method static constructor <clinit>()V',
+    '    .locals 23',
+    '',
+    const_line('v0', '/root/.local/bin/nexus-agent'),
+    '',
+    '    invoke-static {v0}, LT0/f;->d1(Ljava/lang/Object;)Ljava/util/List;',
+    '',
+    '    move-result-object v6',
+    '',
+    '    new-instance v19, LU1/k0;',
+    '',
+    '    const/4 v1, 0x0',
+    '',
+    '    invoke-static {}, LT0/f;->T0()Le2/b;',
+    '',
+    '    move-result-object v2',
+    '',
+    '    new-instance v3, LU1/e0;',
+    '',
+    '    const/4 v0, 0x0',
+    '',
+    '    invoke-direct {v3, v0}, LU1/e0;-><init>(I)V',
+    '',
+    '    new-instance v4, LU1/NxB;',
+    '',
+    '    const/4 v0, 0x5',
+    '',
+    '    invoke-direct {v4, v0}, LU1/NxB;-><init>(I)V',
+    '',
+    '    const/4 v5, 0x0',
+    '',
+    '    move-object/from16 v0, v19',
+    '',
+    '    invoke-direct/range {v0 .. v5}, LU1/k0;-><init>(Ljava/util/List;Ljava/util/List;LU1/e0;Lq2/a;I)V',
+    '',
+    '    new-instance v0, LU1/a0;',
+    '',
+]
+for register, selector in (('v7', 0), ('v8', 1), ('v9', 2), ('v11', 3), ('v13', 4)):
+    nx_lines.extend([
+        f'    new-instance {register}, LU1/NxB;',
+        '',
+        f'    const/4 v1, 0x{selector}',
+        '',
+        f'    invoke-direct {{{register}, v1}}, LU1/NxB;-><init>(I)V',
+        '',
+    ])
+for register in ('v16', 'v17', 'v18', 'v20'):
+    nx_lines.extend([
+        '    invoke-static {}, LT0/f;->T0()Le2/b;',
+        '',
+        f'    move-result-object {register}',
+        '',
+    ])
+nx_lines.extend([
+    '    new-instance v21, LU1/NxA;',
+    '',
+    '    invoke-direct/range {v21 .. v21}, LU1/NxA;-><init>()V',
+    '',
+    '    const/4 v10, 0x0',
+    '',
+    '    const/4 v14, 0x0',
+    '',
+    '    const/16 v15, 0x5a',
+    '',
+    const_line('v12', 'https://pypi.org/project/nexus-agent-ai'),
+    '',
+    const_line('v2', 'nexus'),
+    '',
+    const_line('v3', 'Nexus-Agent'),
+    '',
+    const_line('v4', 'nexus-agent-ai'),
+    '',
+    const_line('v5', 'nexus-agent'),
+    '',
+    '    const/high16 v22, 0x100000',
+    '',
+    '    move-object v1, v0',
+    '',
+    '    invoke-direct/range {v1 .. v22}, LU1/a0;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lq2/a;Lq2/a;Lq2/a;Ljava/lang/String;Lq2/a;Ljava/lang/String;Lq2/a;Ljava/lang/Integer;ILjava/util/List;Ljava/util/List;Ljava/util/List;LU1/k0;Ljava/util/List;Lq2/c;I)V',
+    '',
+    '    sput-object v0, LU1/Nx;->e:LU1/a0;',
+    '',
+    '    return-void',
+    '.end method',
+    '',
+    '# virtual methods',
+    '.method public constructor <init>(LW1/v0;LA0/T0;)V',
+    '    .locals 0',
+    '',
+    '    invoke-direct {p0, p1, p2}, LU1/X;-><init>(LW1/v0;LA0/T0;LU1/a0;)V',
+    '',
+    '    return-void',
+    '.end method',
+    '',
+    '.method public final f()Ljava/lang/String;',
+    '    .locals 1',
+    '',
+    const_line('v0', 'Установите Nexus-Agent в Ágora.'),
+    '',
+    '    invoke-static {v0}, LQ1/i;->B(Ljava/lang/String;)Ljava/lang/String;',
+    '',
+    '    move-result-object v0',
+    '',
+    '    return-object v0',
+    '.end method',
+    '',
+])
+write_smali(ROOT / 'smali/U1/Nx.smali', '\n'.join(nx_lines) + '\n', 'nexus agent class')
+
+j0_smali = ROOT / 'smali/U1/j0.smali'
+patch_once(
+    j0_smali,
+    '''    const-string v3, "hefesto-local"
+
+    filled-new-array {v0, v1, v2, v3}, [Ljava/lang/String;
+''',
+    '''    const-string v3, "hefesto-local"
+
+    const-string v4, "nexus"
+
+    filled-new-array {v0, v1, v2, v3, v4}, [Ljava/lang/String;
+''',
+    'nexus agent id set',
+)
+
+p7_smali = ROOT / 'smali/Z1/p7.smali'
+patch_after(
+    p7_smali,
+    '.method public constructor <init>(Landroid/app/Application;)V',
+    '    .locals 23',
+    '    .locals 24',
+    'nexus constructor locals',
+    window=80,
+)
+patch_once(
+    p7_smali,
+    '.field public final q:Ljava/util/List;\n',
+    '.field public final q:Ljava/util/List;\n\n.field public final nx:LU1/Nx;\n',
+    'nexus agent field',
+)
+insert_after(
+    p7_smali,
+    '    iput-object v0, v1, LZ1/p7;->p:LU1/A0;\n',
+    '''
+    new-instance v0, LU1/Nx;
+
+    iget-object v12, v1, LZ1/p7;->e:LW1/v0;
+
+    iget-object v13, v1, LZ1/p7;->i:LU1/E;
+
+    iget-object v13, v13, LU1/E;->b:LA0/T0;
+
+    invoke-direct {v0, v12, v13}, LU1/Nx;-><init>(LW1/v0;LA0/T0;)V
+
+    iput-object v0, v1, LZ1/p7;->nx:LU1/Nx;
+''',
+    'nexus agent construction',
+)
+patch_once(
+    p7_smali,
+    '''    iget-object v0, v1, LZ1/p7;->h:LU1/K;
+
+    iget-object v8, v1, LZ1/p7;->p:LU1/A0;
+
+    iget-object v9, v1, LZ1/p7;->i:LU1/E;
+
+    iget-object v10, v1, LZ1/p7;->j:LU1/K1;
+
+    const/4 v11, 0x4
+
+    new-array v11, v11, [LU1/i0;
+
+    aput-object v0, v11, v4
+
+    aput-object v8, v11, v7
+
+    aput-object v9, v11, v5
+
+    aput-object v10, v11, v3
+
+    invoke-static {v11}, Ld2/o;->A1([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    iput-object v0, v1, LZ1/p7;->q:Ljava/util/List;
+''',
+    '''    iget-object v0, v1, LZ1/p7;->h:LU1/K;
+
+    iget-object v8, v1, LZ1/p7;->p:LU1/A0;
+
+    iget-object v9, v1, LZ1/p7;->i:LU1/E;
+
+    iget-object v10, v1, LZ1/p7;->j:LU1/K1;
+
+    iget-object v12, v1, LZ1/p7;->nx:LU1/Nx;
+
+    const/4 v11, 0x5
+
+    new-array v11, v11, [LU1/i0;
+
+    aput-object v0, v11, v4
+
+    aput-object v8, v11, v7
+
+    aput-object v9, v11, v5
+
+    aput-object v10, v11, v3
+
+    const/4 v13, 0x4
+
+    aput-object v12, v11, v13
+
+    invoke-static {v11}, Ld2/o;->A1([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    iput-object v0, v1, LZ1/p7;->q:Ljava/util/List;
+''',
+    'nexus agent list',
+)
+patch_once(
+    p7_smali,
+    '''    const-string v19, "qwen"
+
+    const-string v20, "codex"
+
+    const-string v15, "antigravity"
+
+    const-string v16, "opencode"
+
+    const-string v17, "gemini"
+
+    const-string v18, "kimi"
+
+    const-string v21, "copilot"
+
+    const-string v22, "hefesto-local"
+
+    filled-new-array/range {v15 .. v22}, [Ljava/lang/String;
+''',
+    '''    const-string v19, "qwen"
+
+    const-string v20, "codex"
+
+    const-string v15, "antigravity"
+
+    const-string v16, "opencode"
+
+    const-string v17, "gemini"
+
+    const-string v18, "kimi"
+
+    const-string v21, "copilot"
+
+    const-string v22, "hefesto-local"
+
+    const-string v23, "nexus"
+
+    filled-new-array/range {v15 .. v23}, [Ljava/lang/String;
+''',
+    'nexus agent set M',
+)
+insert_before(
+    p7_smali,
+    '    nop\n\n    :sswitch_data_0\n    .sparse-switch\n        -0x4a7a6dcb -> :sswitch_5',
+    '''    :sswitch_6
+    const-string v0, "nexus"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :goto_0
+
+    iget-object p1, p0, LZ1/p7;->nx:LU1/Nx;
+
+    invoke-virtual {p1, p2}, LU1/X;->B(Ljava/lang/String;)V
+
+    goto :goto_1
+
+''',
+    'nexus model setter case',
+    occurrence=1,
+)
+insert_before(
+    p7_smali,
+    '    nop\n\n    :sswitch_data_0\n    .sparse-switch\n        -0x4a7a6dcb -> :sswitch_5',
+    '''    :sswitch_6
+    const-string v0, "nexus"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :goto_0
+
+    iget-object p1, p0, LZ1/p7;->nx:LU1/Nx;
+
+    invoke-virtual {p1}, LU1/X;->s()Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :cond_1
+
+    goto :goto_0
+
+''',
+    'nexus model getter case',
+    occurrence=2,
+)
+patch_after(
+    p7_smali,
+    '    goto :goto_1\n\n    nop\n\n    :sswitch_data_0\n    .sparse-switch\n        -0x4a7a6dcb -> :sswitch_5',
+    '''        0x323b7a -> :sswitch_2
+        0x38ce7dcc -> :sswitch_1
+''',
+    '''        0x323b7a -> :sswitch_2
+        0x63dd3ff -> :sswitch_6
+        0x38ce7dcc -> :sswitch_1
+''',
+    'nexus model setter switch',
+    window=300,
+)
+patch_after(
+    p7_smali,
+    '    goto :goto_0\n\n    nop\n\n    :sswitch_data_0\n    .sparse-switch\n        -0x4a7a6dcb -> :sswitch_5',
+    '''        0x323b7a -> :sswitch_2
+        0x38ce7dcc -> :sswitch_1
+''',
+    '''        0x323b7a -> :sswitch_2
+        0x63dd3ff -> :sswitch_6
+        0x38ce7dcc -> :sswitch_1
+''',
+    'nexus model getter switch',
+    window=300,
+)
+
+jb_smali = ROOT / 'smali/Z1/Jb.smali'
+patch_once(
+    jb_smali,
+    '''    const-string p0, "OpenCode"
+
+    goto :goto_0
+
+    :cond_1
+    sget-object p0, LT1/G;->a:LT1/G;
+''',
+    '''    const-string p0, "OpenCode"
+
+    goto :goto_0
+
+    :cond_1
+    const-string v0, "nexus"
+
+    invoke-static {p0, v0}, Lr2/i;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_forge_nexus
+
+    const-string p0, "Nexus-Agent"
+
+    goto :goto_0
+
+    :cond_forge_nexus
+    sget-object p0, LT1/G;->a:LT1/G;
+''',
+    'nexus agent label',
+)
+
 print(f'patched smali files: {count}')
