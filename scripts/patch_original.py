@@ -815,7 +815,7 @@ patch_once(
     '    .locals 1\n\n'
     '    iget-boolean v0, p0, LU1/K1;->satsuma:Z\n\n'
     '    if-nez v0, :cond_forge_oc_help\n\n'
-    '    const-string v0, "Instala SATSUMAESTRO desde Agora (toolchain:satsumaestro). En «Acceso» elige un proveedor de API en la nube y pega tu clave; en «Modelo predeterminado» elige el modelo y pulsa «Probar». Sin terminal ni Ollama."\n\n'
+    '    const-string v0, "Instala SATSUMAESTRO desde Agora (toolchain:satsumaestro) o con `uv tool install satsumaestro` / `pipx install satsumaestro`. El comando es `stro`; configura tu modelo local o proveedor en la nube antes de chatear."\n\n'
     '    invoke-static {v0}, LQ1/i;->B(Ljava/lang/String;)Ljava/lang/String;\n\n'
     '    move-result-object v0\n\n'
     '    return-object v0\n\n'
@@ -845,19 +845,18 @@ patch_once(
 )
 patch_once(
     k1_smali,
-    '    new-instance v0, Ljava/io/File;\n\n'
-    '    iget-object v3, v1, LU1/K1;->a:LW1/v0;\n\n'
-    '    const-string v6, "root/.cache/opencode"\n\n'
-    '    invoke-virtual {v3, v6}, LW1/v0;->o(Ljava/lang/String;)Ljava/io/File;',
-    '    new-instance v0, Ljava/io/File;\n\n'
-    '    iget-object v3, v1, LU1/K1;->a:LW1/v0;\n\n'
-    '    const-string v6, "root/.cache/opencode"\n\n'
-    '    iget-boolean v4, v1, LU1/K1;->satsuma:Z\n\n'
-    '    if-nez v4, :cond_forge_oc_cache\n\n'
-    '    const-string v6, "root/.cache/satsumaestro"\n\n'
-    '    :cond_forge_oc_cache\n\n'
-    '    invoke-virtual {v3, v6}, LW1/v0;->o(Ljava/lang/String;)Ljava/io/File;',
-    'satsumaestro K1 model cache',
+    '.method public final t()Ljava/lang/String;\n'
+    '    .locals 2\n\n'
+    '    iget-object v0, p0, LU1/K1;->b:LA0/T0;',
+    '.method public final t()Ljava/lang/String;\n'
+    '    .locals 2\n\n'
+    '    iget-boolean v0, p0, LU1/K1;->satsuma:Z\n\n'
+    '    if-nez v0, :cond_forge_oc_model\n\n'
+    '    const/4 v0, 0x0\n\n'
+    '    return-object v0\n\n'
+    '    :cond_forge_oc_model\n'
+    '    iget-object v0, p0, LU1/K1;->b:LA0/T0;',
+    'satsumaestro K1 model',
 )
 
 p7_smali = ROOT / 'smali/Z1/p7.smali'
@@ -954,106 +953,6 @@ patch_once(
     '    const-string v24, "/usr/local/bin/stro-forge"\n\n'
     '    :cond_forge_satsuma_bin\n',
     'satsumaestro l1 binary',
-)
-
-patch_once(
-    p7_smali,
-    '    :goto_2\n'
-    '    return-void\n\n'
-    '    nop\n\n'
-    '    :sswitch_data_0\n'
-    '    .sparse-switch\n'
-    '        -0x4a7a6dcb -> :sswitch_5\n',
-    '    :sswitch_6\n'
-    '    const-string v0, "satsumaestro"\n\n'
-    '    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n'
-    '    move-result p1\n\n'
-    '    if-nez p1, :cond_3\n\n'
-    '    iget-object p1, p0, LZ1/p7;->st:LU1/K1;\n\n'
-    '    iget-object p1, p1, LU1/K1;->b:LA0/T0;\n\n'
-    '    const-string v0, "oc_model"\n\n'
-    '    invoke-virtual {p1, v0, p2}, LA0/T0;->D(Ljava/lang/String;Ljava/lang/String;)V\n\n'
-    '    goto/16 :goto_1\n\n'
-    '    :goto_2\n'
-    '    return-void\n\n'
-    '    nop\n\n'
-    '    :sswitch_data_0\n'
-    '    .sparse-switch\n'
-    '        -0x2949bc99 -> :sswitch_6\n'
-    '        -0x4a7a6dcb -> :sswitch_5\n',
-    'satsumaestro p7 j0 model',
-)
-
-e_smali = ROOT / 'smali/Z1/E.smali'
-patch_once(
-    e_smali,
-    '    :sswitch_3\n'
-    '    const/4 v3, 0x0\n\n'
-    '    const-string v4, "opencode"\n\n'
-    '    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n'
-    '    move-result v2\n\n'
-    '    if-nez v2, :cond_41\n\n'
-    '    goto :goto_27\n\n'
-    '    :cond_41\n'
-    '    const v2, -0x5e03f484\n\n'
-    '    invoke-virtual {v0, v2}, LO/p;->V(I)V\n\n'
-    '    invoke-static {v3, v0, v1}, LZ1/Cf;->w(ILO/p;LZ1/p7;)V\n\n'
-    '    invoke-virtual {v0, v3}, LO/p;->p(Z)V\n\n'
-    '    goto :goto_28\n',
-    '    :sswitch_3\n'
-    '    const/4 v3, 0x0\n\n'
-    '    const-string v4, "opencode"\n\n'
-    '    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n'
-    '    move-result v2\n\n'
-    '    if-nez v2, :cond_41\n\n'
-    '    goto :goto_27\n\n'
-    '    :cond_41\n'
-    '    const v2, -0x5e03f484\n\n'
-    '    invoke-virtual {v0, v2}, LO/p;->V(I)V\n\n'
-    '    invoke-static {v3, v0, v1}, LZ1/Cf;->w(ILO/p;LZ1/p7;)V\n\n'
-    '    invoke-virtual {v0, v3}, LO/p;->p(Z)V\n\n'
-    '    goto :goto_28\n\n'
-    '    :sswitch_7\n'
-    '    const/4 v3, 0x0\n\n'
-    '    const-string v4, "satsumaestro"\n\n'
-    '    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n'
-    '    move-result v2\n\n'
-    '    if-nez v2, :goto_27\n\n'
-    '    const v2, -0x5e03f485\n\n'
-    '    invoke-virtual {v0, v2}, LO/p;->V(I)V\n\n'
-    '    invoke-static {v3, v0, v1}, LZ1/Cf;->w(ILO/p;LZ1/p7;)V\n\n'
-    '    invoke-virtual {v0, v3}, LO/p;->p(Z)V\n\n'
-    '    goto :goto_28\n',
-    'satsumaestro E settings screen',
-)
-patch_once(
-    e_smali,
-    '    :sswitch_data_0\n'
-    '    .sparse-switch\n'
-    '        -0x6e0c6bf0 -> :sswitch_6\n',
-    '    :sswitch_data_0\n'
-    '    .sparse-switch\n'
-    '        -0x6e0c6bf0 -> :sswitch_6\n'
-    '        -0x2949bc99 -> :sswitch_7\n',
-    'satsumaestro E hash',
-)
-
-cf_smali = ROOT / 'smali/Z1/Cf.smali'
-patch_once(
-    cf_smali,
-    '    iget-object v8, v15, LZ1/p7;->j:LU1/K1;\n',
-    '    invoke-virtual {v15}, LZ1/p7;->M0()Ljava/lang/String;\n\n'
-    '    move-result-object v2\n\n'
-    '    const-string v7, "satsumaestro"\n\n'
-    '    invoke-virtual {v2, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n'
-    '    move-result v2\n\n'
-    '    if-nez v2, :cond_forge_oc_access\n\n'
-    '    iget-object v8, v15, LZ1/p7;->st:LU1/K1;\n\n'
-    '    goto :goto_forge_access\n\n'
-    '    :cond_forge_oc_access\n'
-    '    iget-object v8, v15, LZ1/p7;->j:LU1/K1;\n\n'
-    '    :goto_forge_access\n',
-    'satsumaestro Cf access k1',
 )
 
 print(f'patched smali files: {count}')
