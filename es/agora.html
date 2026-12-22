@@ -202,9 +202,8 @@
 <tr id="nomad" class="" data-busca="nomad cliente cli para trabajos y clústeres. cliente cli para trabajos y clústeres. cliente cli para trabajos y clústeres. nomad nomad"><td><a href="#nomad">Nomad</a><small>Cliente de orquestación</small></td><td>Cliente CLI para trabajos y clústeres.</td><td class="m">nomad</td><td class="m">MPL-2.0</td><td class="m num">55 MB</td></tr>
 <tr id="consul" class="" data-busca="consul cliente cli para descubrimiento y configuración. cliente cli para descubrimiento y configuración. cliente cli para descubrimiento y configuración. consul consul"><td><a href="#consul">Consul</a><small>Cliente de servicios</small></td><td>Cliente CLI para descubrimiento y configuración.</td><td class="m">consul</td><td class="m">MPL-2.0</td><td class="m num">55 MB</td></tr>
 <tr id="tokei" class="" data-busca="tokei cuenta líneas de código por lenguaje. cuenta líneas de código por lenguaje. cuenta líneas de código por lenguaje. tokei tokei"><td><a href="#tokei">tokei</a><small>Conteo de código</small></td><td>Cuenta líneas de código por lenguaje.</td><td class="m">tokei</td><td class="m">MIT</td><td class="m num">6 MB</td></tr>
-<tr id="satsumaestro" class="" data-busca="satsumaestro agente cli de código para modelos locales y en la nube. agente cli de código para modelos locales y en la nube. agente cli de código para modelos locales y en la nube. satsumaestro satsumaestro stro"><td><a href="#satsumaestro">Satsumaestro</a><small>Agente CLI de código</small></td><td>Agente CLI de código para modelos locales y en la nube.</td><td class="m">stro</td><td class="m">Apache-2.0</td><td class="m num">40 MB</td></tr>
 </tbody></table></div>
-    <p class="cuenta"><span id="cuenta">157</span> de 157 piezas (155 instalables) · catálogo del 20 de diciembre de 2026</p>
+    <p class="cuenta"><span id="cuenta">156</span> de 156 piezas (154 instalables) · catálogo del 20 de diciembre de 2026</p>
   </div>
 </main>
 <footer>
@@ -232,7 +231,7 @@ document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('cli
 
 <script>
 var filtro='todas',filas=[].slice.call(document.querySelectorAll('#piezas tr'));
-function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:157}
+function piezas(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h=location.hash.slice(1);filas.forEach(function(f){var ok=(filtro==='todas'||f.classList.contains(filtro))&&(!q||f.dataset.busca.indexOf(q)>=0);f.style.display=ok?'':'none';f.classList.toggle('marcada',f.id===h);if(ok)n++});document.getElementById('cuenta').textContent=(q||filtro!=='todas')?n:156}
 document.getElementById('q').addEventListener('input',piezas);
 document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});piezas()}});
 piezas();addEventListener('hashchange',piezas);
