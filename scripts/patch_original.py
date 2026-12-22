@@ -546,6 +546,15 @@ patch_once(
     k_smali,
     '    const-string v40, "hefesto_paquetes python3 python3-pip python3-venv"',
     '    const-string v40, "set -e\\n'
+    'if ! command -v python3 >/dev/null 2>&1; then\\n'
+    '  case \\"$(uname -m)\\" in aarch64|arm64) PY_ARCH=aarch64 ;; *) echo \\"Нет автономного Python для $(uname -m)\\"; exit 1 ;; esac\\n'
+    '  rm -rf /opt/forge/python /tmp/forge-python.tgz\\n'
+    '  mkdir -p /opt/forge/python\\n'
+    '  curl -fsSL -o /tmp/forge-python.tgz \\"https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-${PY_ARCH}-unknown-linux-gnu-install_only_stripped.tar.gz\\" || { echo \\"Не удалось скачать автономный Python\\"; exit 1; }\\n'
+    '  tar -xzf /tmp/forge-python.tgz -C /opt/forge/python --strip-components=1\\n'
+    '  ln -sf /opt/forge/python/bin/python3 /usr/local/bin/python3\\n'
+    '  rm -f /tmp/forge-python.tgz\\n'
+    'fi\\n'
     'python3 --version\\n'
     'if ! python3 -m pip --version >/dev/null 2>&1; then\\n'
     '  python3 -m ensurepip --user --upgrade >/tmp/forge-pip-install.log 2>&1 || true\\n'
