@@ -6079,5 +6079,162 @@
       "proximamente": false,
       "icono_fuente": "generic:dev"
     }
+  },
+  {
+    "id": "toolchain:omniroute",
+    "nombre": "OmniRoute",
+    "tipo": "herramienta",
+    "icono_simple": "nodedotjs",
+    "desde": "v2.0",
+    "proporciona": [
+      "omniroute",
+      "forge-omniroute"
+    ],
+    "descripcion_corta": {
+      "es": "Puerta AI compatible con OpenAI que cambia de proveedor automáticamente.",
+      "en": "OpenAI-compatible AI gateway with automatic provider failover."
+    },
+    "historia": {
+      "es": "OmniRoute enruta peticiones /v1/chat/completions con modelos auto, auto/coding y conmutación entre proveedores por límites o errores. Incluye panel en http://localhost:20128 para añadir proveedores y crear una clave API.",
+      "en": "OmniRoute routes /v1/chat/completions with auto, auto/coding models and automatic provider failover on limits or errors. Its dashboard at http://localhost:20128 lets you connect providers and create an API key."
+    },
+    "verificacion": [
+      "omniroute --version",
+      "forge-omniroute check"
+    ],
+    "instalacion": {
+      "sonda": "command -v omniroute >/dev/null 2>&1 && command -v forge-omniroute >/dev/null 2>&1",
+      "guion": "set -e\nnpm install -g omniroute@latest\nhash -r 2>/dev/null || true\ncommand -v omniroute >/dev/null\ncat > /usr/local/bin/forge-omniroute <<'EOF'\n#!/bin/sh\nCFG=/root/.config/opencode/opencode.json\nKEYFILE=/root/.config/omniroute-key\nLOG=/var/log/omniroute.log\nURL=http://localhost:20128\nkey() {\n  if [ -n \"$OMNIROUTE_API_KEY\" ]; then printf '%s' \"$OMNIROUTE_API_KEY\"; return 0; fi\n  if [ -f \"$KEYFILE\" ]; then head -1 \"$KEYFILE\" | tr -d '\\r\\n'; return 0; fi\n  if [ -f \"$CFG\" ]; then\n    node -e 'try{var c=JSON.parse(require(\"fs\").readFileSync(process.argv[1],\"utf8\"));process.stdout.write((c.provider&&c.provider.omniroute&&c.provider.omniroute.options&&c.provider.omniroute.options.apiKey)||\"\");}catch(e){}' \"$CFG\" 2>/dev/null\n  fi\n}\ncase \"$1\" in\n  start)\n    command -v omniroute >/dev/null 2>&1 || { echo \"Сначала установите OmniRoute в Ágora.\"; exit 1; }\n    if curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"OmniRoute уже отвечает на $URL\"; exit 0; fi\n    mkdir -p /root/.config/opencode /var/log\n    nohup omniroute > \"$LOG\" 2>&1 &\n    curl -fsS --retry 12 --retry-delay 1 --retry-connrefused -o /dev/null \"$URL/\" 2>/dev/null || { echo \"OmniRoute не ответил на $URL. Последние строки лога:\"; tail -20 \"$LOG\" 2>/dev/null || true; exit 1; }\n    echo \"OmniRoute запущен: $URL (панель и API), лог: $LOG\"\n    ;;\n  check)\n    if ! curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"Шлюз не отвечает на $URL — нажмите «Запустить OmniRoute».\"; exit 1; fi\n    echo \"Шлюз отвечает на $URL\"\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Ключ не задан: создайте его в панели $URL → API Keys и выполните omniroute config opencode --base-url $URL --api-key \"<ключ>\"\"; exit 0; fi\n    curl -fsS \"$URL/v1/models\" -H \"Authorization: Bearer $K\" | head -c 1200\n    echo\n    ;;\n  stop)\n    if pkill -f 'bin/omniroute' >/dev/null 2>&1; then echo \"OmniRoute остановлен.\"; else echo \"Процесс OmniRoute не найден.\"; fi\n    ;;\n  test)\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Нет ключа OmniRoute: настройте OpenCode через omniroute config opencode или сохраните ключ в /root/.config/omniroute-key\"; exit 1; fi\n    curl -fsS \"$URL/v1/chat/completions\" -H \"Authorization: Bearer $K\" -H 'Content-Type: application/json' -d '{\"model\":\"auto\",\"messages\":[{\"role\":\"user\",\"content\":\"Ответь одним словом: OK\"}]}' | head -c 1500\n    echo\n    ;;\n  *) echo \"Использование: forge-omniroute start|check|stop|test\"; exit 2 ;;\nesac\nEOF\nchmod 755 /usr/local/bin/forge-omniroute\nforge-omniroute stop >/dev/null 2>&1 || true\nnode --version\nomniroute --version 2>&1 | head -2 || true\n",
+      "quitar": "pkill -f 'bin/omniroute' >/dev/null 2>&1 || true\nnpm uninstall -g omniroute >/dev/null 2>&1 || true\nrm -f /usr/local/bin/forge-omniroute /root/.config/omniroute-key\n",
+      "requiere": [
+        "toolchain:web"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "necesita": [
+        "node",
+        "npm"
+      ],
+      "mb": 60,
+      "grupo": "dev",
+      "info": "Устанавливает OmniRoute через npm и команду-помощник forge-omniroute. Один раз: откройте панель http://localhost:20128, задайте пароль, подключите провайдера и создайте ключ в API Keys; затем omniroute config opencode --base-url http://localhost:20128 --api-key \"<ключ>\"."
+    },
+    "nota": "Запуск/проверка/остановка/тест модели — кнопками-пресетами ниже (OmniRoute: Запустить, Проверить, Остановить, Тест модели). Для настройки OpenCode используйте omniroute config opencode или UI OpenCode «Доступ»/«Модель»: baseURL http://localhost:20128/v1, модель auto."
+  },
+  {
+    "id": "toolchain:omniroute.start",
+    "nombre": "OmniRoute: Запустить",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v2.0",
+    "proporciona": [],
+    "descripcion_corta": {
+      "es": "Запустить шлюз на localhost:20128",
+      "en": "Запустить шлюз на localhost:20128"
+    },
+    "verificacion": [],
+    "instalacion": {
+      "titulo": "OmniRoute: Запустить",
+      "subtitulo": "Запустить шлюз на localhost:20128 (пресет)",
+      "sonda": "false",
+      "guion": "set -e\nforge-omniroute start\n",
+      "quitar": "forge-omniroute stop\n",
+      "requiere": [
+        "toolchain:omniroute"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "mb": 0,
+      "grupo": "dev",
+      "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute start» в терминале Forge и показывает результат. "
+    },
+    "nota": "Пресет не устанавливает пакеты: он выполняет готовую команду «forge-omniroute start» без ручного ввода."
+  },
+  {
+    "id": "toolchain:omniroute.check",
+    "nombre": "OmniRoute: Проверить",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v2.0",
+    "proporciona": [],
+    "descripcion_corta": {
+      "es": "Проверить, что шлюз отвечает и список моделей",
+      "en": "Проверить, что шлюз отвечает и список моделей"
+    },
+    "verificacion": [],
+    "instalacion": {
+      "titulo": "OmniRoute: Проверить",
+      "subtitulo": "Проверить, что шлюз отвечает и список моделей (пресет)",
+      "sonda": "false",
+      "guion": "set -e\nforge-omniroute check\n",
+      "quitar": "echo \"Пресет проверки ничего не удаляет.\"\n",
+      "requiere": [
+        "toolchain:omniroute"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "mb": 0,
+      "grupo": "dev",
+      "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute check» в терминале Forge и показывает результат. "
+    },
+    "nota": "Пресет не устанавливает пакеты: он выполняет готовую команду «forge-omniroute check» без ручного ввода."
+  },
+  {
+    "id": "toolchain:omniroute.stop",
+    "nombre": "OmniRoute: Остановить",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v2.0",
+    "proporciona": [],
+    "descripcion_corta": {
+      "es": "Остановить процесс шлюза",
+      "en": "Остановить процесс шлюза"
+    },
+    "verificacion": [],
+    "instalacion": {
+      "titulo": "OmniRoute: Остановить",
+      "subtitulo": "Остановить процесс шлюза (пресет)",
+      "sonda": "false",
+      "guion": "set -e\nforge-omniroute stop\n",
+      "quitar": "forge-omniroute start\n",
+      "requiere": [
+        "toolchain:omniroute"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "mb": 0,
+      "grupo": "dev",
+      "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute stop» в терминале Forge и показывает результат. "
+    },
+    "nota": "Пресет не устанавливает пакеты: он выполняет готовую команду «forge-omniroute stop» без ручного ввода."
+  },
+  {
+    "id": "toolchain:omniroute.test",
+    "nombre": "OmniRoute: Тест модели",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v2.0",
+    "proporciona": [],
+    "descripcion_corta": {
+      "es": "Тестовый запрос к /v1/chat/completions с model auto",
+      "en": "Тестовый запрос к /v1/chat/completions с model auto"
+    },
+    "verificacion": [],
+    "instalacion": {
+      "titulo": "OmniRoute: Тест модели",
+      "subtitulo": "Тестовый запрос к /v1/chat/completions с model auto (пресет)",
+      "sonda": "false",
+      "guion": "set -e\nforge-omniroute test\n",
+      "quitar": "echo \"Пресет теста ничего не удаляет.\"\n",
+      "requiere": [
+        "toolchain:omniroute"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "mb": 0,
+      "grupo": "dev",
+      "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute test» в терминале Forge и показывает результат. "
+    },
+    "nota": "Пресет не устанавливает пакеты: он выполняет готовую команду «forge-omniroute test» без ручного ввода."
   }
 ]
