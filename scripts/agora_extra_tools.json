@@ -6104,7 +6104,7 @@
     ],
     "instalacion": {
       "sonda": "command -v omniroute >/dev/null 2>&1 && command -v forge-omniroute >/dev/null 2>&1",
-      "guion": "set -e\nnpm install -g omniroute@latest\nhash -r 2>/dev/null || true\ncommand -v omniroute >/dev/null\ncat > /usr/local/bin/forge-omniroute <<'EOF'\n#!/bin/sh\nCFG=/root/.config/opencode/opencode.json\nKEYFILE=/root/.config/omniroute-key\nLOG=/var/log/omniroute.log\nURL=http://localhost:20128\nkey() {\n  if [ -n \"$OMNIROUTE_API_KEY\" ]; then printf '%s' \"$OMNIROUTE_API_KEY\"; return 0; fi\n  if [ -f \"$KEYFILE\" ]; then head -1 \"$KEYFILE\" | tr -d '\\r\\n'; return 0; fi\n  if [ -f \"$CFG\" ]; then\n    node -e 'try{var c=JSON.parse(require(\"fs\").readFileSync(process.argv[1],\"utf8\"));process.stdout.write((c.provider&&c.provider.omniroute&&c.provider.omniroute.options&&c.provider.omniroute.options.apiKey)||\"\");}catch(e){}' \"$CFG\" 2>/dev/null\n  fi\n}\ncase \"$1\" in\n  start)\n    command -v omniroute >/dev/null 2>&1 || { echo \"Сначала установите OmniRoute в Ágora.\"; exit 1; }\n    if curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"OmniRoute уже отвечает на $URL\"; exit 0; fi\n    mkdir -p /root/.config/opencode /var/log\n    nohup omniroute > \"$LOG\" 2>&1 &\n    curl -fsS --retry 12 --retry-delay 1 --retry-connrefused -o /dev/null \"$URL/\" 2>/dev/null || { echo \"OmniRoute не ответил на $URL. Последние строки лога:\"; tail -20 \"$LOG\" 2>/dev/null || true; exit 1; }\n    echo \"OmniRoute запущен: $URL (панель и API), лог: $LOG\"\n    ;;\n  check)\n    if ! curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"Шлюз не отвечает на $URL — нажмите «Запустить OmniRoute».\"; exit 1; fi\n    echo \"Шлюз отвечает на $URL\"\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Ключ не задан: создайте его в панели $URL → API Keys и выполните omniroute config opencode --base-url $URL --api-key \"<ключ>\"\"; exit 0; fi\n    curl -fsS \"$URL/v1/models\" -H \"Authorization: Bearer $K\" | head -c 1200\n    echo\n    ;;\n  stop)\n    if pkill -f 'bin/omniroute' >/dev/null 2>&1; then echo \"OmniRoute остановлен.\"; else echo \"Процесс OmniRoute не найден.\"; fi\n    ;;\n  test)\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Нет ключа OmniRoute: настройте OpenCode через omniroute config opencode или сохраните ключ в /root/.config/omniroute-key\"; exit 1; fi\n    curl -fsS \"$URL/v1/chat/completions\" -H \"Authorization: Bearer $K\" -H 'Content-Type: application/json' -d '{\"model\":\"auto\",\"messages\":[{\"role\":\"user\",\"content\":\"Ответь одним словом: OK\"}]}' | head -c 1500\n    echo\n    ;;\n  *) echo \"Использование: forge-omniroute start|check|stop|test\"; exit 2 ;;\nesac\nEOF\nchmod 755 /usr/local/bin/forge-omniroute\nforge-omniroute stop >/dev/null 2>&1 || true\nnode --version\nomniroute --version 2>&1 | head -2 || true\n",
+      "guion": "set -e\nnpm install -g omniroute@latest\nhash -r 2>/dev/null || true\ncommand -v omniroute >/dev/null\ncat > /usr/local/bin/forge-omniroute <<'EOF'\n#!/bin/sh\nCFG=/root/.config/opencode/opencode.json\nKEYFILE=/root/.config/omniroute-key\nLOG=/var/log/omniroute.log\nURL=http://localhost:20128\nkey() {\n  if [ -n \"$OMNIROUTE_API_KEY\" ]; then printf '%s' \"$OMNIROUTE_API_KEY\"; return 0; fi\n  if [ -f \"$KEYFILE\" ]; then head -1 \"$KEYFILE\" | tr -d '\\r\\n'; return 0; fi\n  if [ -f \"$CFG\" ]; then\n    node -e 'try{var c=JSON.parse(require(\"fs\").readFileSync(process.argv[1],\"utf8\"));process.stdout.write((c.provider&&c.provider.omniroute&&c.provider.omniroute.options&&c.provider.omniroute.options.apiKey)||\"\");}catch(e){}' \"$CFG\" 2>/dev/null\n  fi\n}\ncase \"$1\" in\n  start)\n    command -v omniroute >/dev/null 2>&1 || { echo \"Сначала установите OmniRoute в Ágora.\"; exit 1; }\n    if curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"OmniRoute уже отвечает на $URL\"; exit 0; fi\n    mkdir -p /root/.config/opencode /var/log\n    nohup omniroute > \"$LOG\" 2>&1 &\n    curl -fsS --retry 12 --retry-delay 1 --retry-connrefused -o /dev/null \"$URL/\" 2>/dev/null || { echo \"OmniRoute не ответил на $URL. Последние строки лога:\"; tail -20 \"$LOG\" 2>/dev/null || true; exit 1; }\n    echo \"OmniRoute запущен: $URL (панель и API), лог: $LOG\"\n    ;;\n  check)\n    if ! curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"Шлюз не отвечает на $URL — нажмите «Запустить OmniRoute».\"; exit 1; fi\n    echo \"Шлюз отвечает на $URL\"\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Ключ не задан: создайте его в панели $URL → API Keys и выполните omniroute config opencode --base-url $URL --api-key \"<ключ>\"\"; exit 0; fi\n    curl -fsS \"$URL/v1/models\" -H \"Authorization: Bearer $K\" | head -c 1200\n    echo\n    ;;\n  stop)\n    if pkill -f 'bin/omniroute' >/dev/null 2>&1; then echo \"OmniRoute остановлен.\"; else echo \"Процесс OmniRoute не найден.\"; fi\n    ;;\n  test)\n    K=$(key)\n    if [ -z \"$K\" ]; then echo \"Нет ключа OmniRoute: настройте OpenCode через omniroute config opencode или сохраните ключ в /root/.config/omniroute-key\"; exit 1; fi\n    curl -fsS \"$URL/v1/chat/completions\" -H \"Authorization: Bearer $K\" -H 'Content-Type: application/json' -d '{\"model\":\"auto\",\"messages\":[{\"role\":\"user\",\"content\":\"Ответь одним словом: OK\"}]}' | head -c 1500\n    echo\n    ;;\n  connect)\n    command -v omniroute >/dev/null 2>&1 || { echo \"Сначала установите OmniRoute в Ágorа.\"; exit 1; }\n    if ! curl -fsS -o /dev/null \"$URL/\" 2>/dev/null; then echo \"Шлюз не отвечает на $URL — нажмите «OmniRoute: Запустить».\"; exit 1; fi\n    K=$(key)\n    if [ -z \"$K\" ]; then\n      IDS=$(omniroute api-keys get-api-keys --output json 2>/dev/null | node -e 'try{var s=\"\";process.stdin.on(\"data\",function(d){s+=d});process.stdin.on(\"end\",function(){var j=JSON.parse(s);var k=j.keys||[];process.stdout.write(k.map(function(x){return x.id}).filter(Boolean).join(\" \"));});}catch(e){}')\n      for id in $IDS; do\n        K=$(omniroute keys reveal \"$id\" 2>/dev/null | head -1)\n        case \"$K\" in \"\"|\"(not available)\") K=\"\" ;; esac\n        [ -n \"$K\" ] && break\n      done\n    fi\n    if [ -z \"$K\" ]; then\n      RESP=$(omniroute api-keys post-api-keys --body '{\"name\":\"Forge\"}' --output json 2>/dev/null) || RESP=\"\"\n      K=$(printf '%s' \"$RESP\" | node -e 'try{var s=\"\";process.stdin.on(\"data\",function(d){s+=d});process.stdin.on(\"end\",function(){var j=JSON.parse(s);process.stdout.write(j.key||j.apiKey||\"\");});}catch(e){}')\n      if [ -n \"$K\" ]; then\n        mkdir -p /root/.config\n        printf '%s\\n' \"$K\" > \"$KEYFILE\"\n        chmod 600 \"$KEYFILE\"\n        echo \"Создан ключ OmniRoute для Forge (сохранён в $KEYFILE).\"\n      fi\n    fi\n    if [ -z \"$K\" ]; then\n      echo \"Не удалось получить ключ OmniRoute. Откройте панель $URL → API Keys, создайте ключ, сохраните его в $KEYFILE и нажмите кнопку снова.\"; exit 1\n    fi\n    omniroute config opencode --base-url \"$URL\" --api-key \"$K\" --yes --allow-container-write || { echo \"Не удалось записать конфиг OpenCode (проверьте права на $CFG).\"; exit 1; }\n    node -e 'try{var c=JSON.parse(require(\"fs\").readFileSync(process.argv[1],\"utf8\"));var p=c.provider&&c.provider.omniroute;if(!p)process.exit(1);console.log(\"OpenCode подключён: provider=omniroute, baseURL=\"+(p.options&&p.options.baseURL)+\", модель auto\");}catch(e){console.error(\"Конфиг OpenCode не содержит provider.omniroute\");process.exit(1);}' \"$CFG\"\n    ;;\n  *) echo \"Использование: forge-omniroute start|check|stop|test|connect\"; exit 2 ;;\nesac\nEOF\nchmod 755 /usr/local/bin/forge-omniroute\nforge-omniroute stop >/dev/null 2>&1 || true\nnode --version\nomniroute --version 2>&1 | head -2 || true\n",
       "quitar": "pkill -f 'bin/omniroute' >/dev/null 2>&1 || true\nnpm uninstall -g omniroute >/dev/null 2>&1 || true\nrm -f /usr/local/bin/forge-omniroute /root/.config/omniroute-key\n",
       "requiere": [
         "toolchain:web"
@@ -6117,9 +6117,9 @@
       ],
       "mb": 60,
       "grupo": "dev",
-      "info": "Устанавливает OmniRoute через npm и команду-помощник forge-omniroute. Один раз: откройте панель http://localhost:20128, задайте пароль, подключите провайдера и создайте ключ в API Keys; затем omniroute config opencode --base-url http://localhost:20128 --api-key \"<ключ>\"."
+      "info": "Устанавливает OmniRoute через npm и команду-помощник forge-omniroute. Один раз: откройте панель http://localhost:20128, задайте пароль и подключите провайдера; кнопка «OmniRoute: Подключить OpenCode» сама получит/создаст ключ и пропишет провайдера omniroute в OpenCode."
     },
-    "nota": "Запуск/проверка/остановка/тест модели — кнопками-пресетами ниже (OmniRoute: Запустить, Проверить, Остановить, Тест модели). Для настройки OpenCode используйте omniroute config opencode или UI OpenCode «Доступ»/«Модель»: baseURL http://localhost:20128/v1, модель auto."
+    "nota": "Запуск/проверка/остановка/тест/подключение к OpenCode — кнопками-пресетами ниже (OmniRoute: Запустить, Проверить, Остановить, Тест модели, Подключить OpenCode). Для ручной настройки: omniroute config opencode --base-url http://localhost:20128 --api-key \"<ключ>\"; модель auto."
   },
   {
     "id": "toolchain:omniroute.start",
@@ -6236,5 +6236,34 @@
       "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute test» в терминале Forge и показывает результат. "
     },
     "nota": "Пресет не устанавливает пакеты: он выполняет готовую команду «forge-omniroute test» без ручного ввода."
+  },
+  {
+    "id": "toolchain:omniroute.connect",
+    "nombre": "OmniRoute: Подключить OpenCode",
+    "tipo": "herramienta",
+    "icono_simple": "gnubash",
+    "desde": "v2.0",
+    "proporciona": [],
+    "descripcion_corta": {
+      "es": "Прописать провайдера omniroute в OpenCode",
+      "en": "Прописать провайдера omniroute в OpenCode"
+    },
+    "verificacion": [],
+    "instalacion": {
+      "titulo": "OmniRoute: Подключить OpenCode",
+      "subtitulo": "Прописать провайдера omniroute в OpenCode (пресет)",
+      "sonda": "false",
+      "guion": "set -e\nforge-omniroute connect\n",
+      "quitar": "echo \"Пресет подключения ничего не удаляет.\"\n",
+      "requiere": [
+        "toolchain:omniroute"
+      ],
+      "icono": "tabler:terminal-2",
+      "color": "#7C4DFF",
+      "mb": 0,
+      "grupo": "dev",
+      "info": "Кнопка-пресет Ágora: нажатие выполняет «forge-omniroute connect» в терминале Forge и показывает результат. Ключ берётся из панели OmniRoute или создаётся автоматически через локальный CLI; при ошибке подсказывает, где взять ключ."
+    },
+    "nota": "Пресет не требует ручного ввода: получает ключ из /root/.config/omniroute-key, панели OmniRoute или создаёт новый через omniroute api-keys, затем вызывает omniroute config opencode --base-url http://localhost:20128 --api-key \"<ключ>\"."
   }
 ]
